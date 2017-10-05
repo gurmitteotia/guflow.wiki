@@ -4,6 +4,7 @@
   * [Installation](installation)
 * [Workflows](workflows)
   * [Creating first workflow](Create-first-workflow)
+  * [Registration](workflowregistration)
   * [Hosting](workflowhosting)
   * [Schedule Activities](schedulingactivities)
   * [Schedule timers](schedulingtimers)
