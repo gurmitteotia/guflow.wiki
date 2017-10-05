@@ -6,7 +6,7 @@
   * [Creating first workflow](Create-first-workflow)
   * [Registration](Workflow-registration)
   * [Hosting](Workflow-hosting)
-  * [Schedule Activities](schedulingactivities)
+  * [Schedule Activities](Scheduling-activities)
   * [Schedule timers](schedulingtimers)
   * [Custom actions](customactions)
   * [Dependency graph](dependencygraph)
