@@ -1,0 +1,6 @@
+* [Getting Started](gettingstarted)
+  * [Introduction](introduction)
+  * [Amazon SWF](introtoamazonSWF) 
+  * [Installation](installation)
+* [Workflows](workflows)
+  * [First workflow](firstworkflow)
