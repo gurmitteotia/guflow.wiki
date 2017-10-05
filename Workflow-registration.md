@@ -32,3 +32,9 @@ However you have the choice to provide credentials in your code directly by usin
 var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
 ```
 
+When registering the workflow with SWF, you have the option to provide additional workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're running the workflow however you can supply them at registration time or when you are about to start the workflow. In Guflow you can provide supply additional workflow properties using WorkflowDescriptionAttribute.
+  
+To register the workflow with Amazon SWF, Domain class provides various overloaded methods. One of the following overloaded method will register the workflow with SWF by populating the properties from WorkflowDescription attribute:
+```cs
+await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
+```
