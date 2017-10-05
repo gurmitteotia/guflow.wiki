@@ -1,4 +1,4 @@
-There are two prerequisite to use and understand the Guflow library:
+There are two prerequisites to understand and use the Guflow library:
 
 * Understanding of Amazon SWF
 * Account with Amazon AWS Cloud services
