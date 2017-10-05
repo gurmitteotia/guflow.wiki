@@ -1,4 +1,20 @@
-Hosting concept is very much specific to Guflow, not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
+You can host the workflows in Guflow using WorkflowHosts class. Following examples show how to host TranscodeWorkflow
+```cs
+var domain = //initialized domain
+using(var host = domain.Host(new TranscodeWorkflow())
+{
+   host.StartExecution();
+   Console.WriteLine("Press a key to terminate the host");
+}
+```
+Hosting concept is very much specific to Guflow and not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
 * Poll for new decision task on Amazon SWF
 * Execute the returned decisions tasks against correct workflow
-* Send the workflow response 
+* Send the workflow response back to Amazon SWF
+
+In above example WorkflowHosts will poll for new decisions task on "DefaultTaskList" which is provided on WorkflowDescriptionAttribute, however you can specify the different task list to poll on by using other overload method:
+```cs
+host.StartExecution(new TaskQueue("DifferentQueue"))
+```
+Please look at [Exception handling](exceptionhandling) section on handling the exception
+
