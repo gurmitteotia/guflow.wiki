@@ -1,0 +1,34 @@
+For Guflow to execute a workflow it needs to be registered with Amazon SWF. There are two ways you can register a workflow in Amazon SWF-
+* Login to Amazon Console and register it from SWF dashboard
+* Let Guflow register the workflow
+
+Advantage of using the Guflow approach is that it only register it if it is already not registered and it can prove helpful when you use different Amazon SWF configuration in different stages of your build pipeline.
+
+Before we discuss registration let us discuss another important class in Guflow- Domain. Guflow.Domain class represents the domain in Amazon SWF. Domains in Amazon SWF are the areas under which your register all your workflows and activities. It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production.
+
+Again there are two choices to create the domain in SWF:
+* Create from Amazon SWF dashboard
+* Or create from Guflow API
+
+
+Domain class acts as entry point when you interact with Amazon SWF from Guflow. It provide methods to register workflow and activities and also domain itself.
+```cs
+var domain = new Domain("prod",RegionEndpoint.EUWest1)
+//register the domain
+await domain.RegisterAsync(retentionPeriodInDays:10, description: "Production domain")
+```
+Guflow relies on "AWSSDK.SimpleWorkflow" package to communicate with Amazon SWF. In above example we have not provided access key and secret key so "Guflow" will expect that you provide the these values in your App.Config file:
+```xml
+<configuration>
+   <appSettings>
+    <add key="AWSAccessKey" value="Put your value here"/>
+    <add key="AWSSecretKey" value="Add secret key here"/>
+  </appSettings>
+</configuration>
+```
+
+However you have the choice to provide credentials in your code directly by using different constructor for Domain class
+```cs
+var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
+```
+
