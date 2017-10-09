@@ -4,7 +4,7 @@ For Guflow to execute a workflow it needs to be registered with Amazon SWF. Ther
 
 Advantage of using the Guflow approach is that it only register it if it is already not registered and it can prove helpful when you use different Amazon SWF configuration in different stages of your build pipeline.
 
-Before we discuss registration let us discuss another important class in Guflow- Domain. Guflow.Domain class represents the domain in Amazon SWF. In Amazon SWF you register all your workflows and activities under a domain. It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production.
+Before we discuss registration let us discuss another important class Guflow.Domain. Guflow.Domain class represents the domain in Amazon SWF. In Amazon SWF you register all your workflows and activities under a domain. It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production.
 
 Again there are two choices to create the domain in SWF:
 * Create from Amazon SWF dashboard
