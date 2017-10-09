@@ -8,7 +8,7 @@
   * [Hosting](Workflow-hosting)
   * [Execution](Workflow-execution)
   * [Schedule Activities](Scheduling-activities)
-  * [Schedule timers](schedulingtimers)
+  * [Schedule timers](Scheduling-timers)
   * [Custom actions](customactions)
   * [Dependency graph](dependencygraph)
   * [Deflow algorithm](deflowalgorithm)
