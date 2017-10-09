@@ -41,6 +41,7 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 
+```cs
 //Following example will reschedule the activity on failure.
 public class TranscodeWorkflow : Workflow
 {
