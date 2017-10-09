@@ -16,7 +16,7 @@ public class TranscodeWorkflow : Workflow
 
 For workflow to schedule DownloadActivity it must be registered with Amazon SWF. In above version workflow will extract out the activity information from DownloadActivity and schedule it with Amazon SWF when started.
 
-Above API is good if you have access to activity however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information using other api, as shown below:
+Above API is good if you have access to activity however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information, as shown below:
 
 ```cs
 public class TranscodeWorkflow : Workflow
@@ -27,4 +27,34 @@ public class TranscodeWorkflow : Workflow
     }
 }
 ```
+
+Guflow gives you full control in managing input and events of scheduling activities. Some of following examples will help you to understand the usage of scheduling APIs
+
+```cs
+//Following example will schedule the DownloadActivity with custom input.
+public class TranscodeWorkflow : Workflow
+{
+    public TranscodeWorkflow()
+    {
+        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"});
+    }
+}
+```
+
+//Following example will reschedule the activity on failure.
+public class TranscodeWorkflow : Workflow
+{
+    public TranscodeWorkflow()
+    {
+        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"})
+                                            .OnFailure(Reschedule);
+    }
+}
+```
+
+
+
+
+
+
 
