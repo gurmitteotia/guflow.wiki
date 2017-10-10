@@ -12,7 +12,7 @@
   * [Custom workflow actions](Custom-workflow-actions)
   * [Dependency graph](dependencygraph)
   * [Deflow algorithm](deflowalgorithm)
-  * [Workflow events](workflowevents)
+  * [Workflow events](Workflow-events)
 * [Activites](activities)
   * [First activity](firstactivity)
   * [Hosting activity](hostingactivity)
