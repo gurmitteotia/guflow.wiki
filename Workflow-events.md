@@ -1,79 +1,45 @@
-In workflow you can handle workflow events to return custom action. e.g. you can handle signal event like below:
+qWorkflow events are those, which are not associated with a scheduled element- activity, timer, child workflow or lamdba. Examples of workflow events are signal event, cancel request event or workflow specific failure event. Guflow gives you complete control on handling all the workflow events.
 
+To handle a workflow event you will-
+* Define a method in your workflow with return type as void or WorkflowAction
+* Decorate the method with WorkflowEventAttribute
+
+Suppose you want to handle signal event in your workflow. One of the way you can write event handler is like below:
 ```cs
-[WorkflowDescription("1.0")]
 public class OrderWorkflow : Workflow
 {
-   [WorkflowEvent(EventName.Signal)]
-   public WorkflowAction InventoryUpdated(WorkflowSignaledEvent @event)
-   {
-       //Many possibilities here...
-       return Jump.ToActivity<OrderItem>();
 
-      //Or return Ignore()
-   }
+    [WorkflowEvent(EventName.Signal)]
+    public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
+    {
+       return Jump.ToActivity<FullfillOrderActivity>();
+    }
 }
 ```
-you can use different signatures for declaring the workflow event methods. 
 
-1. Workflow event methods can return void or WorkflowAction. "Void" return type means you're ignoring the workflow event.
-examples:
+You can declare the signature of workflow event handler in many ways to suit your requirement or style. Guflow gives you following options in declaring the workflow event handler method:
+1. Return type can be void: If you do not want to return a workflow action then you can define the return type as void. 
 ```cs
-....
-// Following example will ignore the CancelRequestFailed event.
-[WorkflowEvent(EventName.CancelRequestFailed)]
-public void Ignore()
+ public class OrderWorkflow : Workflow
+ {
+    [WorkflowEvent(EventName.CancelRequestFailed)]
+    public void OnCancellationFailure()
+    {
+      //Log and return nothing.
+    }
+ }
+```
+1. Method arguments are optional: If you're not interested in event details then do not pass any argument.
+2. Method argument can be "workflow event type": Each of workflow event is associated with a event type. e.g. Signal event is represented by WorkflowSignaledEvent and Cancel request is represented by WorkflowCancellationRequestEvent. You can find more details about all supported workflow events and their type in following section. You can pass whole "workflow event type" object as method argument.
+```cs
+public class OrderWorkflow : Workflow
 {
+    [WorkflowEvent(EventName.Signal)]
+    public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
+    {
+        //In this case it will schedule a activity when workflow receives the signal
+        return Jump.ToActivity<FullfillOrderActivity>();
+    }
 }
 ```
-```cs
-....
-// Following example will return WorkflowAction CancelRequestFailed event.
-[WorkflowEvent(EventName.CancelRequestFailed)]
-public WorkflowAction CancelFailed()
-{
-    return Fail("reason", "detail");
-}
-```
-Workflow event method does not allow any other types other than void and WorkflowAction.
-
-1. Method arguments: You have couple of options:
-   *  Do not pass any arguments, if you're not interested
-```cs
-   //In following example signal event arguments are ignored and are not passed to following method 
-   [WorkflowEvent(EventName.Signal)]
-   public WorkflowAction SignalName()
-   {
-      return Fail("reason", "detail");
-   }
-```
-   *  Pass the "Workflow Event" type argument
-```cs
-   //In following WorkflowSignaledEvent, containing all the signal data, is passed. 
-   [WorkflowEvent(EventName.Signal)]
-   public WorkflowAction SignalName(WorkflowSignaledEvent @event)
-   {
-      return Fail("reason", "detail");
-   }
-```
-   *  Pass the individual properties of "Workflow Event" type argument. Guflow will deserialize these arguments from "Workflow Event" object. 
-
-```cs
-   //In following example 'signalName' and 'input' arguments are deserialized from WorkflowSignaledEvent.SignalName and WorkflowSignaledEvent.Input properties.
-   [WorkflowEvent(EventName.Signal)]
-   public WorkflowAction SignalName(string signalName, string input)
-   {
-      return Fail("reason", "detail");
-   }
-```
-
-   *  Pass the individual properties of "Workflow Event" type argument as custom type.This is useful if source properties contain complex data in JSON format. 
-```cs
-   //In following example input arguments will be deserialized from WorkflowSignaledEvent.Input property.
-   [WorkflowEvent(EventName.Signal)]
-   public WorkflowAction SignalName(MyCustomInput input)
-   {
-      return Fail("reason", "detail");
-   }
-```
-If argument name is not found in "Workflow Event Type" object then default value is passed. However if argument value can not be deserialized because of conversion issues then exception is throws.
+3. Method arguments can be individual properties of "workflow event type": You can selectively choose the properties of associated "workflow event type" as method arguments. These arguments does not need to be of same type as source properties. Guflow can successfully populate arguments when source is
