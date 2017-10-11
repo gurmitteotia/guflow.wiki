@@ -53,3 +53,24 @@ public class OrderWorkflow : Workflow
         return Ignore();
     }
 }
+4. Method arguments can custom type: If one of the property of "workflow event type" contains JSON format data then Guflow can directly deserialize in to a custom type argument:
+``cs
+public class OrderWorkflow : Workflow
+{
+    //In following example InventoryData argument will be deserialized from WorkflowSignaledEvent.Input property
+    [WorkflowEvent(EventName.Signal)]
+    public WorkflowAction InventoryUpdated(string signalName, InventoryData input)
+    {
+        return Ignore();
+    }
+}
+
+Notes: 
+1. Only void and WorkflowAction are supported as return type for workflow event handler. In case of other type a run time will be thrown.
+1. While populating the method arguments, Guflow will look for same name property (case insensitive) in corresponding "workflow event type" object and covert/deserialize/copy over it to target argument. A runtime exception is thrown when source property can not be converted/deseralized/assigned to method argument. However if it can not find a corresponding property in "workflow event type" object then method argument is assigned default value.
+
+In workflow you can handle following workflow events:
+
+1. **WorkflowStarted**: This event is raised when workflow is started. Default behaviour for this event is to schedule all startup elements. However you can provide any custom action by providing the handler for this event. Corresponding "workflow event type" for this event is [WorkflowStartedEvent](workflowstartedevent).
+1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is [WorkflowSignaledEvent](workflowstartedevent).
+1. **SignalFailed**: This event is raised when current workflow is failed to send signal events to other workflows. Just like your workflow can receive signal from other program/workflows, it can also send send signals to other workflows for collaboration. Default behaviour on this event is to fail the workflow. Corresponding "workflow event type" for this event is [WorkflowSignalFailedEvent](workflowstartedevent).
