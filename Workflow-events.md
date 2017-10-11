@@ -64,7 +64,7 @@ public class OrderWorkflow : Workflow
         return Ignore();
     }
 }
-
+```
 Notes: 
 1. Only void and WorkflowAction are supported as return type for workflow event handler. In case of other type a run time will be thrown.
 1. While populating the method arguments, Guflow will look for same name property (case insensitive) in corresponding "workflow event type" object and covert/deserialize/copy over it to target argument. A runtime exception is thrown when source property can not be converted/deseralized/assigned to method argument. However if it can not find a corresponding property in "workflow event type" object then method argument is assigned default value.
@@ -74,3 +74,6 @@ In workflow you can handle following workflow events:
 1. **WorkflowStarted**: This event is raised when workflow is started. Default behaviour for this event is to schedule all startup elements. However you can provide any custom action by providing the handler for this event. Corresponding "workflow event type" for this event is [WorkflowStartedEvent](workflowstartedevent).
 1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is [WorkflowSignaledEvent](workflowstartedevent).
 1. **SignalFailed**: This event is raised when current workflow is failed to send signal events to other workflows. Just like your workflow can receive signal from other program/workflows, it can also send send signals to other workflows for collaboration. Default behaviour on this event is to fail the workflow. Corresponding "workflow event type" for this event is [WorkflowSignalFailedEvent](workflowstartedevent).
+1. **CancelRequest**: This event is raised when your workflow receives the cancellation request. Default behaviour for this event is to cancel the workflow immediately. However you can provide a handler and cancel the scheduled elements before cancelling the workflow. Corresponding "workflow event type" for this event is [WorkflowCancellationRequestedEvent](workflowstartedevent).
+1. **CancelRequestFailed**: This event is raised when Amazon SWF is failed to send cancellation request to other workflows. Just like your workflow can receive cancellation request from other workflow/program, it can also send cancellation request to other workflows. Default behaviour on this event is to fail the workflow.  Corresponding "workflow event type" for this event is [WorkflowCancellationRequestFailedEvent](workflowstartedevent).
+1. **CompletionFailed**: This event is raised there is failure in completing the workflow. A workflow is completed implicitly when there are no more children it schedule or you explicitly complete by "CompleteWorkflow" workflow action. Default behaviour for this event is to fail the workflow. Corresponding "workflow event type" for this event is [WorkflowCompletionFailedEvent](workflowstartedevent).
