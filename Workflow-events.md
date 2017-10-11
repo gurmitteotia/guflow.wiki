@@ -1,10 +1,10 @@
-qWorkflow events are those, which are not associated with a scheduled element- activity, timer, child workflow or lamdba. Examples of workflow events are signal event, cancel request event or workflow specific failure event. Guflow gives you complete control on handling all the workflow events.
+Workflow events are not associated with a scheduled element- activity, timer, child workflow or lamdba. Examples of workflow events are signal event, cancel request event or workflow specific failure event. Guflow gives you complete control on handling all the workflow events.
 
 To handle a workflow event you will-
 * Define a method in your workflow with return type as void or WorkflowAction
 * Decorate the method with WorkflowEventAttribute
 
-Suppose you want to handle signal event in your workflow. One of the way you can write event handler is like below:
+To handle a signal event in workflow you can define a handler like below:
 ```cs
 public class OrderWorkflow : Workflow
 {
@@ -42,4 +42,14 @@ public class OrderWorkflow : Workflow
     }
 }
 ```
-3. Method arguments can be individual properties of "workflow event type": You can selectively choose the properties of associated "workflow event type" as method arguments. These arguments does not need to be of same type as source properties. Guflow can successfully populate arguments when source is
+3. Method arguments can be individual properties of "workflow event type": You can selectively choose the properties of associated "workflow event type" as method arguments. These arguments does not need to be of same type as source properties. Guflow can successfully populate arguments when argument name is same as one of the source property and it convertible from it.
+```cs
+public class OrderWorkflow : Workflow
+{
+    //In following example signalName and input is populated from WorkflowSignaledEvent's properties
+    [WorkflowEvent(EventName.Signal)]
+    public WorkflowAction InventoryUpdated(string signalName, string input)
+    {
+        return Ignore();
+    }
+}
