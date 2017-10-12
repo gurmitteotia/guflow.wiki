@@ -1,4 +1,4 @@
-You can host the workflows in Guflow using WorkflowHosts class. Following examples show how to host TranscodeWorkflow
+You can host the workflows in Guflow using WorkflowHosts class. Following example shows how to host TranscodeWorkflow
 ```cs
 var domain = //initialized domain
 using(var host = domain.Host(new TranscodeWorkflow())
