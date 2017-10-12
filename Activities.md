@@ -1,0 +1,1 @@
+Activities are the place where you carry out the workflow. In workflow you schedule the activity to carry out work. An activity can take from few miliseconds to days to complete it work.
