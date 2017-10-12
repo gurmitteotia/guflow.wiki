@@ -7,7 +7,7 @@ using(var host = domain.Host(new TranscodeWorkflow())
    Console.WriteLine("Press a key to terminate the host");
 }
 ```
-Hosting concept is very much specific to Guflow and not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
+Hosting concept is very much specific to Guflow not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
 * Poll for new decision task on Amazon SWF
 * Execute the returned decisions tasks against correct workflow
 * Send the workflow response back to Amazon SWF
