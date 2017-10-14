@@ -1,0 +1,1 @@
+By default ActivitiesHost executes the activity tasks equal to number of processor core in parallel. 
