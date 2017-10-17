@@ -11,7 +11,7 @@
   * [Schedule timers](Schedule-timers)
   * [Custom workflow actions](Custom-workflow-actions)
   * [Dependency graph](dependencygraph)
-  * [Deflow algorithm](deflowalgorithm)
+  * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
 * [Activites](Activities)
   * [First activity](First-activity)
