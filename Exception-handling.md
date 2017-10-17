@@ -1,0 +1,41 @@
+For simple vanilla APIs you will handle the exception using .NET try catch sytanx.
+
+However to deal to hosting related exception, Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand the exception handling, let us relook at how Guflow executes the hosted workflow. Guflow while executing the workflow goes in a loop and executes following steps:
+
+```cs
+while(NotStopped)
+{
+ // Step:1
+ var decisionTask = Poll for decision task 
+
+ // Step: 2
+ var decisions = Execute decision task against workflow
+
+ //Step: 3
+ Send decisions to Amazon SWF
+}
+```
+
+Exception can occur at either of above three steps and Guflow gives you complete control on how to handle the exception at each step. Some of the reasons that can cause exceptions at step 1 are:
+  * Guflow is failed to communicate with Amazon SWF because of network interruption.
+  * Workflow is abruptly terminated when fetching its history events.
+For simplicity let us assume that in first case you want to retry and in second case you want to carry on and in any other case you probably to let to remain unhandled. To handle polling related exception you can register the handler with WorkflowsHost as shown below:
+```cs
+using(var host = domain.Host(new []{new OrderWorkflow())
+{
+  host.OnPollingError(HandlePollingError);
+  host.StartExecution();
+  .....
+}
+private ErrorAction HandlePollingError(Error e)
+{
+  if( e is a network error)
+     return ErrorAction.Retry;
+  if ( e is a Workflow not found error)
+    return ErrorAction.Continue;
+
+  return ErrorAction.Unhandled;
+}
+```
+
+
