@@ -19,7 +19,7 @@
   * [Activity method](Activity-method)
   * [Throttling activity](Throttling-activity)
   * [Heartbeat](Activity-heartbeat)
-* [Exception handling](exceptionhandling)
+* [Exception handling](Exception-handling)
 * [Logging](logging)
 * [API](apis)
 * [Tutorial]
