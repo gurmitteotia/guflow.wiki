@@ -21,13 +21,13 @@ Exception can occur at either of above three steps and Guflow gives you complete
   * Workflow is abruptly terminated when fetching its history events.
 For simplicity let us assume that in first case you want to retry and in second case you want to carry on and in any other case you probably to let to remain unhandled. To handle polling related exception you can register the handler with WorkflowsHost as shown below:
 ```cs
-using(var host = domain.Host(new []{new OrderWorkflow())
+using(var host = domain.Host(new []{new OrderWorkflow()))
 {
-  host.OnPollingError(HandlePollingError);
+  host.OnPollingError(HandleError);
   host.StartExecution();
   .....
 }
-private ErrorAction HandlePollingError(Error e)
+private ErrorAction HandleError(Error e)
 {
   if( e is a network error)
      return ErrorAction.Retry;
@@ -37,5 +37,5 @@ private ErrorAction HandlePollingError(Error e)
   return ErrorAction.Unhandled;
 }
 ```
-
+Similarly exception can be raised on step 3. You can
 
