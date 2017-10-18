@@ -1,6 +1,4 @@
-For simple vanilla APIs you will handle the exception using .NET try catch sytanx.
-
-However to deal to hosting related exception, Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand the exception handling, let us relook at how Guflow executes the hosted workflow. Guflow while executing the workflow goes in a loop and executes following steps:
+For simple vanilla APIs you will handle the exception using .NET try catch sytanx. However to deal with hosting related exception, Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model, let us relook at how Guflow executes the hosted workflow. Guflow while executing the workflow goes in a loop and executes following steps:
 
 ```cs
 while(NotStopped)
@@ -36,6 +34,24 @@ private ErrorAction HandleError(Error e)
 
   return ErrorAction.Unhandled;
 }
+
+Similarly exceptions can be raised in step 3 while sending the decisions to Amazon SWF. Similar to polling exception you can handle the response error as show below:
+```cs
+using(var host = domain.Host(new []{new OrderWorkflow()))
+{
+  host.OnResponseError(HandleError);
+  host.StartExecution();
+  .....
+}
 ```
-Similarly exception can be raised on step 3. You can
+Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model. To handle workflow execution related error you will register the handler with generic "OnError" method as shown below:
+```cs
+using(var host = domain.Host(new []{new OrderWorkflow()))
+{
+  host.OnError(HandleError);
+  host.StartExecution();
+  .....
+}
+```
+You should be bit careful while handling error using "OnError" API.
 
