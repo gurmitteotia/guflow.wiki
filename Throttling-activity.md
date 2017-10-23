@@ -1,8 +1,8 @@
-Guflow allows you control the number of activity tasks executing concurrently in a host. By default ActivititesHost executes the activity task concurrently equal to the number of processor core. You can change the activity concurrency level as shown below:
+Guflow allows you control the number of activity tasks executing concurrently in a host. By default ActivititesHost executes the activity tasks concurrently equal to the number of processor's core. You can change the activity concurrency level as shown below:
 ```cs
 using(var host = domain.Host(new []{typeof(Activity1)}))
 {
-  //Below code will allow 10 activity task to be executed concurrently on this host.
+  //Below code will allow 10 activity tasks to be executed concurrently on this host.
   host.Execution = ActivityExecution.Concurrent(10);
   host.StartExecution()
 }  
