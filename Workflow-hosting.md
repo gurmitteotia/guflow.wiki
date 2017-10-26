@@ -1,4 +1,4 @@
-You can host the workflows in Guflow using WorkflowHosts class. Following example shows how to host TranscodeWorkflow
+You can host the workflows in Guflow using WorkflowsHost class. Following example shows how to host TranscodeWorkflow
 ```cs
 var domain = //initialized domain
 using(var host = domain.Host(new TranscodeWorkflow())
@@ -8,7 +8,7 @@ using(var host = domain.Host(new TranscodeWorkflow())
 }
 ```
 Hosting concept is very much specific to Guflow not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
-* Poll for new decision task on Amazon SWF
+* Poll for new decision tasks on Amazon SWF
 * Execute the returned decisions tasks against correct workflow
 * Send the workflow response back to Amazon SWF
 
