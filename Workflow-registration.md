@@ -42,7 +42,7 @@ public class TranscodeWorkflow : Workflow
 }
 ```
   
-To register the workflow with Amazon SWF, Domain class provides various overloaded methods. One of the following overloaded method will register the workflow with SWF by reading the properties of WorkflowDescriptionAttribute for TranscodeWorkflow:
+To register the workflow with Amazon SWF, Domain class provides various overloaded methods. One of the following overloaded method will register the workflow with Amazon SWF by reading the properties of WorkflowDescriptionAttribute for TranscodeWorkflow:
 ```cs
 await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
 ```
