@@ -2,7 +2,7 @@ Note: As of writing this document Guflow allows you to schedule activities and t
 
 Workflows are generally where you write coordination logic and while in activity you carry out actual work. An activity can take anywhere between a second and days to complete its work.  You can learn more about activity hosting and implementation in activity section. 
 
-In Guflow you can schedule the activity
+In Guflow you can schedule the activity as shown below:
 
 ```cs
 public class TranscodeWorkflow : Workflow
@@ -13,10 +13,10 @@ public class TranscodeWorkflow : Workflow
     }
 }
 ```
-
+Note: For above code to compile you need to create the DownloadAcitivity class. Please refer to [Activity section](section) on how to create activities in Guflow.
 For workflow to schedule DownloadActivity it must be registered with Amazon SWF. In above version workflow will extract out the activity information from DownloadActivity and schedule it with Amazon SWF when started.
 
-Above API is good if you have access to activity however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information, as shown below:
+Above API is good if you have access to activity class however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information, as shown below:
 
 ```cs
 public class TranscodeWorkflow : Workflow
@@ -56,10 +56,23 @@ public class TranscodeWorkflow : Workflow
 Both ScheduleActivity methods allow you to pass additional argument - "positional name", which you can use to schedule same activity at different places in a workflow.
 
 ### Dependency graph:
-You can schedule multiple activities or timer in sequence or in parallel in a workflow. When a workflow starts it will schedule the startup items (activities or timers). Startup items are those which does not have any parent items. Once a activity or timer is completed it will schedule its children.
+You can schedule multiple activities or timer in sequence or in parallel in a workflow. When a workflow starts it will schedule the startup items (activities or timers). Startup items are those which does not have any parent items and there can be many startup activities or timer. Once a activity or timer is completed it will schedule its children.
+
+In following example DownloadAcivity will be the startup activities. Once the DownloadActivity is completed then TranscodeWorkflow schedule the TrancodeActivity. 
 
 ```cs
-
+public class TranscodeWorkflow : Workflow
+{
+    public TranscodeWorkflow()
+    {
+        //DownloadActivity is the startup activity, which will be scheduled when workflow is started.
+        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"})
+                                            .OnFailure(Reschedule);
+        //Let us assume for simiplicity that TranscodeActivity will run on same machine where DownloadActivity has run.
+        //While scheduling TranscodeActivity, it read the result of its parent and pass it is input.
+        ScheduleActivity<TranscodeActivity>().After<DownloadActivity>().WithInput(a=>a.Parent().Result().DownloadedPath);
+    }
+}
 ```
 
 
