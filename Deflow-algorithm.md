@@ -18,20 +18,18 @@ In above workflow two branch will start execution in parallel.
 [WorkflowDescription("1.0")]
 public class BookHolidaysWorkflow : Workflow
 {
-	public BookHolidaysWorkflow()
-	{
-		ScheduleActivity<BookFlight>().When(a=>Input.BookFlight);
-		ScheduleActivity<BookFlightFood>().After<BookFlight>().When(a=>Input.AddFlightFood)
-		.WithInput(a=>Input.FlightFoodChoice);
-		
-		ScheduleActivity<BookHotel>().When(a=>Input.BookHotel);
-		ScheduleActivity<AddDinner>().After<BookHotel>().When(a=>Input.AddDinner)
-		.WithInput(a=>Input.DinnerChoice)
+  public BookHolidaysWorkflow()
+  {
+    ScheduleActivity<BookFlight>();
+    ScheduleActivity<BookFlightFood>().After<BookFlight>();
 	
-		ScheduleActivity<ChargeCustomer>().After<BookFlightFood>().After<AddDinner>();
+    ScheduleActivity<BookHotel>()
+    ScheduleActivity<AddDinner>().After<BookHotel>();
+	 
+    ScheduleActivity<ChargeCustomer>().After<BookFlightFood>().After<AddDinner>();
 		
-		ScheduleActivity<SendEmail>().After<ChargeCustomer>();
-	}
+    ScheduleActivity<SendEmail>().After<ChargeCustomer>();
+  }
 }
 ```
 
