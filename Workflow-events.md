@@ -18,7 +18,7 @@ public class OrderWorkflow : Workflow
 ```
 
 You can declare the signature of workflow event handler in many ways to suit your requirement or style. Guflow gives you following options in declaring the workflow event handler method:
-1. Return type can be void: If you do not want to return a workflow action then you can define the return type as void. 
+1. Return type can be void: If you do not want to return a workflow action then you can define the return type as void. In this case workflow event will be ignored. 
 ```cs
  public class OrderWorkflow : Workflow
  {
@@ -53,8 +53,9 @@ public class OrderWorkflow : Workflow
         return Ignore();
     }
 }
+```
 4. Method arguments can custom type: If one of the property of "workflow event type" contains JSON format data then Guflow can directly deserialize in to a custom type argument:
-``cs
+```cs
 public class OrderWorkflow : Workflow
 {
     //In following example InventoryData argument will be deserialized from WorkflowSignaledEvent.Input property
@@ -66,7 +67,7 @@ public class OrderWorkflow : Workflow
 }
 ```
 Notes: 
-1. Only void and WorkflowAction are supported as return type for workflow event handler. In case of other type a run time will be thrown.
+1. Only void and WorkflowAction are supported as return type for workflow event handler. In case of other return type a run time exception will be thrown.
 1. While populating the method arguments, Guflow will look for same name property (case insensitive) in corresponding "workflow event type" object and covert/deserialize/copy over it to target argument. A runtime exception is thrown when source property can not be converted/deseralized/assigned to method argument. However if it can not find a corresponding property in "workflow event type" object then method argument is assigned default value.
 
 In workflow you can handle following workflow events:
