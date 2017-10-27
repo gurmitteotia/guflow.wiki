@@ -1,4 +1,11 @@
-By convention workflow execute certain actions on 
+When a workflow process new history events, it takes action on them. These workflow actions are represented by WorkflowAction class in Guflow.
+
+
+By convention a workflow executes as below:
+
+1. On startup schedule all startup items (activity/timers)
+1. On successful completion of activity/timer, schedule its children
+1. In the end when there are 
 
 - On activity completion schedule the children
 - On activity completion complete the workflow when there are no children
