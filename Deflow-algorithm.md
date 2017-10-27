@@ -8,6 +8,32 @@ Deflow algorithm work as described below:
 
 Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above in your workflow.
 
-Lets us look at some examples to understand how Deflow algorithm works:
+Lets us look at the following example to understand how Deflow algorithm works. Assume we have a workflow to book the holidays and it can schedule the activities as shown in below diagram:
+
+![Workflow image](https://github.com/gurmitteotia/guflow/blob/gh-pages/images/bookholidaysworkflow.png)
+
+In above workflow two branch will start execution in parallel.
+
+```cs
+[WorkflowDescription("1.0")]
+public class BookHolidaysWorkflow : Workflow
+{
+	public BookHolidaysWorkflow()
+	{
+		ScheduleActivity<BookFlight>().When(a=>Input.BookFlight);
+		ScheduleActivity<BookFlightFood>().After<BookFlight>().When(a=>Input.AddFlightFood)
+		.WithInput(a=>Input.FlightFoodChoice);
+		
+		ScheduleActivity<BookHotel>().When(a=>Input.BookHotel);
+		ScheduleActivity<AddDinner>().After<BookHotel>().When(a=>Input.AddDinner)
+		.WithInput(a=>Input.DinnerChoice)
+	
+		ScheduleActivity<ChargeCustomer>().After<BookFlightFood>().After<AddDinner>();
+		
+		ScheduleActivity<SendEmail>().After<ChargeCustomer>();
+	}
+}
+```
+
 
 
