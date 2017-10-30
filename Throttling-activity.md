@@ -14,8 +14,8 @@ You can also configure the ActivityHost to execute only one activity task at a t
 ```cs
 using(var host = domain.Host(new []{typeof(Activity1)}))
 {
-  //Below code will allow 10 activity task to be executed concurrently on this host.
-  host.Execution = ActivityExecution.Sequential;
+  //Following code will configure the host to execute the activity task in 
+  host.Execution = ActivityExecution.OnlyOne;
   host.StartExecution()
 }  
 ```
