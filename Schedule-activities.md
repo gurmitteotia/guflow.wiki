@@ -1,9 +1,8 @@
 Note: As of writing this document Guflow allows you to schedule activities and timer in workflow. Supports of child workflows and lambda are coming soon.
 
-Workflows are generally where you write coordination logic and while in activity you carry out actual work. An activity can take anywhere between a second and days to complete its work.  You can learn more about activity hosting and implementation in activity section. 
+Workflows are the place where you write coordination logic and in activity you carry out actual work. An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in activity section. 
 
 In Guflow you can schedule the activity as shown below:
-
 ```cs
 public class TranscodeWorkflow : Workflow
 {
