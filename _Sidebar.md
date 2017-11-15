@@ -1,5 +1,4 @@
 * [Getting Started](Getting-started)
-  * [Introduction](introduction)
   * [Prerequisite](prerequisite) 
   * [Installation](installation)
 * [Workflows](workflows)
