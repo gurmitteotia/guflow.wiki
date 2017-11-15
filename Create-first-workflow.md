@@ -1,6 +1,6 @@
 To create a workflow in Guflow you need to:
 * Create a class and derive it form Guflow.Workflow class
-* Decorate the newly created with WorkflowDescription attribute and provide
+* Decorate the newly created with WorkflowDescription attribute
 * Provide the required "Version" property  
 
 ```cs
