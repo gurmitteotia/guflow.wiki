@@ -1,17 +1,7 @@
-For Guflow to execute a workflow it needs to be registered with Amazon SWF. There are two ways you can register a workflow in Amazon SWF-
-* Login to Amazon Console and register it from SWF dashboard
-* Let Guflow register the workflow
+### Domain
+In Amazon SWF you register all your workflows and activities under a [domain](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-domains.html). It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production. In Guflow Amazon SWF's domain is represented by Guflow.Domain class. 
 
-Advantage of using the Guflow approach is that it only register it if it is already not registered and it can prove helpful when you use different Amazon SWF configuration in different stages of your build pipeline.
-
-Before we discuss registration let us discuss another important class Guflow.Domain. Guflow.Domain class represents the domain in Amazon SWF. In Amazon SWF you register all your workflows and activities under a domain. It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production.
-
-Again there are two choices to create the domain in SWF:
-* Create from Amazon SWF dashboard
-* Or create from Guflow API
-
-
-Domain class acts as entry point when you interact with Amazon SWF from Guflow. It provide methods to register workflow and activities and also domain itself.
+Guflow.Domain class acts as entry point when you interact with Amazon SWF from Guflow. It provide methods to register workflow and activities and also domain itself. Following example will register the domain "prod" with Amazon SWF if not already registered.
 ```cs
 var domain = new Domain("prod",RegionEndpoint.EUWest1)
 //register the domain
@@ -26,14 +16,22 @@ Guflow relies on "AWSSDK.SimpleWorkflow" library to communicate with Amazon SWF.
   </appSettings>
 </configuration>
 ```
-
-However you have the choice to provide credentials in your code directly by using different constructor for Domain class
+However you have the choice to provide credentials in your code directly by using different constructor for Domain class as show below in example:
 ```cs
 var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
 ```
+### Workflow
+For Guflow to execute a workflow it needs to be registered with Amazon SWF. You can register a workflow with Amazon SWF using either of following approach-
+* Login to Amazon Console and register it from SWF dashboard
+* Or use Guflow API
 
-When registering the workflow with SWF, you have the option to provide additional workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're running the workflow however you can supply them at registration time or when you are about to start the workflow. In Guflow you can provide workflow properties using WorkflowDescriptionAttribute. e.g in following code we have supplied some additional properties for TranscodeWorkflow:
+Advantage of using the Guflow approach is that it only register the workflow if it is not already registered and it can prove helpful when you use different Amazon SWF configuration in different stages of your build pipeline.
 
+To register the workflow with Amazon SWF Guflow.Domain class provides couple of overloaded methods. One of the following overloaded method will register the workflow with Amazon SWF by reading the properties of WorkflowDescriptionAttribute for TranscodeWorkflow:
+```cs
+await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
+```
+Following example shows how you can use WorkflowDescriptionAttribute to provide workflow registration details:
 ```cs
 [WorkflowDescription("1.0", Name="TranscodeWorkflow", Description="Will transcode videos",
 DefaultTaskListName="FastList", DefaultChildPolicy=ChildPolicy.Abandon)]
@@ -41,8 +39,5 @@ public class TranscodeWorkflow : Workflow
 {
 }
 ```
-  
-To register the workflow with Amazon SWF, Domain class provides various overloaded methods. One of the following overloaded method will register the workflow with Amazon SWF by reading the properties of WorkflowDescriptionAttribute for TranscodeWorkflow:
-```cs
-await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
-```
+**Note:**
+While registering the workflow with Amazon SWF, you have the option to provide couple of workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're running the workflow but you have the flexibility to supply them at registration time or when you are about to start the workflow.
