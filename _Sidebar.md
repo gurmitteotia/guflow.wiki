@@ -1,4 +1,4 @@
-* [Getting Started](gettingstarted)
+* [Getting Started](Getting-started)
   * [Introduction](introduction)
   * [Prerequisite](prerequisite) 
   * [Installation](installation)
