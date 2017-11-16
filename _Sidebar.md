@@ -21,4 +21,5 @@
 * [Exception handling](Exception-handling)
 * [Logging](logging)
 * [Tutorial]
-  * [Part 1: Create Workflow](Part-1-Create-empty-workflow)
+  * [Part 1: Create workflow](Part-1-Create-empty-workflow)
+  * [Part 2: Schedule activities](Part-2-Schedule-activities)
