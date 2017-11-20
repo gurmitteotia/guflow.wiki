@@ -20,6 +20,6 @@
   * [Heartbeat](Activity-heartbeat)
 * [Exception handling](Exception-handling)
 * [Logging](logging)
-* [Tutorial]
+* [Tutorial](Tutorial)
   * [Part 1: Create workflow](Part-1-Create-empty-workflow)
   * [Part 2: Schedule activities](Part-2-Schedule-activities)
