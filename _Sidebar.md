@@ -8,7 +8,7 @@
   * [Start workflow](Workflow-execution)
   * [Schedule Activities](Schedule-activities)
   * [Schedule timers](Schedule-timers)
-  * [Custom workflow actions](Custom-workflow-actions)
+  * [Workflow actions](Custom-workflow-actions)
   * [Dependency graph](dependencygraph)
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
