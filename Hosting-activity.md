@@ -1,4 +1,4 @@
-You can host the activities in Guflow using ActivitiesHosts class. Following example shows how to host OrderActivity
+You can host the activities in Guflow using ActivitiesHost class. Following example shows how to host OrderActivity
 ```cs
 //following code expect secret key and access code in application config file.
 var domain = new Domain("domainName", RegionEndPoint.EUWEST1);
