@@ -7,7 +7,7 @@ Guflow:
 * Provide equal supports for scheduling the activities written in other framework/language
 * Supports activity throttling and heartbeat
 * Supports async/sync activity method
-* Supports parallel executing branches
+* Supports parallel executing branches in workflow
 * Carefully designed to support all the relevant features of Amazon SWF. At the time of writing this document Guflow supports:
   * Activity
   * Timer
