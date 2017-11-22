@@ -5,6 +5,7 @@ using(var host = domain.Host(new TranscodeWorkflow())
 {
    host.StartExecution();
    Console.WriteLine("Press a key to terminate the host");
+   Console.ReadKey();
 }
 ```
 Hosting concept is very much specific to Guflow not to Amazon SWF. In Guflow when you host the workflow it goes in execution loop and it executes following steps:
