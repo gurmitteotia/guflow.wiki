@@ -1,11 +1,11 @@
-In activity method you will do that actual work. To create a activity execution method you need to decorate it ExecuteMethodAttribute.
+In activity method you will do that actual work. To create a activity execution method you need to decorate it ExecuteAttribute.
 
 Activity execution methods 
 1. Supports async model: You can write the activity execution method 
 ```cs
 public class OrderActivity : Activity
 {
-   [ExecuteMethod]
+   [Execute]
    public async Task<ActivityResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
