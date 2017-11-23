@@ -1,6 +1,5 @@
-* [Getting Started](Getting-started)
-  * [Prerequisite](prerequisite) 
-  * [Installation](installation)
+* [Prerequisite](prerequisite) 
+* [Installation](installation)
 * [Workflows](workflows)
   * [Creating first workflow](Create-first-workflow)
   * [Registration](Workflow-registration)
