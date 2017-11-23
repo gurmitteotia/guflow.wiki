@@ -9,10 +9,10 @@ public class TranscodeWorkflow : Workflow
 {
 }
 ```
-By convention Guflow uses the class's name as workflow name while interacting with Amazon SWF. However you can override it providing a value in Name property of WorkflowDescriptionAttribute. In above example Guflow will name above workflow as "TranscodeWorkflow" while interacting with Amazon SWF.
+By convention Guflow uses the class's name as workflow name while interacting with Amazon SWF. However you can override it providing a value in WorkflowDescriptionAttribute.Name property. In above example Guflow will name above workflow as "TranscodeWorkflow" while interacting with Amazon SWF.
 
-WorkflowDescription has many other properties which are required to be present when running a workflow instance. However Guflow (and also Amazon SWF) provides you the flexibility to supply them at different stage- either during registration or when you are about to start the workflow.
+WorkflowDescriptionAttribute has many other properties which are used by Guflow when registering/or running the workflow. Except WorkflowDescriptionAttribute.Version property, all other properties are optional. However all of them must be present when a workflow is started. You must provide all the properties either when you register the workflow or when you are starting the workflow.
 
-In above example we have defined an empty workflow, which is perfectly valid in Guflow and it will be finished as soon as it is executed.
+In above example we have defined an empty workflow, which is perfectly valid and it will be finished as soon as it is executed.
 
 
