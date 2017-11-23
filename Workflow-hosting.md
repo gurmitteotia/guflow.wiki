@@ -15,7 +15,13 @@ Hosting concept is very much specific to Guflow not to Amazon SWF. In Guflow whe
 
 In above example WorkflowHosts will poll for new decisions task on "DefaultTaskList" which is provided on WorkflowDescriptionAttribute, however you can specify the different task list to poll on by using other overload method:
 ```cs
-host.StartExecution(new TaskQueue("DifferentQueue"))
+var domain = //initialized domain
+using(var host = domain.Host(new TranscodeWorkflow())
+{
+   host.StartExecution(new TaskQueue("some-queuename"));
+   Console.WriteLine("Press a key to terminate the host");
+   Console.ReadKey();
+}
 ```
 Please look at [Exception handling](exceptionhandling) section on handling the exception
 
