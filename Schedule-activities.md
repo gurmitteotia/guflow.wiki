@@ -1,9 +1,16 @@
 Note: As of writing this document Guflow allows you to schedule activities and timer in workflow. Supports of child workflows and lambda are coming soon.
 
-Workflows are the place where you write coordination logic and in activity you carry out actual work. An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](https://github.com/gurmitteotia/guflow/wiki/Activities) section. 
+Workflow is the place where you-
+* Instruct Amazon SWF to schedule activities
+* Write coordination logic to schedule the activities
+* Write logic to collaborate with other workflows
+* Write logic to handle errors in activities.
+
+Workflow logic should be pretty quick in processing the Amazon SWF events and returning the decision back to Amazon SWF. In activities you carry out actual work.An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](https://github.com/gurmitteotia/guflow/wiki/Activities) section. 
 
 In Guflow you can schedule the activity as shown below:
 ```cs
+[WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
 {
     public TranscodeWorkflow()
