@@ -5,8 +5,8 @@ Guflow:
 * Allows you to create complex workflows with ease and flexibility
 * Use async task for polling for new decisions and activity tasks
 * Provide equal supports for scheduling the activities written in other framework/language
-* Supports activity throttling and heartbeat
 * Supports async/sync activity method
+* Supports activity throttling
 * Supports parallel executing branches in workflow
 * Carefully designed to support all the relevant features of Amazon SWF. At the time of writing this document Guflow supports:
   * Activity
@@ -14,5 +14,4 @@ Guflow:
   * Signal
   * Workflow cancellation support
   * Marker
-  * Activity throttling
   * Activity heartbeat and cancellation
