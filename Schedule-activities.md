@@ -61,6 +61,8 @@ public class TranscodeWorkflow : Workflow
 ### Scheduling same activity multiple times:
 Both ScheduleActivity methods allow you to pass additional argument - "positional name", which you can use to schedule same activity at different places in a workflow.
 
+### Activity input
+
 ### Dependency graph:
 You can schedule multiple activities or timer in sequence or in parallel in a workflow. When a workflow starts it will schedule the startup items (activities or timers). Startup items are those which does not have any parent items and there can be many startup activities or timer. Once a activity or timer is completed it will schedule its children.
 
