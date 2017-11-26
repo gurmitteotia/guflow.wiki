@@ -4,7 +4,7 @@ There are two prerequisites to understand and use the Guflow library:
 * Account with Amazon AWS Cloud services
 
 ### Understanding of Amazon SWF:
-Best source of information on Amazon SWF is its [website](https://aws.amazon.com/swf/) and [developer guid](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-welcome.html).
+Best source of information on Amazon SWF is its [website](https://aws.amazon.com/swf/) and [developer guide](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-welcome.html).
 
 Amazon Simple Workflow Service(SWF),running in Amazon Cloud, allows you to create scalable, distributed and fault tolerant workflows and activities. That may sound too much in one sentence but I suggest you head on to Amazon website to understand it more.
 
