@@ -1,4 +1,4 @@
-Guflow is a light weight and fluent API based .net library to ease the programming of Amazon SWF. You can find small introduction about Amazon SWF in next section but I suggest you read up about it at Amazon website. A better understanding of Amazon SWF will be helpful in using Guflow library.
+Guflow is a light weight and fluent API based .Net library to program the Amazon SWF. Amazon Simple Workflow Service(SWF),running in Amazon Cloud, allows you to create scalable, distributed and fault tolerant workflows and activities. A better understanding of Amazon SWF will be helpful in using Guflow library.
 
 ### Guflow features:
 Guflow:
