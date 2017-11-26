@@ -16,7 +16,7 @@ However if you have the scenario where thousands of videos are coming in to your
 Video transcoding is just one of the example where Amazon SWF can be useful. Generally it can be very useful in the scenarios where you need some or all of following features:
 * Workflow steps (activity) can be executed on different machines
 * Elasticity, workers can be spawned and destroyed at will
-* Fault tolerance, worker or machine have malfunction.
+* Fault tolerance, worker or machine can malfunction
 * Coordination among different workflows 
 
 Technically Amazon SWF are collection of REST APIs and you can directly program against them without Guflow but practically it is very complicated and time consuming to write complex workflows using Amazon SWF directly. Infact Amazon has created FlowFramework to program Amazon SWF in Java and Ruby language.
