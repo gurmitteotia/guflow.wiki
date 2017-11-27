@@ -12,6 +12,7 @@
   * [Dependency graph](dependencygraph)
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
+  * [Query APIs](Query-APIs)
 * [Activites](Activities)
   * [First activity](First-activity)
   * [Hosting activity](Hosting-activity)
