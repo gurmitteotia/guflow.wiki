@@ -23,7 +23,7 @@ public class BookingWorkflow : Workflow
 }
 ```  
 
-* Use Workflow.InputAs<CustomInput> method: Returns the deserialized custom object from workflow input. It support deserialization into primitive and custom type. For custom workflow workflow must be started with JSON format input. Following example clarify it further
+* Use Workflow.InputAs<CustomInput> method: Returns the deserialized custom object from workflow input. It support deserialization into primitive and custom type. For custom input, workflow must be started with JSON format input. Following example clarify it further
 
 ```cs
 var domain = new Domain("test", RegionEndpoint.EUWest1);
