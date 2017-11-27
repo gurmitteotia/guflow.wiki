@@ -6,7 +6,7 @@ Workflow is the place where you-
 * Write logic to collaborate with other workflows
 * Write logic to handle errors in activities.
 
-Workflow logic should be pretty quick in processing the Amazon SWF events and returning the decision back to Amazon SWF. In activities you carry out actual work.An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](https://github.com/gurmitteotia/guflow/wiki/Activities) section. 
+Workflow logic should be pretty quick in processing the Amazon SWF events and returning the decision back to Amazon SWF. In activities you carry out actual work.An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](Activities) section. 
 
 In Guflow you can schedule the activity as shown below:
 ```cs
@@ -36,7 +36,7 @@ public class TranscodeWorkflow : Workflow
 ```
 ### Activity input:
 
-By default workflow will pass its input to each activity however you have full control on passing the input to activity. You can compose an activity input either from workflow input or from result of another activity or in any other way you like. Following example show various ways to create activity input
+By default workflow will pass its input to each activity however you have full control on passing the input to activity. You can compose an activity input either from [workflow input](Workflow-input) or from result of another activity or in any other way you like. Following example show various ways to create activity input
 
 ```cs
 [WorkflowDescription("1.0")]
