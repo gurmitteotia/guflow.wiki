@@ -20,7 +20,7 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 Note: For above code to compile you need to create the DownloadAcitivity class. Please refer to [Activity section](section) on how to create activities in Guflow.
-For workflow to schedule DownloadActivity it must be registered with Amazon SWF. In above version workflow will extract out the activity information from DownloadActivity and schedule it with Amazon SWF when started.
+For workflow to schedule DownloadActivity it must be registered with Amazon SWF. In above example workflow will extract out the activity information from ActivityDescriptionAttribute of DownloadActivity and schedule it with Amazon SWF.
 
 Above API is good if you have access to activity class however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information, as shown below:
 
@@ -30,9 +30,31 @@ public class TranscodeWorkflow : Workflow
     public TranscodeWorkflow()
     {
         ScheduleActivity(name:"DownloadActivity", version: "1.0");
+        ....
     }
 }
 ```
+### Activity input:
+
+By default workflow will pass its input to each activity however you have full control on passing the input to activity. You can compose an activity input either from workflow input or from result of another activity or in any other way you like. Following example show various ways to create activity input
+
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+ public TranscodeWorkflow()
+ {
+   ScheduleActivity<DownloadActivity>().WithInput(_=>new {Location= Input.Bucket});
+   
+   ScheudleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>()
+        .WithInput(a=>new {InputFile = a.Parent().Result().DownloadedPath});
+ }
+}
+```
+###Dependencies
+
+### Error handling:
+By default workflow will be failed when an activity has failed or timed out but however can configure to take custom action.  
 
 Guflow gives you full control in managing input and events of scheduling activities. Some of following examples will help you to understand the usage of scheduling APIs
 
@@ -43,6 +65,7 @@ public class TranscodeWorkflow : Workflow
     public TranscodeWorkflow()
     {
         ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"});
+        ....
     }
 }
 ```
