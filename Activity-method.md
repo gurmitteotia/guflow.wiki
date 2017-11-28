@@ -2,7 +2,7 @@
 
 You can write "Activity method" in following different ways to suite you style and requirements: 
 
-* **Asynchronous**: Activity method supports async/await programming model. If you doing some I/O work then your activity can benifit from asynchronous programming approach.
+* **Asynchronous**: Activity method supports async/await programming model. If you are doing some I/O work then your activity can benifit from asynchronous programming approach.
 ```cs
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
