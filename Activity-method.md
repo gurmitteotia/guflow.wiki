@@ -56,7 +56,7 @@ public class ShipOrderActivity : Activity
 }
 ```
 
-* **Custom return type**: Activity execute canGuflow will convert primitive type to string and serialize custom type to JSON and return it is completed response to Amazon SWF. Some of the following examples shows various return type possibilities:
+* **Custom return type**: Activity execute method can have a primitive type of custome as return type. Guflow will convert primitive type to string and serialize the custom type to JSON format and return the outcome as completed response to Amazon SWF. Some of the following examples shows various return type possibilities:
 ```cs
 //This example returns a custom type- OrderResponse. It will be deserialized to JSON when sending the response to Amazon SWF.
 [ActivityDescription("1.0")]
@@ -103,7 +103,7 @@ public class OrderActivity : Activity
 ```
 
 Note: If an unhandled exception escape the activity method then it will be processed as below:
-* If the exception is OperationCanceledException then cancelled response will be send to Amazon SWF. Please look at activity cancellation for more detail.
+* If the exception is OperationCanceledException then cancelled response will be send to Amazon SWF. Please look at [activity cancellation](Activity-heartbeat) for more detail.
 * For any other type of exception, fail response will be send to Amazon SWF. However you can configure activity to not to handle the exception and this case escaped will cause the activity host to be faulted. In faulted state activity host will not poll for any more work on Amazon SWF. Following example configure the activity to not convert the exception in to fail response:
 ```cs
 [ActivityDescription("1.0")]
