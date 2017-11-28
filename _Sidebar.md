@@ -18,7 +18,7 @@
   * [Hosting activity](Hosting-activity)
   * [Activity method](Activity-method)
   * [Throttling activity](Throttling-activity)
-  * [Heartbeat](Activity-heartbeat)
+  * [Heartbeat & cancellation](Activity-heartbeat-and-cancellation)
 * [Exception handling](Exception-handling)
 * [Logging](logging)
 * [Tutorial](Tutorial)
