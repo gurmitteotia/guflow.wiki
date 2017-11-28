@@ -1,16 +1,18 @@
-Guflow is a library for .NET platform to program Amazon SimpleWorkflow. Its fluent api and with customisation support allows you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in pipeline. You can read about the currently supported feature here.
+Guflow .NET library to program Amazon SimpleWorkflow. Its fluent APIs and customization support allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in pipeline. You can read about the currently supported feature [here](home).
 
-For this tutorial I'm assuming you have an account with Amazon AWS and an understanding of Amazon SWF.
+For this tutorial I'm assuming you have an account with Amazon AWS and an understanding of [Amazon SWF](https://aws.amazon.com/swf/).
 
-For ease of learning I have splitted this tutorial in 4 parts. Objective of this part of tutorial is to create an empty workflow which when started will complete immediately.
+For ease of learning I have split this tutorial in 4 parts. Objective of this part of tutorial is to create an empty workflow which will complete immediately when started.
 
 Let us begin with following steps-
 
 * Create a .NET console application
-* Install Guflow from nuget repository Install-Package Guflow
+* Install Guflow from nuget repository 
+```
+Install-Package Guflow
+```
 
-
-Now let us create an empty workflow. To create a workflow in Guflow you need to derive a class from Guflow's Workflow class and decorate it with WorkflowDescription attribute with version as required property.
+Now let us create an empty workflow. To create a workflow in Guflow you need to derive a class from Guflow's Workflow class and decorate it with WorkflowDescription attribute with version as required property, as shown below:
 ```cs
 [WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
@@ -19,8 +21,8 @@ public class TranscodeWorkflow : Workflow
 ```
 WorkflowDescriptionAttribute has many other properties, which technically are not required when declaring the workflow but are required to run a workflow in Amazon SWF. So you have two choices-
 
-  * Either provide all the workflow description attributes when declaring the workflow</li>
-  * Or provide them when running the workflow.
+  * Either provide all the workflow description attributes when declaring the workflow
+  * Or provide them when starting the workflow.
 
 For our tutorial we will provide them while declaring the workflow. Here is above code with additional attributes-
 ```cs
@@ -29,7 +31,7 @@ public class TranscodeWorkflow : Workflow
 {
 }
 ```
-In amazon SWF all workflows and activities are registered in a domain and in Guflow SWF's domain is represented by Domain class. Following examples shows how to register the domain and workflows
+In amazon SWF all workflows and activities are registered in a domain and in Guflow SWF's domain is represented by Guflow.Domain class. Following examples shows how to register the domain and workflows
 ```cs
 var domain = new Domain(name:"tutorial");
 await domain.RegisterAsync(2, "Guflow tutorial");
@@ -45,7 +47,7 @@ using(var hostedWorkflows = domain.Host(new TranscodeWorkflow()))
     Console.ReadKey();
 }
 ```
-Before you run the app, let us configure the AWS credentials for application to call into Amazon SWF. Above code expects the credentials to be provided in App.Config, however you can use different constructor of Domain class to provide credentials in the way you like. You can provide credentials in App.Config in following format-
+Before you run the app, let us configure the AWS credentials for application to call into Amazon SWF. Above code expects the credentials to be provided in App.Config, however you can use different constructor of Gufow.Domain class to provide credentials in the way you like. You can provide credentials in App.Config in following format-
 ```xml
 <configuration>
   <appSettings>
@@ -68,4 +70,4 @@ public class TranscodeWorkflow : Workflow
   }
 }
 ```
-In above code you're telling the Guflow to invoke OnStart method when workflow is started and inside it you're returning a workflow action to fail the workflow. In Guflow, WorkflowEventsAttribute is used to handle workflow specific events and workflow actions are used take decisions. You can explore them in Guflow documentation but let us stick to this tutorial and continue to next part.
+In above code you're telling the Guflow to invoke OnStart method when workflow is started and inside it you're returning a [workflow action](Workflow-action) to fail the workflow. In Guflow, WorkflowEventsAttribute is used to handle workflow specific [events](Workflow-events).
