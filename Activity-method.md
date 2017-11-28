@@ -1,4 +1,4 @@
-"Activity method" is the method defined in your activity class which Guflow will invoke when it receive a new worker task from Amazon SWF. To define a "Activity method" you need to mark a method with "ExecuteAttribute". 
+"Activity method" is a method defined in your activity class which Guflow will invoke when it receive a new worker task from Amazon SWF. To define a "Activity method" you need to mark a method with "ExecuteAttribute". 
 
 You can write "Activity method" in following different ways to suite you style and requirements: 
 
