@@ -30,7 +30,7 @@ public class OrderActivity : Activity
 }
 ```
 
-* **void/async Task return type**: If you do not have the activity response to return to Amazon SWF immediately then the return type of "Activity method" can be either "void" or "async Task" and it is equal to returning "Defer" response. Following two examples have same meaning:
+* **void/async Task return type**: If you do not have the activity response to return to Amazon SWF immediately then the return type of "Activity method" can be either "void" or "async Task". It is equal to returning "Defer" response. Following two examples have same meaning:
 ```cs
 [ActivityDescription("1.0")]
 public class ShipOrderActivity : Activity
