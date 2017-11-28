@@ -104,7 +104,7 @@ public class OrderActivity : Activity
 
 Note: If an unhandled exception escape the activity method then it will be processed as below:
 * If the exception is OperationCanceledException then cancelled response will be send to Amazon SWF. Please look at [activity cancellation](Activity-heartbeat) for more detail.
-* For any other type of exception, fail response will be send to Amazon SWF. However you can configure activity to not to handle the exception and this case escaped will cause the activity host to be faulted. In faulted state activity host will not poll for any more work on Amazon SWF. Following example configure the activity to not convert the exception in to fail response:
+* For any other type of exception, fail response will be send to Amazon SWF. However you can configure activity to not to handle the exception and in this case unescaped exception will cause the activity host to be faulted. In faulted state activity host will not poll for new work on Amazon SWF. Please look at [exception handling](Exception-handling) section to understand how exceptions are propagated in Guflow. Following example configure the activity to not convert the exception in to fail response:
 ```cs
 [ActivityDescription("1.0")]
 public class ShipOrderActivity : Activity
