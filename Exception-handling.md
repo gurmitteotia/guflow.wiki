@@ -7,7 +7,7 @@ while(NotStopped)
  var decisionTask = Poll for decision task 
 
  // Step: 2
- var decisions = Execute decision task against workflow
+ var decisions = Execute new events against a workflow
 
  //Step: 3
  Send decisions to Amazon SWF
