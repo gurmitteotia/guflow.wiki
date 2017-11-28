@@ -16,7 +16,7 @@ public class OrderActivity : Activity
    }
 }
 ```
-* **Synchronous**: If you think that your activity is no going to benefit from asynchronous programming model then you can write the "Activity method" using synchronous style, as shown below:
+* **Synchronous**: If you think that your activity is not going to benefit from asynchronous programming model then you can write the "Activity method" using synchronous style, as shown below:
 ```cs
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
