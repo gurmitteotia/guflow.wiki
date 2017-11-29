@@ -17,7 +17,9 @@ You can also configure the ActivityHost to execute only one activity task at a t
 using(var host = domain.Host(new []{typeof(Activity1)}))
 {
   //Following code will configure the host to execute the activity task in 
-  host.Execution = ActivityExecution.OnlyOne;
-  host.StartExecution()
+  host.Execution = ActivityExecution.Sequential;
+  host.StartExecution();
+  Console.WriteLine("Press any key to terminate");
+  Console.ReadKey();
 }  
 ```
