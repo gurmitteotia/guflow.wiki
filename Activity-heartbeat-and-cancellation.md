@@ -61,8 +61,8 @@ Activity heartbeats are the pulses which worker needs to send to Amazon SWF to l
            }
          }
         ```
-
-In following example workflow is reschedule the activity on timedout:
+### Heartbeat and elasiticity
+Activity heartbeats are quite useful in providing the elasticity in your workflows. Suppose you have created loads of worker machines to deal with the load and you no more need them now. If you simply erase worker machine then worker running on these machine will stop sending heartbeat to Amazon SWF and as a result activity will be timed out and you can easily configure workflow as shown in following example to reschedule the activity for it be processed on other live worker machines:
 ```cs
 public class TranscodeWorkflow : Workflow
 {
@@ -72,9 +72,11 @@ public class TranscodeWorkflow : Workflow
     }
 }
 ```
+### Cancellation
+
 Heartbeat also play important role in collaborative cancellation of activities. When worker is sending the heartbeat to AmazonSWF it also check if running activity is requested to be cancelled. Guflow gives you easy way to respond to cancellation request in your activity.
 
-1. One of the approach is to pass CancellationToken as one of the argument to your activity execution method. Guflow will signal CancellationToken as when it will detect that activity is requested to to be cancelled. Following example clarify it further
+1. One of the approach is to pass CancellationToken as one of the argument to your activity execution method. Guflow will signal CancellationToken as when it will detect that activity is requested to to be cancelled. You can use usual .NET approach to cancel the activity as shown in following example:
 ```cs
 public class OrderActivit: Activity
 {
