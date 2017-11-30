@@ -1,5 +1,5 @@
 ### Heartbeat
-Activity heartbeats are the pulses which worker needs to send to Amazon SWF to let it know that is alive and doing its job. If Amazon SWF does not receive the heartbeat within configured interval it will raise Activity Timedout event. You can configure the workflow to take appropriate action on activity timeout.
+Activity heartbeats are the pulses which worker sends to Amazon SWF to let it know that is alive and doing its job. If Amazon SWF does not receive the heartbeat within configured interval it will raise Activity Timedout event. You can configure the workflow to take appropriate action on activity timeout.
 
 1. **Provide heartbeat timeout**: Heartbeat timeout represent the interval within which Amazon SWF should receive pulse from worker. You can provide heartbeat timeout in ActivityDescriptionAttribute and it will be used while registering the activity with Amazon SWF or you provide/override the heartbeat timeout while scheduling the activity. Following examples shows both approaches:
     ```cs
