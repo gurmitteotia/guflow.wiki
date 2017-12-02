@@ -1,4 +1,7 @@
-For simple vanilla APIs you will handle the exception using .NET try catch sytanx. However to deal with hosting related exception, Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model, let us relook at how Guflow executes the hosted workflow. Guflow while executing the workflow goes in a loop and executes following steps:
+For simple APIs
+
+### Workflow:
+To deal with hosting related exception Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model let us understand how the hosted workflows are executed. HostedWorkflows, when execution is started, goes is in a loop and executes the steps as shown in following example:
 
 ```cs
 while(NotStopped)
@@ -13,45 +16,62 @@ while(NotStopped)
  Send decisions to Amazon SWF
 }
 ```
+Exception can occur at either of above three steps and you get the opportunity to handle them on all of them. HostedWorkflows provides API, as shown in following example, to handle the exception for all of above steps:
 
-Exception can occur at either of above three steps and Guflow gives you complete control on how to handle the exception at each step. Some of the reasons that can cause exceptions at step 1 are:
-  * Guflow is failed to communicate with Amazon SWF because of network interruption.
-  * Workflow is abruptly terminated when fetching its history events.
-For simplicity let us assume that in first case you want to retry and in second case you want to carry on and in any other case you probably to let to remain unhandled. To handle polling related exception you can register the handler with WorkflowsHost as shown below:
 ```cs
 using(var host = domain.Host(new []{new OrderWorkflow()))
 {
-  host.OnPollingError(HandleError);
-  host.StartExecution();
-  .....
-}
-private ErrorAction HandleError(Error e)
-{
-  if( e is a network error)
-     return ErrorAction.Retry;
-  if ( e is a Workflow not found error)
-    return ErrorAction.Continue;
+  //Use following API you will register the error handler for polling error
+  host.OnPollingError(HandlePollingError);
 
-  return ErrorAction.Unhandled;
+  //Use following API you can register the error handler for execution error. It also acts a fallback handler, which 
+  //means any unhandled polling or response error is also forwarded to this handler.
+  host.OnError(HandleGenericError);
+
+  //Use following API you can register the error handler for response error
+  host.OnResponseError(HandleResponseError);
+  
+  host.StartExecution();
+  Console.WriteLine("Press any key to terminate");
+  Console.ReadKey();
 }
 
-Similarly exceptions can be raised in step 3 while sending the decisions to Amazon SWF. Similar to polling exception you can handle the response error as show below:
-```cs
-using(var host = domain.Host(new []{new OrderWorkflow()))
+private ErrorAction HandlePollingError(Error e)
 {
-  host.OnResponseError(HandleError);
-  host.StartExecution();
-  .....
+  //You can return either of following status depending on error
+  return ErrorAction.Continue; //ErrorAction.Retry // ErrorAction.Unhandled;
+}
+
+private ErrorAction HandleGenericError(Error e)
+{
+  //You can return either of following status depending on error
+  return ErrorAction.Continue; //ErrorAction.Retry // ErrorAction.Unhandled;
+}
+
+private ErrorAction HandleResponseError(Error e)
+{
+  //You can return either of following status depending on error
+  return ErrorAction.Continue; //ErrorAction.Retry // ErrorAction.Unhandled;
 }
 ```
-Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model. To handle workflow execution related error you will register the handler with generic "OnError" method as shown below:
-```cs
-using(var host = domain.Host(new []{new OrderWorkflow()))
-{
-  host.OnError(HandleError);
-  host.StartExecution();
-  .....
-}
-```
-You should be bit careful while handling error using "OnError" API.
+Now let us look at how different ErrorActions impact the execution at step 1 (polling step):
+
+**ErrorAction.Continue**: It will pretty much act like a continue statement in a loop. It will skip the execution of remaining part and start the execution from the starting of loop.
+
+**ErrorAction.Retry**: It will re-execute the same step.
+
+**ErrorAction.Unhandled**: It will forward the error to generic error handler, registered using OnError API.
+If exception remains unhandled then HostedWorkflows become faulted and it no more polls for new history events on Amazon SWF.
+
+Step 3 (Response step) also behave similar to step 1 (polling step). However in case of step 2 any step unhandled exception cause HostedWorflows to become faulted.
+
+
+Some of the reasons that can cause exceptions at step 1/step 3 are:
+  * Network interruption,
+  * Workflow is abruptly terminated or timed out.
+
+Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model.
+
+### Activity:
+
 
