@@ -1,7 +1,7 @@
-For simple APIs
+This section will talk about handling the hosting related exceptions for workflow and activities.
 
 ### Workflow:
-To deal with hosting related exception Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model let us understand how the hosted workflows are executed. HostedWorkflows, when execution is started, goes is in a loop and executes the steps as shown in following example:
+To deal with hosting related exception Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowsHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
 
 ```cs
 while(NotStopped)
@@ -73,5 +73,52 @@ Some of the reasons that can cause exceptions at step 1/step 3 are:
 Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model.
 
 ### Activity:
+Similarly for activities Retry, Unhandled and Continue (RUC) model is followed. Similar to workflows, ActivitiesHost goes in execution loop as shown in following example:
+```cs
+while(NotStopped)
+{
+  //Step 1 Poll for new activity task
+  var activityTask = Poll for new activity task
 
+  //Step 2 execute activity
+  var activityResponse= execute activity for activityTask and start heartbeat if enabled.
 
+  //Step 2 send the activity response to Amazon SWF
+   Send activityResponse
+}
+```
+And just like workflows you can use ActivitiesHost APIs to register the error handler as shown in below example:
+```cs
+using(var host = domain.Host(activities))
+{
+  host.OnPollingError(HandlePollingError);
+  host.OnError(HandleGenericError);
+  host.OnResponseError(HandleResponseError);
+}
+```
+Generic error handler, registered using ActivitiesHost.OnError, get error notification for any heartbeat error and unhandled activity exception. However I would advise to handle heartbeat and activity exceptions in activity itself instead of handling it using generic error handler. Following example clarify it further:
+```cs
+[ActivityDescription("1.0")]
+public class ChargeCustomerActivity : Activity
+{
+  public ChargeCustomerActivit()
+  {
+    //Register error handler for hearbeat
+    Hearbeat.OnError(HandleHearbeatError);
+  }
+  [Execute]
+  public async Task<ActivityResponse> Execute(ChargeInput input)
+  {
+    try
+      {
+         var token = service.ChargeCustomer(customInput);
+         return Complete(token);
+      }
+    catch(PaymentException e)
+    {
+      Log.Result(e);
+      return Fail("Fail to process payment", e.Reason);
+    }
+  }
+}
+```
