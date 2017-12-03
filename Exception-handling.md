@@ -122,3 +122,5 @@ public class ChargeCustomerActivity : Activity
   }
 }
 ```
+### Default error action:
+By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. Let us assume
