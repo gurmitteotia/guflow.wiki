@@ -1,7 +1,7 @@
 This section will talk about handling the hosting related exceptions for workflow and activities.
 
 ### Workflow:
-To deal with hosting related exception Guflow supports Retry, Unhandled and Continue (RUC) model. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowsHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
+Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowsHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
 
 ```cs
 while(NotStopped)
@@ -16,7 +16,7 @@ while(NotStopped)
  Send decisions to Amazon SWF
 }
 ```
-Exception can occur at either of above three steps and you get the opportunity to handle them on all of them. HostedWorkflows provides API, as shown in following example, to handle the exception for all of above steps:
+Exceptions can occur at either of above three steps and you get the opportunity to handle them on all of the above steps. HostedWorkflows provides API, as shown in following example, to handle the exception for all of above steps:
 
 ```cs
 using(var host = domain.Host(new []{new OrderWorkflow()))
@@ -54,17 +54,15 @@ private ErrorAction HandleResponseError(Error e)
   return ErrorAction.Continue; //ErrorAction.Retry // ErrorAction.Unhandled;
 }
 ```
-Now let us look at how different ErrorActions impact the execution at step 1 (polling step):
+Now let us look at how different ErrorActions impact the execution:
 
 **ErrorAction.Continue**: It will pretty much act like a continue statement in a loop. It will skip the execution of remaining part and start the execution from the starting of loop.
 
 **ErrorAction.Retry**: It will re-execute the same step.
 
-**ErrorAction.Unhandled**: It will forward the error to generic error handler, registered using OnError API.
-If exception remains unhandled then HostedWorkflows become faulted and it no more polls for new history events on Amazon SWF.
+**ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using OnError API. If exception remains unhandled by  then HostedWorkflows become faulted and it no more polls for new history events on Amazon SWF.
 
 Step 3 (Response step) also behave similar to step 1 (polling step). However in case of step 2 any step unhandled exception cause HostedWorflows to become faulted.
-
 
 Some of the reasons that can cause exceptions at step 1/step 3 are:
   * Network interruption,
