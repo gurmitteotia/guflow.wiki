@@ -46,43 +46,52 @@ public class TranscodeWorkflow : Workflow
  {
    ScheduleActivity<DownloadActivity>().WithInput(_=>new {Location= Input.Bucket});
    
-   ScheudleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>()
+   ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>()
         .WithInput(a=>new {InputFile = a.Parent().Result().DownloadedPath});
  }
 }
 ```
-###Dependencies
-
 ### Error handling:
-By default workflow will be failed when an activity has failed or timed out but however can configure to take custom action.  
-
-Guflow gives you full control in managing input and events of scheduling activities. Some of following examples will help you to understand the usage of scheduling APIs
-
+By default workflow will be failed when an activity has failed or timed out but however can configure to take custom action as shown in following example:
 ```cs
-//Following example will schedule the DownloadActivity with custom input.
+[WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
 {
-    public TranscodeWorkflow()
-    {
-        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"});
-        ....
-    }
+ public TranscodeWorkflow()
+ {
+   //DownloadActivity will be rescheduled after 2 second timeout, everytime on failure.
+   ScheduleActivity<DownloadActivity>().WithInput(_=>new {Location= Input.Bucket})
+      .OnFailure(a=>Reschedule(a).After(TimeSpan.FromSeconds(2));
+   
+   //TranscodeActivity will be rescheduled immediately on timedout.
+   ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>()
+        .WithInput(a=>new {InputFile = a.Parent().Result().DownloadedPath})
+        .OnTimeout(Reschedule);
+ }
 }
 ```
 
-```cs
-//Following example will reschedule the activity on failure.
-public class TranscodeWorkflow : Workflow
-{
-    public TranscodeWorkflow()
-    {
-        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"})
-                                            .OnFailure(Reschedule);
-    }
-}
-```
 ### Scheduling same activity multiple times:
-Both ScheduleActivity methods allow you to pass additional argument - "positional name", which you can use to schedule same activity at different places in a workflow.
+Both ScheduleActivity methods allow you to pass additional argument - "positional name", which you can use to schedule same activity at different places in a workflow, as shown in following example:
+
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+ public TranscodeWorkflow()
+ {
+    ScheduleActivity<DownloadActivity>().WithInput(_=>new {Location= Input.Bucket});
+      
+   //TranscodeActivity will be scheduled two times
+   ScheduleActivity<TranscodeActivity>("MPEGFormat").AfterActivity<DownloadActivity>()
+        .WithInput(a=>new {Format = "MPEG"});
+
+   ScheduleActivity<TranscodeActivity>("WAVFormat").AfterActivity<DownloadActivity>()
+        .WithInput(a=>new {Format = "WAV"});
+  
+ }
+}
+```
 
 ### Activity input
 
