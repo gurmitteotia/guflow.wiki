@@ -93,30 +93,6 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 
-### Activity input
-
-### Dependency graph:
-You can schedule multiple activities or timer in sequence or in parallel in a workflow. When a workflow starts it will schedule the startup items (activities or timers). Startup items are those which does not have any parent items and there can be many startup activities or timer. Once a activity or timer is completed it will schedule its children.
-
-In following example DownloadAcivity will be the startup activities. Once the DownloadActivity is completed then TranscodeWorkflow schedule the TrancodeActivity. 
-
-```cs
-public class TranscodeWorkflow : Workflow
-{
-    public TranscodeWorkflow()
-    {
-        //DownloadActivity is the startup activity, which will be scheduled when workflow is started.
-        ScheduleActivity<DownloadActivity>().WithInput(a=>new {Location ="S3Bucket"})
-                                            .OnFailure(Reschedule);
-        //Let us assume for simiplicity that TranscodeActivity will run on same machine where DownloadActivity has run.
-        //While scheduling TranscodeActivity, it read the result of its parent and pass it is input.
-        ScheduleActivity<TranscodeActivity>().After<DownloadActivity>().WithInput(a=>a.Parent().Result().DownloadedPath);
-    }
-}
-```
-
-
-
 
 
 
