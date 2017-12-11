@@ -69,10 +69,31 @@ You can implement above workflow as shown below:
 ```
 Things to note in above example:
 * BookRoom and BookFlight are startup activities and will be scheduled in parallel.
-* ChargeCustomer activity will be scheduled only both AddDinner and ChooseSeat activities are completed, irrespective of order they are finished.
+* Up to ChargeCustomer activity, there will be two parallel executing branches of activities.
+* ChargeCustomer activity will be scheduled only when both AddDinner and ChooseSeat activities are completed, irrespective of their order of completion.
 * After SendConfirmation activity is completed, workflow is marked as completed. 
 
 
 
-
+Let schedule the BookHolidaysWorkflow further by including the user choice. e.g. some user my choose to just book hotels while some may book both hotels and flight.
+```cs
+    [WorkflowDescription("1.0")]
+    public class BookHolidaysWorkflow : Workflow
+    {
+      public BookHolidaysWorkflow()
+      {
+        ScheduleActivity<BookRoom>().When(_=>Input.BookHotel);
+    	ScheduleActivity<AddDinner>().AfterActivity<BookRoom>();
+    	
+	ScheduleActivity<BookFlight>().When(_=>Input.BookFlight);
+	ScheduleActivity<ChooseSeat>().AfterActivity<BookFlight>();
+		
+	ScheduleActivity<ChargeCustomer>().AfterActivity<AddDinner>()
+	    .AfterActivity<ChooseSeat>();
+    	ScheduleActivity<SendConfirmation>().AfterActivity<ChargeCustomer>();
+      }
+    }
+```
+**Things to note in above example:**
+* BookRoom or BookFlight can schedule 
  
