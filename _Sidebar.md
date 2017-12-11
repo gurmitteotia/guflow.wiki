@@ -9,6 +9,7 @@
   * [Schedule timers](Schedule-timers)
   * [Workflow input](Workflow-input)
   * [Workflow actions](Custom-workflow-actions)
+  * [Execution branches](Execution-branches)
   * [Dependency graph](dependencygraph)
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
