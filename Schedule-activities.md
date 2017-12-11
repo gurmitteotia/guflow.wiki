@@ -51,6 +51,8 @@ public class TranscodeWorkflow : Workflow
  }
 }
 ```
+**Note:** Please do not pass huge information in activity input, Amazon SWF has the [limitation](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dg-limits.html) of 1 MB in request size.
+
 ### Error handling:
 By default workflow will be failed when an activity has failed or timed out but however can configure to take custom action as shown in following example:
 ```cs
