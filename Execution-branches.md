@@ -1,5 +1,6 @@
 In a workflow you can schedule multiple activities or timers in parallel or in sequence according to your need. Set of "After.." APIs (e.g. AfterActivity, AfterTimer) helps you to set up dependencies between activities and timers.
 
+**Example 1:**
 Let us look at holiday booking workflow in which you want to schedule the activities in the order as shown in following diagram:
 ```
         BookRoom
@@ -33,6 +34,7 @@ Things to note in above example:
 * AddDinner activity will be scheduled after "BookRoom" activity as configured by "AfterActivity" API. 
 * "SendConfirmation" is the last activity in workflow, there are no more children to be scheduled after it, hence workflow will be completed after "SendConfirmation" is successfully completed.
 
+**Example 2:**
 Let us now extend the above workflow to support the booking of flights as shown in following diagram:
 ```
         BookRoom            BookFlight
@@ -74,6 +76,7 @@ Things to note in above example:
 * After SendConfirmation activity is completed, workflow is marked as completed. 
 
 
+**Example 3:**
 
 Let schedule the BookHolidaysWorkflow further by including the user choice. e.g. some user my choose to just book hotels while some may book both hotels and flight.
 ```cs
@@ -95,5 +98,23 @@ Let schedule the BookHolidaysWorkflow further by including the user choice. e.g.
     }
 ```
 **Things to note in above example:**
-* BookRoom or BookFlight can schedule 
- 
+1. BookRoom or BookFlight can be schedule together, if user has decided to choose book hotel and flight.
+2. Only one of the activity BookRoom or BookFlight can be schedule, if user has chosen to book either hotel or flight only.
+3. ChargeCustomer, in 1st scenario will be scheduled after AddDinner and ChooseSeat activity. While in second 2nd scenario it will not wait for activity which is not going to scheduled. e.g. if user has chosen to book just flight and not hotel then ChargeCustomer will be scheduled after ChooseSeat activity.
+
+**Example 4:**
+You can even schedule multiple child after an activity as shown in following diagram:
+```
+         DownloadFile
+             |
+     |`````````````````|        
+     v                 v
+  Transcode         Transcode
+     |                 |    
+     v                 v
+ UploadFile        UploadFile 
+     |                 |
+     `````````|`````````
+              v
+         SendConfirmation
+```
