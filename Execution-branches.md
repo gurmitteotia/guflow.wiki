@@ -28,7 +28,10 @@ Above described workflow can be implemented in Guflow as below:
       }
     }
 ```
-In above example BookRoom is the startup activity because it does not depends on any other activity or timer. BookRoom activity will be scheduled when workflow started. AddDinner activity will be scheduled after "BookRoom" activity as configured by "AfterActivity" API. "SendConfirmation" is the last activity in workflow, there are no more children to be scheduled after it, hence workflow will be completed after "SendConfirmation" is successfully completed.
+Things to note in above example:
+* BookRoom is the startup activity because it does not depends on any other activity or timer. BookRoom activity will be scheduled when workflow started. 
+* AddDinner activity will be scheduled after "BookRoom" activity as configured by "AfterActivity" API. 
+* "SendConfirmation" is the last activity in workflow, there are no more children to be scheduled after it, hence workflow will be completed after "SendConfirmation" is successfully completed.
 
 Let us now extend the above workflow to support the booking of flights as shown in following diagram:
 ```
@@ -64,6 +67,10 @@ You can implement above workflow as shown below:
       }
     }
 ```
+Things to note in above example:
+* BookRoom and BookFlight are startup activities and will be scheduled in parallel.
+* ChargeCustomer activity will be scheduled only both AddDinner and ChooseSeat activities are completed, irrespective of order they are finished.
+* After SendConfirmation activity is completed, workflow is marked as completed. 
 
 
 
