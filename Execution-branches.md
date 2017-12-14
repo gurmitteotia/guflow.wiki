@@ -118,3 +118,29 @@ You can even schedule multiple child after an activity as shown in following dia
               v
          SendConfirmation
 ```
+Above workflow steps can be implemented as follows:
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : WorkflowDescription
+{
+  public TranscodeWorkflow()
+  {
+	 ScheduleActivity<DownloadFile>();
+	 
+	 ScheduleActivity<Transcode>("MP4").AfterActivity<DownloadFile>()
+		.WithInput(_=>new {Format ="MP4"});
+	 ScheduleActivity<UploadFile>("MP4").AfterActivity<Transcode>("MP4");
+	 
+	 ScheduleActivity<Transcode>("WAV").AfterActivity<Download>()
+		.WithInput(_=>new {Format ="WAV"});
+	 ScheduleActivity<UploadFile>("WAV").AfterActivity<Transcode>("WAV");
+	 
+	 
+	 ScheduleActivity<SendConfirmation>().AfterActivity<UploadFile>("MP4")
+			.AfterActivity<UploadFile>("WAV");
+  }  
+}
+```
+In above example for simplicity it is assumed that all these activities are executing on one machines. [TaskListRouting](sample) sample shows how to configure the Transcode and UploadFile activity on the machine where DownloadFile was executed.
+
+Workflow branch execution is powered by [Deflow algorithm](Deflow-algorithm). You can read more about it in next [section](Deflow-algorithm).
