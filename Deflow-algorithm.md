@@ -4,8 +4,8 @@ Deflow algorithm work as described below:
 1. When a workflow is started, schedule all of its startup items.
 1. When a scheduled item is completed then select all its children to schedule next.
 1. When scheduling an item make sure that all of its parent branches are inactive.
-1. When jumping down the executing branch then try to schedule the first joint item as described in step 2
-1. When an item can not be scheduled because scheduling condition is evaluated to false then try to schedule the first joint item as described in step 2 
+1. When jumping down the executing branch then try to schedule the first joint item as described in step 3
+1. When an item can not be scheduled because scheduling condition is evaluated to false then try to schedule the first joint item as described in step 3 
 
 Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow.
 
