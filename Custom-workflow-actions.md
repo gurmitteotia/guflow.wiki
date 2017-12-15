@@ -1,6 +1,6 @@
 When a workflow process new history events, it takes action on them. These workflow actions are represented by WorkflowAction class in Guflow.
 
-Guflow supports following workflow action, which can call in response to a event occurring in workflow:
+Guflow supports following workflow action, which can be called in response to a event occurring in workflow:
 
 1. **CompleteWorkflow**: It will complete the workflow immediately.
 1. **FailWorkflow**: It will fail the workflow immediately
