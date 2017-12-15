@@ -8,7 +8,7 @@
   * [Schedule activities](Schedule-activities)
   * [Schedule timers](Schedule-timers)
   * [Workflow input](Workflow-input)
-  * [Workflow actions](Custom-workflow-actions)
+  * [Workflow actions](Workflow-actions)
   * [Execution branches](Execution-branches)
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
