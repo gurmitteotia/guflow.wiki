@@ -116,6 +116,7 @@ public class TranscodeActivity: Activity
 ### Heartbeat and elasiticity
 Activity heartbeats are quite useful in providing the elasticity in your workflows. Suppose you have created loads of worker machines to deal with the load and you no more need them now. If you simply erase worker machine then worker running on these machine will stop sending heartbeat to Amazon SWF and as a result activity will be timed out and you can easily configure workflow as shown in following example to reschedule the activity for it be processed on other live worker machines:
 ```cs
+[WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
 {
     public TranscodeWorkflow()
@@ -123,6 +124,16 @@ public class TranscodeWorkflow : Workflow
         ScheduleActivity<TranscodeActivity>().OnTimeout(Reschedule);
     }
 }
+//Or you can restart the workflow as shown below
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+    public TranscodeWorkflow()
+    {
+        ScheduleActivity<TranscodeActivity>().OnTimeout(_=>RestartWorkflow());
+    }
+}
+
 ```
 ### Cancellation
 
