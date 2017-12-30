@@ -1,1 +1,1 @@
-Copyright &copy; Gurmit Teotia
+<p align="center">Copyright &copy; Gurmit Teotia</p>
