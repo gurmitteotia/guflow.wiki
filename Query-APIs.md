@@ -11,5 +11,23 @@ Query APIs let you query the workflow history events for various useful informat
 
     **IWorkflowItem.IsActive**: It is a generic APIs available for both timer and activity. It returns true if the timer of or activity is still active in Amazon SWF.
     **IWorkflowItem.AllEvents**: Returns all events for given workflow item.
+    **IWorkflowItem.LatestEvent**: Returns the latest event for given workflow item.
+
+Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a give activity or timer. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
+```
+  EventId      Event
+    101      ActivityCompleted
+    ...
+    94       ActivityStarted
+    ...
+    89       ActivityScheduled
+    ...
+    82       ActivityFailed
+    ...
+    79       ActivityStarted
+    ...
+    71       ActivityScheduled
+```
+
 
  
