@@ -78,7 +78,7 @@ Things to note in above example:
 
 **Example 3:**
 
-Let schedule the BookHolidaysWorkflow further by including the user choice. e.g. some user my choose to just book hotels while some may book both hotels and flight.
+Let us extend the BookHolidaysWorkflow further by including the user choice. e.g. some user my choose to just book hotels while some may book both hotels and flight.
 ```cs
     [WorkflowDescription("1.0")]
     public class BookHolidaysWorkflow : Workflow
