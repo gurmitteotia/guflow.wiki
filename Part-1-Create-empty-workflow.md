@@ -70,4 +70,4 @@ public class TranscodeWorkflow : Workflow
   }
 }
 ```
-In above code you're telling the Guflow to invoke OnStart method when workflow is started and inside it you're returning a [workflow action](Workflow-action) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
+In above code you're telling the Guflow to invoke OnStart method when workflow is started and inside it you're returning a [workflow action](Workflow-actions) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
