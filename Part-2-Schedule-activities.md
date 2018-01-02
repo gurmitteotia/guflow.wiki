@@ -50,9 +50,9 @@ public class DownloadActivity : Activity
 ```
 
 Minimum requirement in Guflow to create an activity is to 
--Derive a class from Activity class 
--Decorate it with ActivityDescription attribute. 
--And implement a method with ActivityMethod attribute
+* Derive a class from Activity class 
+* Decorate it with ActivityDescription attribute. 
+* And implement a method with ActivityMethod attribute
 
 In ActivityDescription, "Version" property is only required property. By default activity's name is derived from class name but you can override by setting the Name property of ActivityDescription. Other properties of ActivityDescription are optional while registering the activity but are required while scheduling the activity. Either you provide these activity attributes at registration time or at scheduling time. For this tutorial, we will provide these attributes at registration time.
 
