@@ -7,7 +7,7 @@ To create a activity in Guflow you need to:
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-     [ExecuteMethod]
+     [ActivityMethod]
      public ActivityResponse Execute(string input)
      {
          return Complete(new {Status ="OK"});
