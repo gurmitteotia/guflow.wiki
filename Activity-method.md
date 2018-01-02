@@ -2,6 +2,7 @@
 
 You can write "Activity method" in following different ways to suite you style and requirements: 
 
+**Sync/Async**
 * **Asynchronous**: Activity method supports async/await programming model. If you are doing some I/O work then your activity can benifit from asynchronous programming approach.
 ```cs
 [ActivityDescription("1.0")]
@@ -29,6 +30,7 @@ public class OrderActivity : Activity
    }
 }
 ```
+**Return types**:
 
 * **void/async Task return type**: If you do not have the activity response to return to Amazon SWF immediately then the return type of "Activity method" can be either "void" or "async Task". It is equal to returning "Defer" response. Following two examples have same meaning:
 ```cs
@@ -104,7 +106,7 @@ public class OrderActivity : Activity
 
 Note: If an unhandled exception escape the activity method then it will be processed as below:
 * If the exception is OperationCanceledException then cancelled response will be send to Amazon SWF. Please look at [activity cancellation](Activity-heartbeat) for more detail.
-* For any other type of exception, fail response will be send to Amazon SWF. However you can configure activity to not to handle the exception and in this case unescaped exception will cause the activity host to be faulted. In faulted state activity host will not poll for new work on Amazon SWF. Please look at [exception handling](Exception-handling) section to understand how exceptions are propagated in Guflow. Following example configure the activity to not convert the exception in to fail response:
+* For any other type of exception, fail response will be send to Amazon SWF. However you can configure activity to not to handle the exception and in this case unescaped exception will be forwarded to ActivitiesHost's generic handler and by default it is ignored. Please look at [exception handling](Exception-handling) section to understand how exceptions are propagated in Guflow. Following example configure the activity to not convert the exception in to fail response:
 ```cs
 [ActivityDescription("1.0")]
 public class ShipOrderActivity : Activity
