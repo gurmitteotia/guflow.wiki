@@ -25,4 +25,4 @@
   * [Part 1: Create workflow](Part-1-Create-empty-workflow)
   * [Part 2: Schedule activities](Part-2-Schedule-activities)
   * [Part 3: Task routing](Part-3-Task-routing)
-  * [Part 4: Error handling(Part-4-Error handling)
+  * [Part 4: Error handling](Part-4-Error handling)
