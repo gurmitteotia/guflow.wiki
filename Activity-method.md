@@ -124,3 +124,23 @@ public class ShipOrderActivity : Activity
    }
 }
 ```
+**Arguments:**
+
+* Pass ActivityArgs to access all the information in raw form.
+* Pass individual properties of ActivityArgs: In this case Guflow will try to populate the argument from the same name property for ActivityArg and if required if can convert/deserialized the property value to argument value. Following example clarify it further:
+```cs
+[ActivityDescription("1.0")]
+public class TranscodeActivity : Activity
+{
+  [ActivityMethod]
+  public async Task<ActivityResponse> Execute(string workflowId, Input input)
+  {
+    return Complete("done");
+  }
+  public class Input
+  {
+    public string Format;
+    public string FilePath;
+  }
+}
+```
