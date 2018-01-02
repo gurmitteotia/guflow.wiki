@@ -13,7 +13,7 @@ Query APIs let you query the workflow history events for various useful informat
 
     **IWorkflowItem.AllEvents**: Returns all events for given workflow item.
 
-    **IWorkflowItem.LatestEvent**: Returns the latest event for given workflow item.
+    **IWorkflowItem.LastEvent**: Returns the latest event for given workflow item.
 
 Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a given activity or timer. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
 ```
@@ -52,4 +52,23 @@ public class TranscodeWorkflow : Workflow
    }
 }
 ```
- 
+Similarly you can use various extension methods of IActivityItem to get completed result, failure details etc.
+**IActivityItem.GetResult()**: Returns the result as dynamic object when activity has successfully completed (i.e. its last event is ActivityCompletedEvent) otherwise throws exception.
+**IActivityItem.GetResult<T>**: Returns the result as type T when activity has successfully completed otherwise throws exception.
+
+Following example shows how you can use access activity result-
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+  public TranscodeWorkflow()
+  {
+     ScheduleActivity<DownloadActivity>();
+     ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>() 
+          .WithInput(a=>a.Parent().Result().DownloadedPath);
+     ScheduleActivity<UploadActivity>().AfterActivity<TranscodeActivity>()
+          .WithInput(a=>a.Parent().Result().TranscodedPath);
+     ScheduleActivity<SendConfirmation>().AfterActivity<UploadActivity();
+  }
+}
+```
