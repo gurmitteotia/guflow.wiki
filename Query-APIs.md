@@ -10,10 +10,12 @@ Query APIs let you query the workflow history events for various useful informat
 2. **Workflow children specific query APIs**: Using these APIs you can query the status of any workflow child items. Some these APIs are specific to activity and timer while some common for both. Here is the list of available APIs:
 
     **IWorkflowItem.IsActive**: It is a generic APIs available for both timer and activity. It returns true if the timer of or activity is still active in Amazon SWF.
+
     **IWorkflowItem.AllEvents**: Returns all events for given workflow item.
+
     **IWorkflowItem.LatestEvent**: Returns the latest event for given workflow item.
 
-Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a give activity or timer. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
+Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a given activity or timer. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
 ```
   EventId      Event
     101      ActivityCompleted
@@ -29,5 +31,25 @@ Guflow, does the heavy lifting of parsing the scattered history events and combi
     71       ActivityScheduled
 ```
 
-
+In above example a activity has been to scheduled two times, first time it failed and second time it succeeded. For this activity "IWorkflowItem.AllEvents" method will return two events- ActivityCompletedEvent and ActivityFailedEvent.
+While IWorkflowItem.LatestEvent will return ActivityCompletedEvent. You can use these APIs and other query in taking custom workflow actions:
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+   public TranscodeWorkflow()
+   {
+      ScheduleActivity<DownloadActivity>().OnFailure(RetryTwoTimes);
+   }
+   
+   private WorkflowAction RetryTwoTimes(ActivityFailedEvent event)
+   {
+      // You can write your custom logic here.
+      if(item.AllEvents().OfType<ActivityFailedEvent>().Count() <2 )
+         return Reschedule(item);
+      
+      return DefaultAction(event)
+   }
+}
+```
  
