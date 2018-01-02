@@ -1,4 +1,4 @@
-"Activity method" is a method defined in your activity class which Guflow will invoke when it receive a new worker task from Amazon SWF. To define a "Activity method" you need to mark a method with "ExecuteAttribute". 
+"Activity method" is a method defined in your activity class which Guflow will invoke when it receive a new worker task from Amazon SWF. To define a "Activity method" you need to mark a method with "ActivityMethodAttribute". 
 
 You can write "Activity method" in following different ways to suite you style and requirements: 
 
@@ -7,7 +7,7 @@ You can write "Activity method" in following different ways to suite you style a
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task<ActivityResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -21,7 +21,7 @@ public class OrderActivity : Activity
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public ActivityResponse ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -35,7 +35,7 @@ public class OrderActivity : Activity
 [ActivityDescription("1.0")]
 public class ShipOrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -46,7 +46,7 @@ public class ShipOrderActivity : Activity
 [ActivityDescription("1.0")]
 public class ShipOrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task<ActivityResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -62,7 +62,7 @@ public class ShipOrderActivity : Activity
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task<OrderResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -75,7 +75,7 @@ public class OrderActivity : Activity
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task<int> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -89,7 +89,7 @@ public class OrderActivity : Activity
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
 {
-   [Execute]
+   [ActivityMethod]
    public async Task<ActivityResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
@@ -113,7 +113,7 @@ public class ShipOrderActivity : Activity
   {
     FailOnException = false;
   }
-   [Execute]
+   [ActivityMethod]
    public async Task<ActivityResponse> ExecuteAsync(ActivityArgs args)
    {
      //.....do your work
