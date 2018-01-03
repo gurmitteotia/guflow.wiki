@@ -1,1 +1,1 @@
-In this part of tutorial we will discuss
+In this part of tutorial we will extend the implement to execute the TranscodeActivity and UploadToS3Activity to execute on the same machine where DownloadActivity has executed.
