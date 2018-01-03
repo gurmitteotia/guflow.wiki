@@ -32,7 +32,7 @@ In above example
 
 Note- In above execution is quite serial but Guflows allows you to schedule the activities (or other items) in parallel. In above example we're scheduling the activities written in Guflow but you can schedule the activities written in other frameworks.
 
-Let us write the activities. For the sake of simplicity we will leave out implementation details of activities.
+In the activity implementation, in following section, we will leave out implementation details for the sake of simplicity:
 ```cs
 [ActivityDescription("1.0")]
 public class DownloadActivity : Activity
@@ -65,83 +65,76 @@ In ActivityDescription, "Version" property is only required property. By default
 
 Let us now define DownloadActivity activity with all attributes-
 ```cs
-    [ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
-        DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
-        DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
+  DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
+  DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
 public class DownloadActivity : Activity
 {
  [ActivityMethod]
- public ActivityResult Execute(string downloadFolder)
+ public ActivityResult Execute(Input input)
  {
   //write code to download it from downloadFolder
   Console.WriteLine("Downloading from from S3 bucket {0}",downloadFolder);
-  return Completed("downloaded\path.mov")
+  return new Response(){ DownloadedPath = "local downloaded path"};
+ }
+ private class Response
+ {
+   public string DownloadedPath;
+ }
+ private class Input
+ {
+   public string DownloadFolder;
  }
 }
 ```
 Lets us define our remaining activities-
 ```cs
-    [ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
-        DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
-        DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
-    public class TranscodeActivity : Activity
-    {
-        [Execute]
-        public async Task<Response> Execute(string input)
-        {
-            await Task.Delay(20);
-            return new Response() {TranscodedPath = "ouput file path", PollingQueue = PollingQueue.Download};
-        }
 
-        public class Response
-        {
-            public string TranscodedPath;
-        }
-    }
 
- [ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
-        DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
-        DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
-    public class UploadToS3Activity : Activity
-    {
-        [Execute]
-        public async Task<string> Execute(string input)
-        {
-            //simulate upload to s3
-            await Task.Delay(10);
-            return "done";
-        }
+[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
+    DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
+    DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+public class UploadToS3Activity : Activity
+{
+  [ActivityMethod]
+  public async Task<string> Execute(string input)
+  {
+      //simulate upload to s3
+      await Task.Delay(10);
+      return "done";
+  }
 
-        public class Input
-        {
-            public string FilePath;
-        }
-    }
+  public class Input
+  {
+      public string FilePath;
+  }
+}
+
 ```
 Let us host above workflow and activities-
 ```cs
-            var domain = new Domain("learning", RegionEndpoint.EUWest2);
-            await domain.RegisterAsync(10);
-            var activities = new[]
-            {
-                typeof(DownloadActivity), typeof(TranscodeActivity), typeof(UploadToS3Activity)
-            };
-            foreach (var a in activities)
-                await domain.RegisterActivityAsync(a);
+var domain = new Domain("learning", RegionEndpoint.EUWest2);
+await domain.RegisterAsync(10);
+var activities = new[]
+{
+    typeof(DownloadActivity), typeof(TranscodeActivity), typeof(UploadToS3Activity)
+};
+foreach (var a in activities)
+    await domain.RegisterActivityAsync(a);
 
-            await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
+await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
 
-            using (var workflowHost = domain.Host(new[] { new TranscodeWorkflow() }))
-            using (var activityHost = domain.Host(activities))
-            {
-                workflowHost.StartExecution();
-                activityHost.StartExecution(new TaskQueue(PollingQueue.Download));
-                Console.WriteLine("Press any key to terminate");
-                Console.ReadKey();
-            }
+using (var workflowHost = domain.Host(new[] { new TranscodeWorkflow() }))
+using (var activityHost = domain.Host(activities))
+{
+    workflowHost.StartExecution();
+    activityHost.StartExecution(new TaskQueue(PollingQueue.Download));
+    Console.WriteLine("Press any key to terminate");
+    Console.ReadKey();
+}          
 ```
 
-In above example Guflow expect activities to have default constructor but it allows you to take control of object creation in case you have parameterized constructor as shown in following example:
+In above example Guflow expect activities to have default constructor but it allows you to take control of activity instance creation in case you have parameterized constructor as shown in following example:
 ```cs
     using (var activityHost = domain.Host(activities, t=>_yourServiceLocator.CreateInstance(t))
     {
@@ -151,4 +144,4 @@ In above example Guflow expect activities to have default constructor but it all
     }
 ```
 
-Above setup will work fine if you have only one worker machine to execute all the activities but in reality you may have loads of worker machines to support the load. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A, then TranscodeActivity and UploadToS3Activity should be executed on same machine A but that may not happen in above setup. [Next section](Part-3-Task-routing) takes care of this situation.
+Above setup will work fine if you have only one worker machine to execute all the activities but in reality you may have loads of worker machines to execute the activities. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A, then TranscodeActivity and UploadToS3Activity should be executed on same machine A but that may not happen in above setup. [Next section](Part-3-Task-routing) takes care of this situation.
