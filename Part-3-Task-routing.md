@@ -37,7 +37,29 @@ public class TranscodeWorkflow : WorkflowDescription
 ```
 
 Now let us change the DownloadActivity to return polling task list for dependent activity, rest of the activities will remain same:
-
-
+```cs
+[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
+  DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
+  DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+public class DownloadActivity : Activity
+{
+ [ActivityMethod]
+ public ActivityResult Execute(Input input)
+ {
+  //write code to download it from downloadFolder
+  Console.WriteLine("Downloading from from S3 bucket {0}",downloadFolder);
+  return new Response() {DownloadedPath = "downloaded path", PollingQueue = PollingQueue.Download};
+ }
+ private class Response
+ {
+   public string DownloadedFile;
+   public string PollingQueue;
+ }
+ private class Input
+ {
+   public string DownloadFolder;
+ }
+}
+```
 
 
