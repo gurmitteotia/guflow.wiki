@@ -10,10 +10,12 @@ public class TranscodeWorkflow : Workflow
    ScheduleActivity<DownloadActivity>().WithInput(a=>new {DownloadFolder=Input.SessionId});
  
    ScheduleActivity<TranscodeActivity>().After<DownloadActivity>()
-      .WithInput(a=>new {InputFile= a.Parent().Result().DownloadedFile, Format ="mp4"});
+      .WithInput(a=>new {FilePath= a.Parent().Result().DownloadedFile, Format ="mp4"});
   
    ScheduleActivity<UploadToS3Activity>().After<TranscodeActivity>()
-      .WithInput(a=> new {InputFile= a.Parent().Result.TranscodedFile });
+      .WithInput(a=> new {FilePath= a.Parent().Result.TranscodedFile });
+   
+   ScheduleActivity<SendConfirmationActivity>().AfterActivity<UploadToS3Activity>();
  }
 }
 ```
@@ -47,7 +49,7 @@ public class DownloadActivity : Activity
  }
  private class Response
  {
-   public string DownloadedPath;
+   public string DownloadedFile;
  }
  private class Input
  {
@@ -79,7 +81,7 @@ public class DownloadActivity : Activity
  }
  private class Response
  {
-   public string DownloadedPath;
+   public string DownloadedFile;
  }
  private class Input
  {
@@ -89,7 +91,27 @@ public class DownloadActivity : Activity
 ```
 Lets us define our remaining activities-
 ```cs
-
+[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
+    DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
+    DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+public class TranscodeActivity : Activity
+{
+  [ActivityMethod]
+  public async Task<Response> Execute(Input input)
+  {
+      //simulate upload to s3
+      await Task.Delay(10);
+      return new Response{TranscodedFile ="some file"};
+  }
+  public class Input
+  {
+      public string FilePath;
+  }
+  public class Response
+  {
+    public string TranscodedFile;
+  }
+}
 
 [ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
     DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
@@ -97,18 +119,32 @@ Lets us define our remaining activities-
 public class UploadToS3Activity : Activity
 {
   [ActivityMethod]
-  public async Task<string> Execute(string input)
+  public async Task<string> Execute(Input input)
   {
       //simulate upload to s3
       await Task.Delay(10);
       return "done";
   }
-
   public class Input
   {
       public string FilePath;
   }
 }
+
+[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
+    DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
+    DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+public class SendConfirmationActivity : Activity
+{
+  [ActivityMethod]
+  public async Task<string> Execute(string input)
+  {
+      //simulate send email
+      await Task.Delay(10);
+      return "done";
+  }
+}
+
 
 ```
 Let us host above workflow and activities-
