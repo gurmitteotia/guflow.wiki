@@ -1,0 +1,27 @@
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : WorkflowDescription
+{
+  public TranscodeWorkflow()
+  {
+    //DownloadActivity will be scheduled on its default task list
+	ScheduleActivity<DownloadActivity>()
+			.OnFailure(a=>Reschedule(a).After(Timespan.FromSeconds(2)).UpTo(Limit.Count(3));
+	 
+	//TranscodeActivity will be scheduled on machine where download activity has executed. 
+	ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadFile>()
+		.OnTaskList(a=>a.Parent().Result().PollingQueue)
+		.WithInput(a=> new { InputFile=a.Parent().Result().DownloadedFile, Format ="MP4});
+		.OnTimeout(a=>RestartWorkflow());
+	
+    //TranscodeActivity will be scheduled on machine where download activity has executed.	
+	ScheduleActivity<UploadToS3Activity>().AfterActivity<TranscodeActivity>()
+	    .OnTaskList(_=>Activity<DownloadActivity>().Result().PollingQueue)
+		.WithInput(a=> new { InputFile=a.Parent().Result().TranscodedFile});
+		.OnTimeout(a=>RestartWorkflow());
+	 
+    //SendConfirmationActivity can be executed on any worker machine	 
+	ScheduleActivity<SendConfirmationActivity>().AfterActivity<UploadToS3Activity>();
+  }  
+}
+```
