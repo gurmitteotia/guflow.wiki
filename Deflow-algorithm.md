@@ -6,7 +6,26 @@ Deflow algorithm work as described below:
 1. When scheduling an item make sure that all of its parent branches are inactive.
 1. When a workflow item is causing the branch to be inactive then schedule the first joint item, down the branch, as described in step 3.
 
-Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow.
+Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow. Let us look at following example to to understand it better. Assume you have a workflow which schedule the activities as shown in below
+```
+     A          B
+     |          |
+     C          D
+     |          |
+     ````````````
+          |
+          E
+          |
+          F
+```
+
+* In above workflow A and B are startup activities which will be scheduled in parallel in when workflow is started
+* Activities C and D are scheduled when activities A and B a completed.
+* If activity C is completed before activity D (or other way round) then activity E will not be scheduled because its other parent branch B->D is still active. Later on when activity D is completed, then activity E is scheduled because all of its parent branches are inactive now.
+
+A workflow branch is becomes inactive when:
+* All of its items (activities, timer...) are completed.
+
 
 1. When jumping down the executing branch then try to schedule the first joint item as described in step 3
 1. When an item can not be scheduled because scheduling condition is evaluated to false then try to schedule the first joint item as described in step 3 
