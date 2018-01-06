@@ -17,7 +17,7 @@ Guflow supports following workflow action which can be called in response to a e
 1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs.
 1. **Signal**: It can be used to send signals to other running workflows.
 
-Note:
+**Note**:
 * Workflow actions are additive. You can return more than one compatible workflow actions in response to an event as shown in following example:
 ```cs
 [WorkflowDescription("1.0")]
