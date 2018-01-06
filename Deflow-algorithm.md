@@ -1,12 +1,12 @@
 Scheduling of activities, timer or any other child element is powered by Dependency Flow (Deflow) algorithm. Deflow algorithm simplify the writing of complex workflow involving parallel execution branches and let you schedule elements when multiple parallel activities are finished executing.
 
 Deflow algorithm work as described below:
-1. When a workflow is started, schedule all of its startup items.
-1. When a scheduled item is completed then select all its children to schedule next.
-1. When scheduling an item make sure that all of its parent branches are inactive.
-1. When a workflow item is causing the branch to be inactive then schedule the first joint item, down the branch, as described in step 3.
+1 Schedule startup items(activity, timer....) when workflow is started
+1 Choose all the children to schedule next of completed workflow item
+1 Schedule a item only when all of its parent branch are inactive
+1 Trigger the scheduling of first joint item, according to step 3, when a branch becomes inactive
 
-Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow. Let us look at following example to to understand it better. Assume you have a workflow which schedule the activities as shown in below
+Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow. Let us understand it using through an example:
 ```
      A          B
      |          |
@@ -28,12 +28,8 @@ Above implementation of Deflow algorithm will work very well for many complex sc
 Let us understand the point 4 for deflow algorithm through examples. A workflow branch becomes inactive when:
 * All of its items (activities, timer...) are completed.
 * A workflow item (activity, timer...) is jumping down the branch after joint item. e.g. in above case if activity B or D jumps down after first join item (activity E) to either F or G and branch B->D will become inactive.
-* A workflow item is not scheduled because "When" API is evaluated to false
-* A workflow item has paused the execution of branch without keeping it active.
-
-
-1. When jumping down the executing branch then try to schedule the first joint item as described in step 3
-1. When an item can not be scheduled because scheduling condition is evaluated to false then try to schedule the first joint item as described in step 3 
+* A workflow item is not scheduled because "When" API is evaluated to false. e.g. if  D is not scheduled because its When condition is evaluated to be false, then it will try to trigger the scheduling of activity E.
+* A workflow item has paused the execution of branch without keeping it active. e.g. if activity D pause the execution on its completion then branch B->D will become inactive. 
 
 
 
