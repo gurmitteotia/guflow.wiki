@@ -18,10 +18,12 @@ private static async Task MainAsync(string []args)
 class CustomLog : ILog
 {
    private readonly string _typeName;
-   private ILogger _custom; //It can third party logger
+   private ILogger _custom; //It can be third party logger.
    public ConsoleLog(string typeName)
    {
-       _typeName = typeName;
+      //some third party logger e.g. Log4Net
+      _custom = LogManger.GetLogger(typeName);
+      _typeName = typeName;
    }
    public void Info(string message)
    {
@@ -37,4 +39,8 @@ class CustomLog : ILog
    }
    .....
 }
+```
+and register it with Guflow to be used:
+```cs
+Log.Register(type=>new CustomLog(type.Name));
 ```
