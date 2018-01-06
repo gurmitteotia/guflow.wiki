@@ -17,14 +17,19 @@ Above implementation of Deflow algorithm will work very well for many complex sc
           E
           |
           F
+          |
+          G
 ```
 
 * In above workflow A and B are startup activities which will be scheduled in parallel in when workflow is started
 * Activities C and D are scheduled when activities A and B a completed.
 * If activity C is completed before activity D (or other way round) then activity E will not be scheduled because its other parent branch B->D is still active. Later on when activity D is completed, then activity E is scheduled because all of its parent branches are inactive now.
 
-A workflow branch is becomes inactive when:
+Let us understand the point 4 for deflow algorithm through examples. A workflow branch becomes inactive when:
 * All of its items (activities, timer...) are completed.
+* A workflow item (activity, timer...) is jumping down the branch after joint item. e.g. in above case if activity B or D jumps down after first join item (activity E) to either F or G and branch B->D will become inactive.
+* A workflow item is not scheduled because "When" API is evaluated to false
+* A workflow item has paused the execution of branch without keeping it active.
 
 
 1. When jumping down the executing branch then try to schedule the first joint item as described in step 3
