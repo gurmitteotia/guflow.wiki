@@ -118,5 +118,23 @@ public class ChargeCustomerActivity : Activity
   }
 }
 ```
-### Default error action:
-By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF.
+**Default error action:**
+By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. However you can easily change behaviour as shown below:
+```cs
+using(var host = domain.Host(new []{new TranscodeWorkflow()}))
+{
+   host.OnError(e=>ErrorAction.Unhandled);
+   ...
+}
+```
+
+**Faulted Host:**
+An unhandled exception cause the workflow/activity host to be faulted. A faulted host does not poll for new work any more. You can get the notification fault event as shown below:
+```cs
+using(var host = domain.Host(new []{new TranscodeWorkflow()}))
+{
+   host.OnError(e=>ErrorAction.Unhandled);
+   host.OnFault+=(s,e)=> Environment.FailFast("What will I do now?", e.Exception);
+   ...
+}
+```
