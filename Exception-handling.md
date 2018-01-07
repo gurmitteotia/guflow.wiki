@@ -3,7 +3,7 @@ This section will talk about handling the hosting related exceptions for workflo
 ### Workflow:
 Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowsHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
 
-```cs
+```
 while(NotStopped)
 {
  // Step:1
@@ -21,14 +21,14 @@ Exceptions can occur at either of above three steps and you get the opportunity 
 ```cs
 using(var host = domain.Host(new []{new OrderWorkflow()))
 {
-  //Use following API you will register the error handler for polling error
+  //Using following API you will register the error handler for polling error
   host.OnPollingError(HandlePollingError);
 
   //Use following API you can register the error handler for execution error. It also acts a fallback handler, which 
   //means any unhandled polling or response error is also forwarded to this handler.
   host.OnError(HandleGenericError);
 
-  //Use following API you can register the error handler for response error
+  //Using following API you can register the error handler for response error
   host.OnResponseError(HandleResponseError);
   
   host.StartExecution();
@@ -62,8 +62,6 @@ Now let us look at how different ErrorActions impact the execution:
 
 **ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using OnError API. If exception remains unhandled by  then HostedWorkflows become faulted and it no more polls for new history events on Amazon SWF.
 
-Step 3 (Response step) also behave similar to step 1 (polling step). However in case of step 2 any step unhandled exception cause HostedWorflows to become faulted.
-
 Some of the reasons that can cause exceptions at step 1/step 3 are:
   * Network interruption,
   * Workflow is abruptly terminated or timed out.
@@ -71,7 +69,7 @@ Some of the reasons that can cause exceptions at step 1/step 3 are:
 Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model.
 
 ### Activity:
-Similarly for activities Retry, Unhandled and Continue (RUC) model is followed. Similar to workflows, ActivitiesHost goes in execution loop as shown in following example:
+Similarly activity host supports Retry, Unhandled and Continue (RUC) model. Similar to workflows, ActivitiesHost goes in execution loop as shown in following example:
 ```cs
 while(NotStopped)
 {
@@ -121,4 +119,4 @@ public class ChargeCustomerActivity : Activity
 }
 ```
 ### Default error action:
-By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. Let us assume
+By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. e.g. when workflow host is trying to send the response to Amazon SWF but it failed because of network error. On this network error if you return ErrorAction.Continue then 
