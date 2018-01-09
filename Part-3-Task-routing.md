@@ -1,11 +1,9 @@
 In this part of tutorial we will  TranscodeActivity and UploadToS3Activity on the same worker machine where DownloadActivity was executed. We will use Amazon SWF [task routing](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-task-lists.html#task-routing).
 
-Note: This is just one of the way you can use task routing. Amazon SWF document also discuss other possibilities.
+**Note:** This is just one of the way you can use task routing. Amazon SWF document also discuss other possibilities.
 
-When workflows and activities are hosted for execution, host(for workflows and activities) poll for new work on task list.
-
-
-* DownloadActivity can will be scheduled on default task list, which will be polled by different worker machines and it can be executed on either of them
+We will use following strategy in transcode workflow to achieve the task routing:
+* DownloadActivity will be scheduled on default task list, which will be polled by different worker machines and it can be executed on either of them
 * DownloadActivity in its response sends the task list, specific to this machine, for workflow to schedule the dependent activities on.
 * The host for TranscodeActivity and UploadToS3Activity will be polling on machine specific task list
 * Workflow will schedule the TranscodeActivity and UploadToS3Activity on machine specific task list.
@@ -44,7 +42,7 @@ Now let us change the DownloadActivity to return polling task list for dependent
 public class DownloadActivity : Activity
 {
  [ActivityMethod]
- public ActivityResult Execute(Input input)
+ public async Task<Response> Execute(Input input)
  {
   //write code to download it from downloadFolder
   Console.WriteLine("Downloading from from S3 bucket {0}",downloadFolder);
@@ -60,6 +58,37 @@ public class DownloadActivity : Activity
    public string DownloadFolder;
  }
 }
+
+public class PollingQueue
+{
+        public static string Download = Guid.NewGuid().ToString();
+}
 ```
 
+Now we need to change the hosting strategy to support task routing. We will create two ActivitiesHost, one will host DownloadActivity and SendConfirmation activity and poll on default task while other one will host TranscodeActivity and UploadToS3Activity and will poll on machine specific task list.
+
+```cs
+var domain = new Domain("learning", RegionEndpoint.EUWest2);
+await domain.RegisterAsync(10);
+
+var activities1 = new[]{typeof(DownloadActivity), typeof(SendConfirmationActivity)};
+var activities2 = new[]{typeof(TranscodeActivity), typeof(UploadToS3Activity)};
+
+
+foreach (var a in activities1.Concat(activities2))
+    await domain.RegisterActivityAsync(a);
+
+await domain.RegisterWorkflowAsync<TranscodeWorkflow>();
+
+using (var workflowHost = domain.Host(new[] { new TranscodeWorkflow() }))
+using (var activityHost1 = domain.Host(activities1))
+using (var activityHost2 = domain.Host(activities2))
+{
+    workflowHost.StartExecution();
+	activityHost2.StartExecution(new TaskQueue("dtasklist"));
+    activityHost2.StartExecution(new TaskQueue(PollingQueue.Download));
+    Console.WriteLine("Press any key to terminate");
+    Console.ReadKey();
+}
+```
 
