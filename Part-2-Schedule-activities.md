@@ -156,7 +156,8 @@ var domain = new Domain("learning", RegionEndpoint.EUWest2);
 await domain.RegisterAsync(10);
 var activities = new[]
 {
-    typeof(DownloadActivity), typeof(TranscodeActivity), typeof(UploadToS3Activity)
+    typeof(DownloadActivity), typeof(TranscodeActivity), typeof(UploadToS3Activity),
+    typeof(SendConfirmationActivity)
 };
 foreach (var a in activities)
     await domain.RegisterActivityAsync(a);
@@ -167,7 +168,7 @@ using (var workflowHost = domain.Host(new[] { new TranscodeWorkflow() }))
 using (var activityHost = domain.Host(activities))
 {
     workflowHost.StartExecution();
-    activityHost.StartExecution(new TaskQueue(PollingQueue.Download));
+    activityHost.StartExecution(new TaskQueue("dtasklist"));
     Console.WriteLine("Press any key to terminate");
     Console.ReadKey();
 }          
