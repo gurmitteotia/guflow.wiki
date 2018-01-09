@@ -1,6 +1,8 @@
-Guflow .NET library to program Amazon SimpleWorkflow. Its fluent APIs and customization support allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in pipeline. You can read about the currently supported feature [here](home).
+Guflow is an open source C# .NET library to program the [Amazon SWF](https://aws.amazon.com/swf/). Its fluent APIs and customisation support should allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in [pipeline](https://github.com/gurmitteotia/guflow/projects/1). You can read about the currently supported feature [here](home).
 
 For this tutorial I'm assuming you have an account with Amazon AWS and an understanding of [Amazon SWF](https://aws.amazon.com/swf/).
+
+**Create empty workflow:**
 
 For ease of learning I have split this tutorial in 4 parts. Objective of this part of tutorial is to create an empty workflow which will complete immediately when started.
 
@@ -26,7 +28,8 @@ WorkflowDescriptionAttribute has many other properties, which technically are no
 
 For our tutorial we will provide them while declaring the workflow. Here is above code with additional attributes-
 ```cs
-[WorkflowDescription("1.0", Description= "Transcoding workflow")]
+[WorkflowDescription("1.0", DefaultChildPolicy = ChildPolicy.Terminate,DefaultTaskListName = "dtasklist",
+DefaultExecutionStartToCloseTimeoutInSeconds =10000, DefaultTaskStartToCloseTimeoutInSeconds = 20)]
 public class TranscodeWorkflow : Workflow
 {
 }
@@ -47,7 +50,7 @@ using(var hostedWorkflows = domain.Host(new TranscodeWorkflow()))
     Console.ReadKey();
 }
 ```
-Before you run the app, let us configure the AWS credentials for application to call into Amazon SWF. Above code expects the credentials to be provided in App.Config, however you can use different constructor of Gufow.Domain class to provide credentials in the way you like. You can provide credentials in App.Config in following format-
+Before you run the app, let us configure the AWS credentials for application to call into Amazon SWF. Above code expects the credentials to be provided in App.Config as shown below:
 ```xml
 <configuration>
   <appSettings>
@@ -56,7 +59,9 @@ Before you run the app, let us configure the AWS credentials for application to 
   </appSettings>
 </configuration>
 ```
-Now start the console app and if everything is alright it should register the domain and TranscodeWorkflow with Amazon SWF and start polling for any workflow events on default task list-"transcode". To see it in action you can login to Amazon SWf console and start the TranscodeWorkflow therein. Once the workflow is started it should be completed immediately.
+However you can use different constructor of Gufow.Domain class to provide credentials in the way you like. 
+
+Now start the console app and if everything is alright it should register the domain and TranscodeWorkflow with Amazon SWF and start polling for any workflow events on default task list-"dtasklist". To see it in action you can login to Amazon SWf console and start the TranscodeWorkflow therein. Once the workflow is started it should be completed immediately.
 
 Before we finish this part of tutorial, let us change the TranscodeWorkflow to give you the confidence that it our hosted TranscodeWorkflow which is completing the workflow and not any alien in universe. By default Guflow successfully complete the workflow if it is empty but let us change it to fail the workflow instead-
 ```cs
