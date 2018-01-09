@@ -1,8 +1,10 @@
-In part-1 we created an empty transcoding workflow. In this part of tutorial we will enhance the transcoding workflow to schedule the activities. For this tutorial we will write the activities in Guflow but you can write them in any other framework too.
+In [part-1](Part-1-Create-empty-workflow) we created an empty transcoding workflow. In this part of tutorial we will enhance the transcoding workflow to schedule the activities. For this tutorial we will write the activities in Guflow but you can write them in any other framework too.
 
 Now let us give a meaning to transcode workflow by scheduling the activities-
 ```cs
-[WorkflowDescription("1.0")
+[WorkflowDescription("1.0", DefaultChildPolicy = ChildPolicy.Terminate,
+DefaultExecutionStartToCloseTimeoutInSeconds =10000, DefaultTaskListName = "tasklist",
+DefaultTaskStartToCloseTimeoutInSeconds = 20)]
 public class TranscodeWorkflow : Workflow
 {
  public TranscodeWorkflow()
@@ -32,7 +34,7 @@ In above example
 3. "UploadToS3Activity" is scheduled after "TranscodeActivity" and path of transcoded file is passed as input.
 4.  Workflow is completed after "UploadToS3Activity" is completed.
 
-Note- In above execution is quite serial but Guflows allows you to schedule the activities (or other items) in parallel. In above example we're scheduling the activities written in Guflow but you can schedule the activities written in other frameworks.
+**Note**- In above execution is quite serial but Guflows allows you to schedule the activities (or other items) in parallel[Execution-branches]. In above example we're scheduling the activities written in Guflow but you can schedule the activities written in other frameworks.
 
 In the activity implementation, in following section, we will leave out implementation details for the sake of simplicity:
 ```cs
@@ -60,10 +62,10 @@ public class DownloadActivity : Activity
 
 Minimum requirement in Guflow to create an activity is to 
 * Derive a class from Activity class 
-* Decorate it with ActivityDescription attribute. 
+* Decorate it with ActivityDescriptionAttribute. 
 * And implement a method with ActivityMethod attribute
 
-In ActivityDescription, "Version" property is only required property. By default activity's name is derived from class name but you can override by setting the Name property of ActivityDescription. Other properties of ActivityDescription are optional while registering the activity but are required while scheduling the activity. Either you provide these activity attributes at registration time or at scheduling time. For this tutorial, we will provide these attributes at registration time.
+In ActivityDescriptionAttribute, "Version" is the only required property. By default activity's name is derived from class name but you can override by setting the Name property of ActivityDescriptionAttribute. Other properties of ActivityDescriptionAttribute are optional while registering the activity but are required while scheduling the activity. Either you provide these activity attributes at registration time or at scheduling time. For this tutorial, we will provide these attributes at registration time.
 
 Let us now define DownloadActivity activity with all attributes-
 ```cs
@@ -73,10 +75,11 @@ Let us now define DownloadActivity activity with all attributes-
 public class DownloadActivity : Activity
 {
  [ActivityMethod]
- public ActivityResult Execute(Input input)
+ public async Task<Response> Execute(Input input)
  {
   //write code to download it from downloadFolder
   Console.WriteLine("Downloading from from S3 bucket {0}",downloadFolder);
+  await Task.Delay(10);
   return new Response(){ DownloadedPath = "local downloaded path"};
  }
  private class Response
@@ -97,7 +100,7 @@ Lets us define our remaining activities-
 public class TranscodeActivity : Activity
 {
   [ActivityMethod]
-  public async Task<Response> Execute(Input input)
+  public Response Execute(Input input)
   {
       //simulate upload to s3
       await Task.Delay(10);
@@ -180,4 +183,4 @@ In above example Guflow expect activities to have default constructor but it all
     }
 ```
 
-Above setup will work fine if you have only one worker machine to execute all the activities but in reality you may have loads of worker machines to execute the activities. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A, then TranscodeActivity and UploadToS3Activity should be executed on same machine A but that may not happen in above setup. [Next section](Part-3-Task-routing) takes care of this situation.
+Above setup will work fine if you have only one worker machine to execute all the activities but in reality you may have multiple worker machines to execute the activities. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A, then TranscodeActivity and UploadToS3Activity should be executed on same machine A but that may not happen in above setup. [Next section](Part-3-Task-routing) takes care of this situation.
