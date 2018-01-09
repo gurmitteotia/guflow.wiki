@@ -65,7 +65,8 @@ Now start the console app and if everything is alright it should register the do
 
 Before we finish this part of tutorial, let us change the TranscodeWorkflow to give you the confidence that it our hosted TranscodeWorkflow which is completing the workflow and not any alien in universe. By default Guflow successfully complete the workflow if it is empty but let us change it to fail the workflow instead-
 ```cs
-[WorkflowDescription("1.0")]
+[WorkflowDescription("1.0", DefaultChildPolicy = ChildPolicy.Terminate,DefaultTaskListName = "dtasklist",
+DefaultExecutionStartToCloseTimeoutInSeconds =10000, DefaultTaskStartToCloseTimeoutInSeconds = 20)]
 public class TranscodeWorkflow : Workflow
 {
   [WorkflowEvent(EventName.WorkflowStarted)]
