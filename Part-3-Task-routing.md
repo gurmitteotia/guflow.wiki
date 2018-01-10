@@ -1,4 +1,4 @@
-In this part of tutorial we will  TranscodeActivity and UploadToS3Activity on the same worker machine where DownloadActivity was executed. We will use Amazon SWF [task routing](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-task-lists.html#task-routing).
+In this part of tutorial we will target to execute TranscodeActivity and UploadToS3Activity on the same worker machine where DownloadActivity was executed. We will use Amazon SWF [task routing](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-task-lists.html#task-routing).
 
 **Note:** This is just one of the way you can use task routing. Amazon SWF document also discuss other possibilities.
 
