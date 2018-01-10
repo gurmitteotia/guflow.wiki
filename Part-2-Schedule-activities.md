@@ -64,7 +64,7 @@ public class DownloadActivity : Activity
 Minimum requirement in Guflow to create an activity is to 
 * Derive a class from Activity class 
 * Decorate it with ActivityDescriptionAttribute. 
-* And implement a method with ActivityMethod attribute
+* And implement a method with [ActivityMethod](Activity-method) attribute
 
 In ActivityDescriptionAttribute, "Version" is the only required property. By default activity's name is derived from class name but you can override by setting the Name property of ActivityDescriptionAttribute. Other properties of ActivityDescriptionAttribute are optional while registering the activity but are required while scheduling the activity. Either you provide these activity attributes at registration time or at scheduling time. For this tutorial, we will provide these attributes at registration time.
 
@@ -169,7 +169,7 @@ using (var workflowHost = domain.Host(new[] { new TranscodeWorkflow() }))
 using (var activityHost = domain.Host(activities))
 {
     workflowHost.StartExecution();
-    activityHost.StartExecution(new TaskQueue("dtasklist"));
+    activityHost.StartExecution(new TaskList("dtasklist"));
     Console.WriteLine("Press any key to terminate");
     Console.ReadKey();
 }          
@@ -179,7 +179,7 @@ In above example Guflow expect activities to have default constructor but it all
 ```cs
     using (var activityHost = domain.Host(activities, t=>_yourServiceLocator.CreateInstance(t))
     {
-       activityHost.StartExecution(new TaskQueue("somequeue"));
+       activityHost.StartExecution(new TaskList("somequeue"));
        Console.WriteLine("Press any key to terminate");
        Console.ReadKey();
     }
