@@ -7,18 +7,19 @@ DefaultExecutionStartToCloseTimeoutInSeconds =10000, DefaultTaskListName = "task
 DefaultTaskStartToCloseTimeoutInSeconds = 20)]
 public class TranscodeWorkflow : Workflow
 {
- public TranscodeWorkflow()
- {
-   ScheduleActivity<DownloadActivity>().WithInput(a=>new {DownloadFolder=Input.SessionId});
- 
-   ScheduleActivity<TranscodeActivity>().After<DownloadActivity>()
-      .WithInput(a=>new {FilePath= a.Parent().Result().DownloadedFile, Format ="mp4"});
-  
-   ScheduleActivity<UploadToS3Activity>().After<TranscodeActivity>()
-      .WithInput(a=> new {FilePath= a.Parent().Result.TranscodedFile });
-   
-   ScheduleActivity<SendConfirmationActivity>().AfterActivity<UploadToS3Activity>();
- }
+  public TranscodeWorkflow()
+  {
+    ScheduleActivity<DownloadActivity>();
+
+    ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>()
+        .WithInput(a => new {InputFile = ParentResult(a).DownloadedFile, Format = "MP4"});
+
+    ScheduleActivity<UploadToS3Activity>().AfterActivity<TranscodeActivity>()
+        .WithInput(a => new { InputFile = ParentResult(a).Result().TranscodedFile });
+
+    ScheduleActivity<SendConfirmationActivity>().AfterActivity<UploadToS3Activity>();
+  }
+  private static dynamic ParentResult(IActivityItem a) => a.ParentActivity().Result();
 }
 ```
 
