@@ -65,7 +65,7 @@ public class PollingQueue
 }
 ```
 
-Now we need to change the hosting strategy to support task routing. We will create two ActivitiesHost, one will host DownloadActivity and SendConfirmation activity and poll on default task while other one will host TranscodeActivity and UploadToS3Activity and will poll on machine specific task list.
+Now we need to change the hosting strategy to support task routing. We will create two ActivitiesHost, one will host DownloadActivity and SendConfirmation activity and poll on default task list while other one will host TranscodeActivity and UploadToS3Activity and will poll on machine specific task list.
 
 ```cs
 var domain = new Domain("learning", RegionEndpoint.EUWest2);
