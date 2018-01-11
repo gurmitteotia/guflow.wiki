@@ -42,13 +42,13 @@ public class TranscodeWorkflow : Workflow
       ScheduleActivity<DownloadActivity>().OnFailure(RetryTwoTimes);
    }
    
-   private WorkflowAction RetryTwoTimes(ActivityFailedEvent event)
+   private WorkflowAction RetryTwoTimes(ActivityFailedEvent @event)
    {
       // You can write your custom logic here.
-      if(item.AllEvents().OfType<ActivityFailedEvent>().Count() <2 )
-         return Reschedule(item);
+      if(Activity(@event).AllEvents().OfType<ActivityFailedEvent>().Count() <2 )
+         return Reschedule(@event);
       
-      return DefaultAction(event)
+      return DefaultAction(@event)
    }
 }
 ```
