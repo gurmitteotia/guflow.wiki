@@ -19,7 +19,7 @@
   * [Activity method](Activity-method)
   * [Throttling activity](Throttling-activity)
   * [Heartbeat & cancellation](Activity-heartbeat-and-cancellation)
-* [Exception handling](Exception-handling)
+* [Error handling](Error-handling)
 * [Logging](Logging)
 * [Tutorial](Tutorial)
   * [Part 1: Create workflow](Part-1-Create-empty-workflow)
