@@ -17,22 +17,23 @@ Guflow supports following workflow action which can be called in response to a e
 1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs.
 1. **Signal**: It can be used to send signals to other running workflows.
 
-**Note**:
-* Workflow actions are additive. You can return more than one compatible workflow actions in response to an event as shown in following example:
-```cs
-[WorkflowDescription("1.0")]
-public class TranscodeWorkflow : Workflow
-{
-  public TranscodeWorkflow()
-  { 
-    ScheduleActivity<DownloadActivity>().OnCompletion(a=>Continue(a)+RecordMarker("name", "details"));
-    ...
-  }
-}
-```
-* Return compatible workflow actions in response to an event. e.g. returning two workflow actions- one to complete the workflow and other to schedule an activity together does not make sense. Guflow has a basic filtering mechanism whereby it gives priority to workflow closing WorkflowActions and filter out the non-closing WorkflowAction. In above case Guflow will filter out the workflow action to schedule the activity. If there are multiple workflow closing WorkflowActions then it gives priority in following order:
+**Notes**:
+1. Workflow actions are additive. You can return more than one compatible workflow actions in response to an event as shown in following example:
+    ```cs
+    [WorkflowDescription("1.0")]
+    public class TranscodeWorkflow : Workflow
+    {
+      public TranscodeWorkflow()
+      { 
+        ScheduleActivity<DownloadActivity>().OnCompletion(a=>Continue(a)+RecordMarker("name", "details"));
+        ...
+      }
+    }
+    ```
+1. Return compatible workflow actions in response to an event. e.g. returning two workflow actions- one to complete the workflow and other to schedule an activity together does not make sense. Guflow has a basic filtering mechanism whereby it gives priority to workflow closing WorkflowActions and filter out the non-closing WorkflowAction. In above case Guflow will filter out the workflow action to schedule the activity. If there are multiple workflow closing WorkflowActions then it gives priority in following order:
     * FailWorkflow
     * CancelWorkflow
     * RestartWorkflow
     * CompleteWorkflow
-If in-compatible workflow action are passed to Amazon SWF then a fault/error will generated which, if needed, can be handled using [workflow events][Workflow-events]
+
+If incompatible workflow actions are passed to Amazon SWF then a fault/error event will generated which, if needed, can be handled using [workflow events](Workflow-events). Please see [error handling](Error-handling) for more details.
