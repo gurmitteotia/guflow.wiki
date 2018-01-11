@@ -2,7 +2,7 @@ In Guflow errors are reported by two mechanism:
 * Events
 * Exceptions
 
-1. **Events**: Any error which is reported in history events of workflow is reported as event. e.g. If an activity has send the failed response to Amazon SWF, then it will the recorded as an "activity failed event" in workflows history. You can return a custom workflow action on "activity failed event" as shown below:
+1. **Events**: Any error which is reported in history events of workflow is reported as event and that error event could be associated with a scheduled item (activity, timer...) or with workflow itself.  e.g. If an activity has send the failed response to Amazon SWF, then it will the recorded as an "activity failed event" in workflows history. You can return a custom workflow action on "activity failed event" as shown below:
 
 ```cs
 [WorkflowDescription("1.0")]
