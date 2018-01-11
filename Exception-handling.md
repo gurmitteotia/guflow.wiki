@@ -1,3 +1,37 @@
+In Guflow errors are reported by two mechanism:
+* Events
+* Exceptions
+
+1. **Events**: Any error which is reported in history events of workflow is reported as event. e.g. If an activity has send the failed response to Amazon SWF, then it will the recorded as an "activity failed event" in workflows history. You can return a custom workflow action on "activity failed event" as shown below:
+
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+  public TranscodeWorkflow()
+  {
+    //In following example I'm rescheduling the activity on any failure. Event will provide more details about failure.
+    ScheduleActivity<DownloadActivity>().OnFailure(e=>Reschdule(e));
+  }
+}
+```
+Similarly if you Amazon SWF has failed to send the signal, sent by executing workflow to another workflow, then it also reports it as event ( in guflow it is represented by WorkflowSignalFailedEvent). You can handle these workflow specific failure events using [workflow event] handlers:
+```cs
+[WorkflowDescription("1.0")]
+public class TranscodeWorkflow : Workflow
+{
+  public TranscodeWorkflow()
+  {
+    //In following example I'm rescheduling the activity on any failure. You can access failure details to 
+    //make more informed decision
+    ScheduleActivity<DownloadActivity>();
+  }
+}
+```
+
+**Note:** Default action of any fail/timeout event is to fail the workflow immediately. You need to handle these events if you want take custom action.
+
+**Exceptions**:
 This section will talk about handling the hosting related exceptions for workflow and activities.
 
 ### Workflow:
