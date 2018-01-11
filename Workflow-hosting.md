@@ -23,5 +23,5 @@ using(var host = domain.Host(new TranscodeWorkflow())
    Console.ReadKey();
 }
 ```
-Please look at [error handling](Error-handling) section on handling the exception
+Please look at [error handling](Error-handling) section on handling the hosted related exceptions.
 
