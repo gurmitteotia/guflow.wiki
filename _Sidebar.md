@@ -21,7 +21,7 @@
   * [Heartbeat & cancellation](Activity-heartbeat-and-cancellation)
 * [Error handling](Error-handling)
 * [Logging](Logging)
-* [Tutorial](Tutorial)
+* Tutorial
   * [Part 1: Create workflow](Part-1-Create-empty-workflow)
   * [Part 2: Schedule activities](Part-2-Schedule-activities)
   * [Part 3: Task routing](Part-3-Task-routing)
