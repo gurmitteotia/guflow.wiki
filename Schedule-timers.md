@@ -1,4 +1,4 @@
-In a workflow you can explicitly schedule the timer or you can implicitly use in [custom actions](Custom-actions). In a workflow you can explicitly schedule a timer like below:
+In a workflow you can explicitly schedule the timer or you can implicitly use in [workflow actions](Workflow-actions). In a workflow you can explicitly schedule a timer like below:
 
 ```cs
 public class TranscodeWorkflow : Workflow
