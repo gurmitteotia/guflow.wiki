@@ -58,7 +58,7 @@ When starting a workflow you have the option to provide the workflow input. This
     }
     ```
 
-If you do not like the Workflow.InputAs<> syntax then you can replace default Workflow.Input property with your property to custom workflow input as shown in following example:
+You can replace default Workflow.Input property with your property to custom workflow input as shown in following example:
 ```cs
 [WorkflowDescription("1.0")]
 public class BookingWorkflow : Workflow
