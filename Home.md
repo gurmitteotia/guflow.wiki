@@ -15,3 +15,5 @@ Guflow:
   * Workflow cancellation support
   * Marker
   * Activity heartbeat and cancellation
+
+### Features in pipeline: Please look at [project board](https://github.com/gurmitteotia/guflow/projects/1) to see what is is coming next.
