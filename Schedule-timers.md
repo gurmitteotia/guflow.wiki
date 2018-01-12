@@ -12,7 +12,7 @@ public class TranscodeWorkflow : Workflow
 ```
 Just like activity, timer will be scheduled in Amazon SWF and it does not rely on your local system time.
 
-In workflow you can also timer implicitly with custom action. Following example clarify it further:
+In workflow you can also implicitly use timers with custom action, as shown in following example: 
 ```cs
 public class TranscodeWorkflow : Workflow
 {
