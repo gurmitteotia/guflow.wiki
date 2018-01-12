@@ -6,7 +6,7 @@ Workflow is the place where you-
 * Write logic to collaborate with other workflows
 * Write logic to handle errors in activities.
 
-Workflow logic should be pretty quick in processing the Amazon SWF events and returning the decision back to Amazon SWF. In activities you carry out actual work.An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](Activities) section. 
+Workflow logic should be pretty quick in processing the Amazon SWF events and returning the decision back to Amazon SWF. While in activities you carry out actual work. An activity can take anywhere between few milliseconds to days to complete its work.  You can learn more about activity hosting and implementation in [activity](Activities) section. 
 
 In Guflow you can schedule the activity as shown below:
 ```cs
@@ -19,7 +19,7 @@ public class TranscodeWorkflow : Workflow
     }
 }
 ```
-Note: For above code to compile you need to create the DownloadAcitivity class. Please refer to [Activity section](section) on how to create activities in Guflow.
+**Note:** For above code to compile you need to create the DownloadAcitivity class. Please refer to [Activity section](section) on how to create activities in Guflow.
 For workflow to schedule DownloadActivity it must be registered with Amazon SWF. In above example workflow will extract out the activity information from ActivityDescriptionAttribute of DownloadActivity and schedule it with Amazon SWF.
 
 Above API is good if you have access to activity class however if for some reason you don't have access to activity class or your activity is implemented in other framework/language then you can directly provide scheduling information, as shown below:
@@ -54,7 +54,7 @@ public class TranscodeWorkflow : Workflow
 **Note:** Please do not pass huge information in activity input, Amazon SWF has the [limitation](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dg-limits.html) of 1 MB in request size.
 
 ### Error handling:
-By default workflow will be failed when an activity has failed or timed out but however can configure to take custom action as shown in following example:
+By default workflow will be failed when an activity has failed/timedout however you can configure it to take custom action as shown in following example:
 ```cs
 [WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
