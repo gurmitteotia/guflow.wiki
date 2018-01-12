@@ -74,7 +74,7 @@ public class TranscodeWorkflow : Workflow
 ```
 
 ### Scheduling same activity multiple times:
-Both ScheduleActivity methods allow you to pass additional argument - "positional name", which you can use to schedule same activity at different places in a workflow, as shown in following example:
+Both ScheduleActivity methods allow you to pass additional argument - "positionalName", which you can use to schedule same activity at different places in a workflow, as shown in following example:
 
 ```cs
 [WorkflowDescription("1.0")]
