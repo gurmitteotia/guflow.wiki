@@ -141,6 +141,6 @@ public class TranscodeWorkflow : WorkflowDescription
   }  
 }
 ```
-In above example for simplicity it is assumed that all these activities are executing on one machines. [TaskListRouting](sample) sample shows how to configure the Transcode and UploadFile activity on the machine where DownloadFile was executed.
+In above example for simplicity it is assumed that all these activities are executing on one machines. [TaskListRouting](https://github.com/gurmitteotia/guflow-samples/tree/master/TaskListRouting) sample shows how to configure the Transcode and UploadFile activity on the machine where DownloadFile was executed.
 
 Workflow branch execution is powered by [Deflow algorithm](Deflow-algorithm). You can read more about it in next [section](Deflow-algorithm).
