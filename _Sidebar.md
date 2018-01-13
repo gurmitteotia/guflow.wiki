@@ -21,6 +21,7 @@
   * [Heartbeat & cancellation](Activity-heartbeat-and-cancellation)
 * [Error handling](Error-handling)
 * [Logging](Logging)
+* [Debugging](Debugging)
 * Tutorial
   * [Part 1: Create workflow](Part-1-Create-empty-workflow)
   * [Part 2: Schedule activities](Part-2-Schedule-activities)
