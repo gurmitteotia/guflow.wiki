@@ -34,7 +34,7 @@ In Guflow errors are reported by two mechanism:
 1. **Exceptions**: For any general API (e.g. Domain.RegisterAsync(..)) you will .NET try-catch approach to handle the exception however hosting related exceptions need to be handled in specific and that is what following section talks about.
 
     ### Workflow host exceptions
-    Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowsHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
+    Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
     
     ```
     while(NotStopped)
@@ -102,7 +102,7 @@ In Guflow errors are reported by two mechanism:
     Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model.
     
     ### Activity host exception
-    Similarly activity host supports Retry, Unhandled and Continue (RUC) model. Similar to workflows, ActivitiesHost goes in execution loop as shown in following example:
+    Similarly activity host supports Retry, Unhandled and Continue (RUC) model. Similar to workflows, ActivityHost goes in execution loop as shown in following example:
     ```cs
     while(NotStopped)
     {
@@ -116,7 +116,7 @@ In Guflow errors are reported by two mechanism:
        Send activityResponse
     }
     ```
-    And just like workflows you can use ActivitiesHost APIs to register the error handler as shown in below example:
+    And just like workflows you can use ActivityHost APIs to register the error handler as shown in below example:
     ```cs
     using(var host = domain.Host(activities))
     {
@@ -125,7 +125,7 @@ In Guflow errors are reported by two mechanism:
       host.OnResponseError(HandleResponseError);
     }
     ```
-    Generic error handler, registered using ActivitiesHost.OnError, get error notification for any heartbeat error and unhandled activity exception. However I would advise to handle heartbeat and activity exceptions in activity itself instead of handling it using generic error handler. Following example clarify it further:
+    Generic error handler, registered using ActivityHost.OnError, get error notification for any heartbeat error and unhandled activity exception. However I would advise to handle heartbeat and activity exceptions in activity itself instead of handling it using generic error handler. Following example clarify it further:
     ```cs
     [ActivityDescription("1.0")]
     public class ChargeCustomerActivity : Activity
@@ -152,7 +152,7 @@ In Guflow errors are reported by two mechanism:
     }
     ```
     **Default error action:**
-    By default both ActivitiesHost and WorkflowsHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. However you can easily change behaviour as shown below:
+    By default both ActivityHost and WorkflowHost return ErrorAction.Continue in response to any error and its seems to play well with fault tolerant features of Amazon SWF. However you can easily change behaviour as shown below:
     ```cs
     using(var host = domain.Host(new []{new TranscodeWorkflow()}))
     {
