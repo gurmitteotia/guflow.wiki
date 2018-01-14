@@ -85,7 +85,7 @@ using (var activityHost1 = domain.Host(activities1))
 using (var activityHost2 = domain.Host(activities2))
 {
     workflowHost.StartExecution();
-	activityHost2.StartExecution(new TaskQueue("dtasklist"));
+    activityHost2.StartExecution(new TaskQueue("dtasklist"));
     activityHost2.StartExecution(new TaskQueue(PollingQueue.Download));
     Console.WriteLine("Press any key to terminate");
     Console.ReadKey();
