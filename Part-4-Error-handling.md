@@ -1,4 +1,4 @@
-Guflow gives complete control on how you want to respond to errors. Guflow reports errors using two styles- events and exceptions. You can read more about error handling in [wiki](Error-handling).
+Guflow reports errors using two styles- events and exceptions. You can read more about error handling in [wiki](Error-handling).
 
 In this part of tutorial we will handle the error events. 
 * If DownloadActivity has failed to download the file, we want to reschedule it.
