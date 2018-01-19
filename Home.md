@@ -8,7 +8,7 @@ Guflow:
 * Supports async/sync activity method
 * Supports activity throttling
 * Supports parallel execution of activities and branches in workflow
-* Carefully designed to support all the relevant features of Amazon SWF. At the time of writing this document Guflow supports:
+* Designed to support all the relevant features of Amazon SWF. At the time of writing this document Guflow supports:
   * Activity
   * Timer
   * Signal
