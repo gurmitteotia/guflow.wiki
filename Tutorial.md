@@ -1,5 +1,5 @@
 In this tutorial we will write a video transcoding workflow. It will gradually introduce you to the following concepts-
-* Create and hosting workflows/activities
+* Creating and hosting workflows/activities
 * Scheduling activities
 * Task routing
 * Error handling
