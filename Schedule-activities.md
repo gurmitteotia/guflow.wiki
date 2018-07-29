@@ -1,5 +1,3 @@
-Note: As of writing this document Guflow allows you to schedule activities and timer in workflow. Supports of child workflows and lambda are coming soon.
-
 Workflow is the place where you-
 * Instruct Amazon SWF to schedule activities
 * Write coordination logic to schedule the activities
