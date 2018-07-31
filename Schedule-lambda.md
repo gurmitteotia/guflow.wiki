@@ -1,6 +1,6 @@
 Guflow allows you full orchestrate the executions of AWS Lambda functions. You can schedule the lambda functions as shown in following example:
 ```cs
-[WorkflowDescription("1.0")]
+[WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
 public class BookHolidaysWorkflow : Workflow
 {
   public BookHolidaysWorkflow()
@@ -10,6 +10,9 @@ public class BookHolidaysWorkflow : Workflow
   }
 }
 ```
+###Lambda role
+Create a role, as described in this [article](https://docs.aws.amazon.com/amazonswf/latest/developerguide/lambda-task.html), and provide it either in WorkflowDescriptionAttribute or when starting the workflow. This role is needed by AWS SWF to invoke the lambda functions.
+
 
 ### Lambda input:
 
