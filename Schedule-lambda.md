@@ -6,7 +6,7 @@ public class BookHolidaysWorkflow : Workflow
   public BookHolidaysWorkflow()
   {
      ScheduleLambda("BookHotel");
-     ScheduleLambda("AddDinner).After("BookHotel");
+     ScheduleLambda("AddDinner").After("BookHotel");
   }
 }
 ```
@@ -24,7 +24,7 @@ public class BookHolidaysWorkflow : Workflow
   public BookHolidaysWorkflow()
   {
      ScheduleLambda("BookHotel").WithInput(_=> new {CustomerName = Input.CustomerName});
-     ScheduleLambda("AddDinner)
+     ScheduleLambda("AddDinner")
              .WithInput(l=>new {BookingId = l.ParentLambda().Result().BookingId})
             .After("BookHotel");
   }
@@ -39,11 +39,29 @@ public class BookHolidaysWorkflow : Workflow
 {
   public BookHolidaysWorkflow()
   {
-     //
+     //BookHotel lambda function will be rescheduled on failure. It will retry it for 2 times after which it will fail the workflow.
      ScheduleLambda("BookHotel").OnFailure(e=>Reschedule(e).UpTo(times:2));
      
-     ScheduleLambda("AddDinner).After("BookHotel")
+     //AddDinner lambda will be rescheduled on timedout every time.     
+     ScheduleLambda("AddDinner").After("BookHotel")
                                .OnTimedout(Reschedule);
   }
 }
 ```
+### Scheduling same lambda multiple times
+ScheduleLambda API accept an optional argument "positionalName", which you can use to schedule same lambda function at multiple places in same workflow:
+
+ ```cs
+[WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
+public class BookHolidaysWorkflow : Workflow
+{
+  public BookHolidaysWorkflow()
+  {
+     ScheduleLambda("TranscodeVideo", "WAVFormat").OnFailure(Reschedule);
+     
+     ScheduleLambda("TranscodeVideo", "MP4Format").AfterLambda("TranscodeVideo", "WAVFormat")
+                               .OnTimedout(Reschedule);
+  }
+}
+```
+
