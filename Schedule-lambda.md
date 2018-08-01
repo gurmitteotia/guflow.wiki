@@ -6,13 +6,12 @@ public class BookHolidaysWorkflow : Workflow
   public BookHolidaysWorkflow()
   {
      ScheduleLambda("BookHotel");
-     ScheduleLambda("AddDinner).After("BookHotel"); 
+     ScheduleLambda("AddDinner).After("BookHotel");
   }
 }
 ```
-###Lambda role
+### Lambda role
 Create a role, as described in this [article](https://docs.aws.amazon.com/amazonswf/latest/developerguide/lambda-task.html), and provide it either in WorkflowDescriptionAttribute or when starting the workflow. This role is needed by AWS SWF to invoke the lambda functions.
-
 
 ### Lambda input:
 
@@ -27,7 +26,24 @@ public class BookHolidaysWorkflow : Workflow
      ScheduleLambda("BookHotel").WithInput(_=> new {CustomerName = Input.CustomerName});
      ScheduleLambda("AddDinner)
              .WithInput(l=>new {BookingId = l.ParentLambda().Result().BookingId})
-            .After("BookHotel"); 
+            .After("BookHotel");
+  }
+}
+```
+
+### Error handling:
+By default Guflow will fail the workflow when lambda functions is failed/timedout however you can configure it take custom action as shown in below example:
+ ```cs
+[WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
+public class BookHolidaysWorkflow : Workflow
+{
+  public BookHolidaysWorkflow()
+  {
+     //
+     ScheduleLambda("BookHotel").OnFailure(e=>Reschedule(e).UpTo(times:2));
+     
+     ScheduleLambda("AddDinner).After("BookHotel")
+                               .OnTimedout(Reschedule);
   }
 }
 ```
