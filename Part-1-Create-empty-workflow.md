@@ -1,4 +1,4 @@
-Guflow is an open source C# .NET library to program the [Amazon SWF](https://aws.amazon.com/swf/). Its fluent APIs and customisation support should allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in [pipeline](https://github.com/gurmitteotia/guflow/projects/1). You can read about the currently supported feature [here](home).
+Guflow is an open source C# .NET library to program the [Amazon SWF](https://aws.amazon.com/swf/). Its fluent APIs and customisation support should allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in [pipeline](https://github.com/gurmitteotia/guflow/projects/1). 
 
 For this tutorial I'm assuming you have an account with Amazon AWS and an understanding of [Amazon SWF](https://aws.amazon.com/swf/).
 
