@@ -28,4 +28,4 @@
   * [Part 2: Schedule activities](Part-2-Schedule-activities)
   * [Part 3: Task routing](Part-3-Task-routing)
   * [Part 4: Error handling](Part-4-Error-handling)
-* [Release notes](releasenotes) 
+* [Release notes](Release-notes) 
