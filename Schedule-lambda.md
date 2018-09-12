@@ -1,4 +1,4 @@
-Guflow allows you full orchestrate the executions of AWS Lambda functions. You can schedule the lambda functions as shown in following example:
+Guflow allows you to orchestrate the executions of AWS Lambda functions. You can schedule the lambda functions as shown in following example:
 ```cs
 [WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
 public class BookHolidaysWorkflow : Workflow
