@@ -1,6 +1,5 @@
 ### Domain
-In Amazon SWF you register all your workflows and activities under a [domain](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-domains.html). here*/). Please look at [Workflow](Workflow-registration) about Guflow.Domain class.
-
+In Amazon SWF you register all your workflows and activities under a [domain](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-domains.html). For information on how domain is handled by Guflow, please look at [workflow](Workflow-registration) section.
 ### Registration
 For a workflow to schedule the activity it needs to be registered with Amazon SWF. You can register a activity with Amazon SWF using either of following approach-
 * Login to Amazon Console and register it from SWF dashboard
@@ -24,7 +23,7 @@ public class TranscodeWorkflow : Workflow
 While registering the activity with Amazon SWF, you have the option to provide different activity properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're scheduling the activity but you have the flexibility to supply them at registration time or when you are about to schedule the activity from workflow.
 
 ### Dynamic ActivityDescription
-ActivityDescriptionAttribute will be limiting if you want to change its attribute in different environments. You can provide ActivityDescription dynamically, completely avoiding ActivityDescriptionAttribute, as shown below
+ActivityDescriptionAttribute will be limiting if you want to change its attribute in different environments. You can provide ActivityDescription dynamically as shown below
 ```cs
 public class DownloadActivity: Activity
 {
