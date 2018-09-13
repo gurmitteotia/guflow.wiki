@@ -63,7 +63,7 @@ public class TranscodeWorkflow : Workflow
 ```
 Guflow will look for any static method (without any arguments)/property with WorkflowDescription as return type and returned WorkflowDescription will take priority over WorkflowDescriptionAttribute.
 
-If you need to access config file/database to build WorkflowDescription then it is probably best to create WorkflowDescription with some factory
+If you need to access config file/database to build WorkflowDescription then it is probably best to create WorkflowDescription with some factory but it is entirely up to you on how you layout the code.
 
 ```cs
 public class TranscodeWorkflow : Workflow
@@ -72,4 +72,3 @@ public class TranscodeWorkflow : Workflow
             DescriptionFactory.TranscodeWorkflowDescription();
 }
 ```
-It is entirely up to your taste on how you layout your code.
