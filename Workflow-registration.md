@@ -20,7 +20,7 @@ However you have the choice to provide credentials in your code directly by usin
 ```cs
 var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
 ```
-### Workflow
+### Registration
 For Guflow to execute a workflow it needs to be registered with Amazon SWF. You can register a workflow with Amazon SWF using either of following approach-
 * Login to Amazon Console and register it from SWF dashboard
 * Or use Guflow API
@@ -41,3 +41,35 @@ public class TranscodeWorkflow : Workflow
 ```
 **Note:**
 While registering the workflow with Amazon SWF, you have the option to provide couple of workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're running the workflow but you have the flexibility to supply them at registration time or when you are about to start the workflow.
+
+### Dynamic WorkflowDescription
+WorkflowDescriptionAttribute will be limiting if you want to change its attribute in different environments. You can provide WorkflowDescription dynamically, completely avoiding WorkflowDescriptionAttribute, as shown below
+```cs
+public class TranscodeWorkflow : Workflow
+{
+  public static WorkflowDescription Description=>
+            new WorkflowDescription("1.0")
+            {
+                Name = "test",
+                Description = "desc",
+                DefaultTaskListName = "tname",
+                DefaultExecutionStartToCloseTimeout = TimeSpan.FromSeconds(10),
+                DefaultTaskStartToCloseTimeout = TimeSpan.FromSeconds(9),
+                DefaultChildPolicy= "policy",
+                DefaultLambdaRole ="lambdarole", 
+                DefaultTaskPriority =1
+            };
+}
+```
+Guflow will look for any static method (without any arguments)/property with WorkflowDescription as return type and returned WorkflowDescription will take priority over WorkflowDescriptionAttribute.
+
+If you need to access config file/database to build WorkflowDescription then it is probably best to create WorkflowDescription with some factory
+
+```cs
+public class TranscodeWorkflow : Workflow
+{
+  public static WorkflowDescription Description=>
+            DescriptionFactory.TranscodeWorkflowDescription();
+}
+```
+It is entirely up to your taste on how you layout your code.
