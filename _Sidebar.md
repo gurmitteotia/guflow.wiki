@@ -16,6 +16,7 @@
   * [Query APIs](Query-APIs)
 * [Activites](Activities)
   * [First activity](First-activity)
+  * [Registration](Activity-registration) 
   * [Hosting activity](Hosting-activity)
   * [Activity method](Activity-method)
   * [Throttling activity](Throttling-activity)
