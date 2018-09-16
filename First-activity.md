@@ -25,4 +25,27 @@ From an activity you can return following responses:
 1. **Complete**: It will return the success response to Amazon SWF.
 1. **Cancel**: It will indicate that activity is cancelled.
 1. **Fail**: It will tell the Amazon SWF that activity has failed. By default activity covert any unhandled exception in "activity method" to failed response.
-1.  **Defer**: It will not return any response to Amazon SWF but will help you to return from "activity execution method". This is useful in the case where you do not have response to return to Amazon SWF immediately or you rely on human intervention to return the response.
+1.  **Defer**: It will not return any response to Amazon SWF but will help you to return from "activity execution method". This is useful in the case where you do not have response to return to Amazon SWF immediately or you rely on human intervention to return the response. Once the deferred response is returned then activity can not be cancelled from workflow. You can use following approach to complete/fail the activity for which you have already returned the Defer response:
+```cs
+[ActivityDescription("1.0")]
+public class MyActivity : Activity
+{
+  [ActivityMethod]
+  public ActivityResponse Execute(string taskToken, ActivityInput input)
+  {
+   //Save or persist the task token in database, config or cache ( or whatever suits your implementation)
+   PersitedTokens.TaskToken = taskToken
+   ....
+
+   return Defer;
+  }
+}
+```
+
+Later on whenever you wish to complete/fail the activity then send the response to Amazon SWF using Guflow.Domain class:
+
+```cs
+var domain = ....
+var completeResponse = new ActivityCompletedResponse(PersistedTokens.TaskToken, "result");
+await domain.SentActivityResponse(completedResponse)
+```
