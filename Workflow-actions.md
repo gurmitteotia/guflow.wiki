@@ -1,6 +1,6 @@
 Workflow actions are the instructions which are send to Amazon SWF in response to an event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow.
 
-** Supported workflow actions:**
+**Supported workflow actions:**
 
 1. **CompleteWorkflow**: Completes the workflow immediately with result.
 1. **FailWorkflow**: Fails the workflow immediately with reason and details.
