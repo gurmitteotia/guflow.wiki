@@ -21,6 +21,8 @@
   * [Activity method](Activity-method)
   * [Throttling activity](Throttling-activity)
   * [Heartbeat & cancellation](Activity-heartbeat-and-cancellation)
+* [Unit testing] (Unit-testing)
+* [Performance & scalability](Performance-and-scalability)
 * [Error handling](Error-handling)
 * [Logging](Logging)
 * [Debugging](Debugging)
