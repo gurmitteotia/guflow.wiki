@@ -1,3 +1,6 @@
+[1.1.20](https://www.nuget.org/packages/Guflow/1.1.20)
+   * Implemented LastSimilarEvents API as per [ticket](https://github.com/gurmitteotia/guflow/issues/16)
+
 [1.1.19](https://www.nuget.org/packages/Guflow/1.1.19):
    * Updated the signature of Domain.SendActivityResponse to accept TaskToken (breaking change)
    * Removed activity task token from all activity responses to ease unit testing (breaking change)
