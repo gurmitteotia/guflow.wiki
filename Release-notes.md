@@ -2,7 +2,7 @@
    * Updated the signature of Domain.SendActivityResponse to accept TaskToken (breaking change)
    * Removed activity task token from all activity responses to ease unit testing (breaking change)
    * Fixed the recursion when calling CancelRequest.ForTimer("ATimer") inside Timer.OnCancel API.
-   * Exposed properties on activity response object to easy unit testing. 
+   * Exposed properties on activity response object to ease unit testing. 
 
 [1.1.14](https://www.nuget.org/packages/Guflow/1.1.14):
 
