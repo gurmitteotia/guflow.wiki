@@ -1,4 +1,4 @@
-Scheduling of activities, timer or any other child element is powered by Dependency Flow (Deflow) algorithm. Deflow algorithm simplify the writing of complex workflows involving parallel execution of branches.
+Scheduling of activities, timer or any other child element is powered by simple yet powerful Dependency Flow (Deflow) algorithm. Deflow algorithm simplify the writing of complex workflows involving parallel execution of branches. 
 
 Deflow algorithm works as described below:
 
@@ -30,7 +30,11 @@ Let us understand the point 4 for deflow algorithm through examples. A workflow 
 * All of its items (activities, timer...) are completed.
 * A workflow item (activity, timer...) is jumping down the branch after joint item. e.g. in above case if activity B or D jumps down after first join item (activity E) to either F or G and branch B->D will become inactive.
 * A workflow item is not scheduled because "When" API is evaluated to false. e.g. if  D is not scheduled because its When condition is evaluated to be false, then it will try to trigger the scheduling of activity E.
-* A workflow item has paused the execution of branch without keeping it active. e.g. if activity D pause the execution on its completion then branch B->D will become inactive. 
+* A workflow item has paused the execution of branch without keeping it active. e.g. if activity D pause the execution on its completion then branch B->D will become inactive.
+
+
+
+ 
 
 
 
