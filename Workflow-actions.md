@@ -48,7 +48,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
       }
     }
     ```
-1. Return compatible workflow actions in response to an event. e.g. returning two workflow actions- one to complete the workflow and other to schedule an activity together does not make sense. Guflow has a basic filtering mechanism whereby it gives priority to workflow closing WorkflowActions and filter out the non-closing WorkflowAction. In above case Guflow will filter out the workflow action to schedule the activity. If there are multiple workflow closing WorkflowActions then it gives priority in following order:
+1. Return compatible workflow actions in response to an event. e.g. returning two workflow actions- one to complete the workflow and other to schedule an activity together does not make sense. Guflow has a basic filtering mechanism whereby it gives priority to workflow closing WorkflowActions and filter out the non-closing WorkflowAction. e.g. Guflow will filter out the workflow action to schedule the activity when it is generated along with CompleteWorkflow action. If there are multiple workflow closing WorkflowActions generated from different parallel branches then it gives priority in following order:
     * FailWorkflow
     * CancelWorkflow
     * RestartWorkflow
