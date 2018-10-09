@@ -1,13 +1,7 @@
-[1.1.24](https://www.nuget.org/packages/Guflow/1.1.24)
-   * Implemented the missing functionality of Reschedule timer for lambda. Following action was throwing exception before but it is fixed now.
-```cs
-  ...
-  ScheduleLambda("LambdaName").OnCompletion(e=>Reschedule(e).After(TimeSpan.FromSeconds(3));
-  ...
-```
-   * Removed ScheduleTimer property from Activity. It needs to be exposed in better way.
+For latest versions release notes please go to [releases](https://github.com/gurmitteotia/guflow/releases).
 
 
+**Release notes for older versions:**
 [1.1.20](https://www.nuget.org/packages/Guflow/1.1.20)
    * Implemented LastSimilarEvents API as per [ticket](https://github.com/gurmitteotia/guflow/issues/16)
 
