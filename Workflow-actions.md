@@ -17,14 +17,14 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     1. From an workflow item(activity, timer) you can only jump it child or parent branches...jumping to sibling branches are not allowed. In following workflow setup, from activity G you can not jump to A or D activity but jumping to rest of activities are allowed:
 
      ```
-      A     B    C
-      |     |    |
-      D     E    F 
-      |     |    |
-      |     ``|```
-      |       G
-      |       |
-      ````|````
+      A     B     C
+      |     |     |
+      D     E     F 
+      |     |     |
+      |     `` |```
+      |        G
+      |        |
+      ````|`````
           H
     	  |
     	  J
