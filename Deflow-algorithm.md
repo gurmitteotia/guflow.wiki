@@ -7,7 +7,7 @@ Deflow algorithm works as described below:
 1. Schedule a item only when all of its parent branches are inactive
 1. Trigger the scheduling of first joint item, according to step 3, when a branch becomes inactive
 
-Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow. Let us understand it using through an example:
+Above implementation of Deflow algorithm will work very well for many complex scenario, however you can customise any of above step in the workflow. Let us understand it further using through an example:
 ```
      A          B
      |          |
