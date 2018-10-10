@@ -17,7 +17,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     //Reschedule the lambda after 10 seconds on failure
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10));
 
-    //Reschedule the lambda after 10 seconds with a limit of 2. When the limit it is reached it takes 
+    //Reschedule the lambda after 10 seconds with retry limit of 2. When the limit it is reached it takes 
     //default action on that event. In case of failed event it will fail the workflow     
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10).UpTo(times:2));
 
