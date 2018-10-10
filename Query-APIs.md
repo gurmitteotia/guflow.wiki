@@ -54,9 +54,9 @@ public class TranscodeWorkflow : Workflow
 ```
 Similarly you can use various extension methods of IActivityItem to get completed result, failure details etc.
 
-**IActivityItem.GetResult()**: Returns the result as dynamic object when activity has successfully completed (i.e. its last event is ActivityCompletedEvent) otherwise throws exception.
+**IActivityItem.Result**: Returns the result as dynamic object when activity has successfully completed (i.e. its last event is ActivityCompletedEvent) otherwise throws exception.
 
-**IActivityItem.GetResult<T>**: Returns the result as type T when activity has successfully completed otherwise throws exception.
+**IActivityItem.Result<<T>>**: Returns the result as type T when activity has successfully completed otherwise throws exception.
 
 Following example shows how you can use access activity result-
 ```cs
