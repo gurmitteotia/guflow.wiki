@@ -32,7 +32,7 @@ public class BookHolidaysWorkflow : Workflow
 ```
 
 ### Error handling:
-By default Guflow will fail the workflow when lambda functions is failed/timedout however you can configure it take custom action as shown in below example:
+By default workflow is failed when lambda functions is failed/timedout however you can configure it take custom action as shown in below example:
  ```cs
 [WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
 public class BookHolidaysWorkflow : Workflow
