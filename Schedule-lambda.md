@@ -1,4 +1,4 @@
-Guflow allows you to orchestrate the executions of AWS Lambda functions. You can schedule the lambda functions as shown in following example:
+You can orchestrate the executions of AWS Lambda functions in a workflow as shown in following example:
 ```cs
 [WorkflowDescription("1.0", DefaultLambdaRole= "lambda role to invoke lambda function")]
 public class BookHolidaysWorkflow : Workflow
@@ -15,7 +15,7 @@ Create a role, as described in this [article](https://docs.aws.amazon.com/amazon
 
 ### Lambda input:
 
-By default Guflow passes the workflow input to the lambda function however you have full control on what input to pass to lambda function. Following examples shows various ways to pass input to lambda function:
+By default workflow's input is passed as input to the lambda function however you have can customize it. Following examples shows various ways to pass input to lambda function:
 
 ```cs
 [WorkflowDescription("1.0")]
@@ -48,7 +48,7 @@ public class BookHolidaysWorkflow : Workflow
   }
 }
 ```
-### Scheduling same lambda multiple times
+### Scheduling same lambda function multiple times
 ScheduleLambda API accept an optional argument "positionalName", which you can use to schedule same lambda function at multiple places in same workflow:
 
  ```cs
