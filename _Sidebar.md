@@ -8,7 +8,7 @@
   * [Schedule activities](Schedule-activities)
   * [Schedule timers](Schedule-timers)
   * [Schedule lambda](Schedule-lambda)
-  * [Schedule child workflows](Schedule child workflows)
+  * [Schedule child workflows](Schedule-child-workflows)
   * [Workflow input](Workflow-input)
   * [Workflow actions](Workflow-actions)
   * [Execution branches](Execution-branches)
