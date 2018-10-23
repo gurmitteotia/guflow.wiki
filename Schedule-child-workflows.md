@@ -55,7 +55,7 @@ public class OrderWorkflow : Workflow
 
 ### Schedule same child workflow multiple times:
 
-Just like activity and lambda function you can schedule the same child workflow multiple times in a workflow with the help of "positionalName" parameters.
+You can schedule the same child workflow multiple times in a workflow with the help of "positionalName" parameter as shown in following example:
 
 ```cs
 [WorkflowDescription("1.0")]
