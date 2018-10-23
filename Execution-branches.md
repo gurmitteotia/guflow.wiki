@@ -1,4 +1,4 @@
-In a workflow you can schedule multiple lambda functions, activities or timers in parallel or in sequence according to your need. Set of "After.." APIs (e.g. AfterActivity, AfterTimer, AfterLambda) helps you to set up dependencies between lambda, activities and timers.
+In a workflow you can schedule multiple lambda functions, activities or timers in parallel or in sequence according to your need. Set of "After.." APIs (e.g. AfterActivity, AfterLambda...) helps you to set up dependencies between lambda functions, activities, child workflow and timers.
 
 **Example 1:**
 Let us look at holiday booking workflow in which you want to schedule the activities in the order as shown in following diagram:
