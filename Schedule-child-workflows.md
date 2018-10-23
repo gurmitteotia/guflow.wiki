@@ -9,13 +9,23 @@ public class OrderWorkflow : Workflow
      ScheduleLambda("ReserveOrder");
      
      ScheduleChildWorkflow<ChargeCustomerWorkflow>().AfterLambda("ReserveOrder")
-             .WithInput(c=>new {OrderId = Input.Id, TotalPrice = c.ParentLambda().Result().TotalValue});
+         .WithInput(c=>new {OrderId = Input.Id, TotalPrice = c.ParentLambda().Result().TotalValue});
      
      ScheduleLambda("ShipOrder").AfterChildWorkflow<ChargeCustomerWorkflow>()
              .WithInput(l=>l.ParentChildWorkflow().Result().PaymentId); 
   }
 }
 
+[WorkflowDescription("1.0")]
+public class ChargeCustomerWorkflow : Workflow
+{
+  public ChargeCustomerWorkflow()
+  {
+    ScheduleActivity<AcceptCardDetails>();
+
+    ScheduleActivity<ChargeCustomer>().AfterActivity<AcceptCardDetails>();
+  }
+}
 ```
 
 ### Input
