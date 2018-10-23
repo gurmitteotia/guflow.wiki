@@ -1,4 +1,4 @@
-Guflow allows you to schedule child workflows with same ease as it allows activities and lambdas. Just like activities and lambda functions, child workflows can be part of your workflow.  Here is a very simple example to show child workflows usage:
+Guflow allows you to schedule child workflows with same ease as it allows activities and lambda functions.  Here is a very simple example to show child workflows usage:
 
 ```cs
 [WorkflowDescription("1.0")]
