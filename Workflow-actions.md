@@ -66,20 +66,51 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
 
 1. **CancelWorkflow**: Cancel the workflow immediately with details. By default CancelWorkflow action is returned when a cancel request is made to a workflow or activity or child workflow is cancelled. You can return CancelWorkflow action in response to any event. In following example workflow is cancelled on receiving a specific signal:
      ```cs
-     [WorkflowDescription("1.0")]
-     public class OrderWorkflow : Workflow
-     {
+      [WorkflowDescription("1.0")]
+      public class OrderWorkflow : Workflow
+      {
         
-	  [WorkflowEvent(EventName.Signal)]
-	  public WorkflowAction OnSignal(string signalName)
-	  {
-	    return signalName =="cancel it"? CancelWorkflow("Cancelled by signal"): Ignore;
-	  }
-     }
+	   [WorkflowEvent(EventName.Signal)]
+	   public WorkflowAction OnSignal(string signalName)
+	   {
+	      return signalName =="cancel it"? CancelWorkflow("Cancelled by signal"): Ignore;
+	   }
+      }
      ```
 
-1. **StartWorkflow**: It will cause the workflow to start execution from beginning. Unlike RestartWorkflow it will not close the current running workflow in Amazon SWF.
-1. **RestartWorkflow**: It will close the current running workflow and restart a new instance of workflow in Amazon SWF.
+1. **StartWorkflow**: It will cause the workflow to start execution from beginning. Unlike RestartWorkflow it will not close the current running workflow in Amazon SWF. By default StartWorkflow action is sent in response to workflow started event, which is raised when workflow is started. You can send StartWorkflow action in response to any SWF event. Following example uses StartWorkflow action to execute the workflows steps in a loop:
+   ```cs
+    WorkflowDescription("1.0")]
+	public class ProcessLogWorkflow : Workflow
+    {
+        public ProcessLogWorkflow()
+        {
+           ScheduleLambda("ProcessLog");
+
+            ScheduleLambda("UpdateMatrices").AfterLambda("ProcessLog")
+                
+            ScheduleAction(_ => LastEventId>20000? CompleteWorkflow("done") : StartWorkflow())
+			.AfterLambda("UpdateMatrices");
+        }
+    }
+    ```
+
+
+1. **RestartWorkflow**: It will close the current running workflow and restart a new instance of workflow in Amazon SWF. This is quite useful in containing the history event. Amazon SWF allows only 25000 history events for a workflow, which is a pretty decent number for a workflow however you may run over this limit in a recurrent workflow. Following example restart the workflow when activity is scheduled 100 times:
+    ```cs
+    [WorkflowDescription("1.0")]
+    public class ProcessLogWorkflow : Workflow
+    {
+        public ProcessLogWorkflow()
+        {
+            ScheduleActivity<ProcessLog>()
+			 .OnCompletion(e => Reschedule(e).After(TimeSpan.FromMinutes(1)).UpTo(times:100));
+            ScheduleAction(a => RestartWorkflow()).AfterActivity<ProcessLog>();
+        }
+    }
+    ```
+    You can return RestartWorkflow action in response to any SWF event.
+
 1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow
 1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event.
 1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
