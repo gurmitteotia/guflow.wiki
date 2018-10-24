@@ -1,4 +1,4 @@
-Workflow events are not associated with a scheduled element- activity, timer, child workflow or lamdba. Examples of workflow events are signal event, cancel request event or workflow specific failure event. Guflow gives you complete control on handling all the workflow events.
+Workflow events are not associated with a scheduled items- activity, timer, child workflow or lamdba function. Examples of workflow events are signal event, cancel request event or workflow specific failure event. 
 
 To handle a workflow event you will-
 * Define a method in your workflow with return type as void or WorkflowAction
