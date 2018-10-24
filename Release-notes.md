@@ -1,7 +1,7 @@
 For latest versions release notes please go to [releases](https://github.com/gurmitteotia/guflow/releases).
 
 
-**Release notes for older versions:**
+
 [1.1.20](https://www.nuget.org/packages/Guflow/1.1.20)
    * Implemented LastSimilarEvents API as per [ticket](https://github.com/gurmitteotia/guflow/issues/16)
 
