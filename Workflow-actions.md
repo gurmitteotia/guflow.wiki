@@ -111,8 +111,28 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     ```
     You can return RestartWorkflow action in response to any SWF event.
 
-1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow
-1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event.
+1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a workflow item -activity, timer, lambda or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item not in response to workflow specific events like signal, cancel request etc. Following example decided to continue the execution of workflow when lambda function fails:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        public OrderWorkflow()
+		{
+		  ...
+		  ScheduleLambda("ChargeCustomer");
+          ScheduleLambda("SendEmail").AfterLambda("ChargeCustomer")
+			.OnFailure(Continue);
+		  ScheduleLambda("ShipOrder");
+		  
+		}
+	 }
+     
+     ```
+
+
+
+1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event. By default Ignore action is send in response to signal event. You can use Ignore action in response to any workflow event.
+
 1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
 ```cs
      //Reschedule the lambda immediately on failure
@@ -124,8 +144,6 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     //Reschedule the lambda after 10 seconds with retry limit of 2. When the limit it is reached it takes 
     //default action on that event. In case of failed event it will fail the workflow     
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10).UpTo(times:2));
-
-
 
 ```
 
