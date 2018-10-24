@@ -131,7 +131,19 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
 
 
 
-1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event. By default Ignore action is send in response to signal event. You can use Ignore action in response to any workflow event.
+1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event. By default Ignore action is send in response to workflow signal event. You can use Ignore action in response to any workflow event. In following example it is being used to pause the execution of workflow:
+   ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        public OrderWorkflow()
+        {
+          ScheduleLambda("Reserve")
+           .OnFailure(e=>e.Reason ="OutOfStock"? Ignore: e.DefaultAction());
+        }
+     }
+     ```
+     When Ignore workflow action is used in a branch then to maintain deterministic behaviour workflow will try to schedule the first joint item as explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm)
 
 1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
 ```cs
@@ -155,20 +167,20 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     1. From an workflow item(activity, timer) you can only jump it child or parent branches...jumping to sibling branches are not allowed. In following workflow setup, from activity G you can not jump to A or D activity but jumping to rest of activities are allowed:
 
      ```
-      A     B     C
-      |     |     |
-      D     E     F 
-      |     |     |
-      |     `` |```
-      |        G
-      |        |
-      ````|`````
-          H
-    	  |
-    	  J
+                             A     B     C
+                             |     |     |
+                             D     E     F 
+                             |     |     |
+                             |     `` |```
+                             |        G
+                             |        |
+                             ````|`````
+                                 H
+                                 |
+                                 J
      ```
-1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting [Deflow algorithm](Deflow-algorithm).
-1. **Default**: Return default action for a given a event. e.g. for activity failed event, default action is to fail the workflow, so it will return FailWorkflow action
+1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm).
+1. **DefaultAction**: Return default action for a given a event. e.g. for activity failed event, default action is to fail the workflow, so it will return FailWorkflow action
 1. **CancelRequest**: It helps you to generate cancel request for running workflows, activities and timer.
 1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs.
 1. **Signal**: It can be used to send signals to other running workflows.
