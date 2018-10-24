@@ -1,15 +1,88 @@
-Workflow actions are the instructions which are send to Amazon SWF in response to an event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow.
+Workflow actions are the instructions which are send to Amazon SWF in response to an event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow. 
 
 **Supported workflow actions:**
 
-1. **CompleteWorkflow**: Completes the workflow immediately with result.
-1. **FailWorkflow**: Fails the workflow immediately with reason and details.
-1. **CancelWorkflow**: Cancel the workflow immediately with details.
+1. **CompleteWorkflow**: Completes the workflow immediately with provided result. By default this action is generated when workflow execution is reach at the end of the workflow. In following example CompleteWorkflow action will be generated after "ShipOrder" lambda:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+       public OrderWorkflow()
+       {
+         ScheduleLambda("ReserveItems");
+         ScheduleLambda("ChargeCustomer").AfterLambda("ReserveItems");
+         ScheduleLambda("ShipOrder").AfterLambda("ChargeCustomer");
+       }
+     }
+     
+     ```
+     You can also complete workflow with custom result as shown below:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+       public OrderWorkflow()
+       {
+         ScheduleLambda("ReserveItems");
+         ScheduleLambda("ChargeCustomer").AfterLambda("ReserveItems");
+         ScheduleLambda("ShipOrder").AfterLambda("ChargeCustomer");
+		 ScheduleAction(_=>CompleteWorkflow("Custom result")).AfterLambda("ShipOrder");
+       }
+     }
+     
+     ```
+     You can return CompleteWorkflow action in response to any SWF event. In following example workflow is completed on signal
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        ...
+       [WorkflowEvent(EventName.Signal)]
+	   public WorkflowAction OnSignal()
+	   {
+	     return CompleteWorkflow("some result");
+	   }
+	   
+     }
+     
+     ```
+
+1. **FailWorkflow**: Fails the workflow immediately with reason and details. By default FailWorkflow action is returned in response to any failed or timedout event. It is also returned in response to child workflow terminated event. You can return FailWorkflow action in response to any SWF event. In following example workflow is failed when activity is completed with a specific result:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        public OrderWorkflow()
+		{
+		  ScheduleActivity<ReserveOrder>()
+		   .OnCompletion(e=>e.Result().Status=="Pending"? FailWorkflow("Pending", "Order")
+		                                                : e.DefaultAction());
+		  ...
+		}
+	   
+     }
+     
+     ```
+
+1. **CancelWorkflow**: Cancel the workflow immediately with details. By default CancelWorkflow action is returned when a cancel request is made to a workflow or activity or child workflow is cancelled. You can return CancelWorkflow action in response to any event. In following example workflow is cancelled on receiving a specific signal:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        
+	  [WorkflowEvent(EventName.Signal)]
+	  public WorkflowAction OnSignal(string signalName)
+	  {
+	    return signalName =="cancel it"? CancelWorkflow("Cancelled by signal"): Ignore;
+	  }
+     }
+     ```
+
 1. **StartWorkflow**: It will cause the workflow to start execution from beginning. Unlike RestartWorkflow it will not close the current running workflow in Amazon SWF.
 1. **RestartWorkflow**: It will close the current running workflow and restart a new instance of workflow in Amazon SWF.
 1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow
 1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event.
-1. **Reschedule**: It will reschedule a given item (lambda, activity or timer)in amazon SWF again. This action supported only in the context of lambda, activity or timer events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
+1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
 ```cs
      //Reschedule the lambda immediately on failure
      ScheduleLambda("ProcessFile").OnFailure(Reschedule);
