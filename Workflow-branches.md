@@ -121,7 +121,7 @@ You can even schedule multiple child after an activity as shown in following dia
 Above workflow steps can be implemented as follows:
 ```cs
 [WorkflowDescription("1.0")]
-public class TranscodeWorkflow : WorkflowDescription
+public class TranscodeWorkflow : Workflow
 {
   public TranscodeWorkflow()
   {
@@ -142,5 +142,35 @@ public class TranscodeWorkflow : WorkflowDescription
 }
 ```
 In above example for simplicity it is assumed that all these activities are executing on one machines. [TaskListRouting](https://github.com/gurmitteotia/guflow-samples/tree/master/TaskListRouting) sample shows how to configure the Transcode and UploadFile activity on the machine where DownloadFile was executed.
+
+**Example 5:**
+You can even schedule multiple branches in parallel without forking and joining. Suppose you want to execute following branches in parallel. I do not have any practical example for this situation :)
+``` 
+			     Lambda1	  Lambda4 
+				|	   |
+			     Lambda2	  Lambda5
+				|	   |
+			     Lambda3      Lambda5       
+```
+Then you can implement it as:
+```cs
+[WorkflowDescription("1.0")]
+public class SomeWorkflow : WorkflowDescription
+{
+  public SomeWorkflow()
+  {
+	 ScheduleLambda("Lambda1");
+	 ScheduleLambda("Lambda2").AfterLambda("Lambda1");
+	 ScheduleLambda("Lambda3").AfterLambda("Lambda2");
+	 
+	 ScheduleLambda("Lambda4");
+	 ScheduleLambda("Lambda5").AfterLambda("Lambda4");
+	 ScheduleLambda("Lambda6").AfterLambda("Lambda5");
+  }  
+}
+
+```
+In above example two branches will execute in parallel and when both are successfully finished workflow will be completed. Amazon SWF [allows](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dg-limits.html) good number of items - activity, timer, child workflow to be in active state, which means you can have good number of parallel branches.
+
 
 Workflow branch execution is powered by [Deflow algorithm](Deflow-algorithm). You can read more about it in next [section](Deflow-algorithm).
