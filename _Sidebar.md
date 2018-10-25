@@ -11,7 +11,7 @@
   * [Schedule child workflows](Schedule-child-workflows)
   * [Workflow input](Workflow-input)
   * [Workflow actions](Workflow-actions)
-  * [Workflow Branches](Workflow-branches)
+  * [Workflow branches](Workflow-branches)
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
   * [Query APIs](Query-APIs)
