@@ -33,7 +33,6 @@ Let us understand the point 4 for deflow algorithm through examples. A workflow 
 * A workflow item has paused the execution of branch without keeping it active. e.g. if activity D pause the execution on its completion then branch B->D will become inactive.
 
 
-
  
 
 
