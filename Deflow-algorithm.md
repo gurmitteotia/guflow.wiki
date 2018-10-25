@@ -23,7 +23,7 @@ Above implementation of Deflow algorithm will work very well for many complex sc
 ```
 
 * In above workflow A and B are startup activities which will be scheduled in parallel in when workflow is started
-* Activities C and D are scheduled when activities A and B a completed.
+* Activities C and D are scheduled when activities A and B are completed.
 * If activity C is completed before activity D (or other way round) then activity E will not be scheduled because its other parent branch B->D is still active. Later on when activity D is completed, then activity E is scheduled because all of its parent branches are inactive now.
 
 Let us understand the point 4 for deflow algorithm through examples. A workflow branch becomes inactive when:
