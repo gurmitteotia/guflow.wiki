@@ -179,9 +179,67 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
                                  |
                                  J
      ```
-1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm).
-1. **DefaultAction**: Return default action for a given a event. e.g. for activity failed event, default action is to fail the workflow, so it will return FailWorkflow action
-1. **CancelRequest**: It helps you to generate cancel request for running workflows, activities and timer.
+   In following example workflow is resumed on signal when it receive the inventory:
+   ```cs
+    [WorkflowDescription("1.0")]
+     public class OrderWorkflow : Workflow
+     {
+        public OrderWorkflow()
+		{
+		  
+		  ScheduleActivity<ReserveActivity>();
+		    .OnFailure(e=>e.Reason ="OutOfStock"? Ignore: e.DefaultAction());
+		  ScheduleActivity<ChargeCustome>().AfterActivity<ReserveActivity>();
+       }
+	   
+	   [WorkflowEvent(EventName.Signal)]
+	   public WorkflowAction OnSignal(string signalName)
+	   {
+	       if (signalName == "InventoryUpdated" && Activity<ReserveActivity>().LastFailedEvent()?.Reason=="OutOfStock")
+                return Jump.ToActivity<ReserveOrder>().After(TimeSpan.FromSeconds(20));
+
+            return Ignore;
+	   }
+   ```
+   There are many other [examples](https://github.com/gurmitteotia/guflow-samples) related to Jump workflow action. Examples also show how you can simulate the loop using Jump workflow action. You can use Jump workflow action in response to any Amazon SWF event.
+
+1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm). Trigger workflow action can be used in response to the events of only schedulable items - timer, activity, lambda functions. You will rarely need this workflow action but it is there just in case.
+
+1. **DefaultAction**: Return default action for a given a event. e.g. for activity failed event, default action is to fail the workflow, so it will return FailWorkflow action. In following example Lambda function will be reschedule when it failed with specific error otherwise default action will be returned:
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class TranscodeVideo : Workflow
+     {
+        public TranscodeVideo()
+		{
+		  ...
+		  ScheduleLambda("DownloadVideo")
+		    .OnFailure(e=>e.Reason ="Timedout"? Reschedule(e): e.DefaultAction());
+		  ...
+       }
+	
+	 }
+     
+     ```
+
+1. **CancelRequest**: It helps you to generate cancel request for external workflows, child workflows, activities and timer. Lambda function does not support cancellation. Examples:
+   ```cs
+   // Cancel all the active item- activities and child workflows- Lambda will be automatically filter out
+    CancelRequest.For(WorkflowItems.Where(i => i.IsActive));
+   
+   //Cancel the specific activity. Please make sure it is active before you send cancellation request
+    if(Activity<ReserveOrder>().IsActive)
+      return CancelRequest.ForActivity<ReserveOrder>();
+   
+   //Cancel the specific child workflow. Please make sure it is active before you send cancellation request
+    if(ChildWorkflow<ChargeCustomer>().IsActive)
+      return CancelRequest.ChildWorkflow<ChargeCustomer>();
+   
+   // Cancel request of external workflow. 
+    CancelRequest.ForWorkflow("workflowid", "runid");
+   ```
+By default when a item - child workflow or activity is cancelled, "CancelWorkflow" action is returned however you can easily write your custom logic where you want to cancel the workflow when all the items are cancelled.
+
 1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs.
 1. **Signal**: It can be used to send signals to other running workflows.
 
