@@ -15,6 +15,7 @@
   * [Deflow algorithm](Deflow-algorithm)
   * [Workflow events](Workflow-events)
   * [Query APIs](Query-APIs)
+  * [Custom polling strategy](Custom-polling-strategy)
 * [Activites](Activities)
   * [First activity](First-activity)
   * [Registration](Activity-registration) 
