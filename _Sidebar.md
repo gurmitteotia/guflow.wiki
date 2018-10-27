@@ -16,6 +16,7 @@
   * [Workflow events](Workflow-events)
   * [Query APIs](Query-APIs)
   * [Custom polling strategy](Custom-polling-strategy)
+  * [Things to take care of](Things-to-take-care-of)
 * [Activites](Activities)
   * [First activity](First-activity)
   * [Registration](Activity-registration) 
