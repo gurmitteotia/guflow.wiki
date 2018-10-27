@@ -1,5 +1,8 @@
 Workflow actions are the instructions which are send to Amazon SWF in response to an event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow. 
 
+**Good to know:** Workflow actions are additive, you can send multiple workflow actions in response to an event.
+  
+
 **Supported workflow actions:**
 
 1. **CompleteWorkflow**: Completes the workflow immediately with provided result. By default this action is generated when workflow execution is reach at the end of the workflow. In following example CompleteWorkflow action will be generated after "ShipOrder" lambda:
@@ -97,6 +100,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
 
 
 1. **RestartWorkflow**: It will close the current running workflow and restart a new instance of workflow in Amazon SWF. This is quite useful in containing the history event. Amazon SWF allows only 25000 history events for a workflow, which is a pretty decent number for a workflow however you may run over this limit in a recurrent workflow. Following example restart the workflow when activity is scheduled 100 times:
+
     ```cs
     [WorkflowDescription("1.0")]
     public class ProcessLogWorkflow : Workflow
@@ -112,6 +116,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     You can return RestartWorkflow action in response to any SWF event.
 
 1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a workflow item -activity, timer, lambda or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item not in response to workflow specific events like signal, cancel request etc. Following example decided to continue the execution of workflow when lambda function fails:
+
      ```cs
      [WorkflowDescription("1.0")]
      public class OrderWorkflow : Workflow
@@ -132,6 +137,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
 
 
 1. **Ignore**: It means no action. It can be used to pause/stop the workflow execution or to ignore the event. By default Ignore action is send in response to workflow signal event. You can use Ignore action in response to any workflow event. In following example it is being used to pause the execution of workflow:
+
    ```cs
      [WorkflowDescription("1.0")]
      public class OrderWorkflow : Workflow
@@ -146,6 +152,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
      When Ignore workflow action is used in a branch then to maintain deterministic behaviour workflow will try to schedule the first joint item as explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm)
 
 1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
+
 ```cs
      //Reschedule the lambda immediately on failure
      ScheduleLambda("ProcessFile").OnFailure(Reschedule);
@@ -203,9 +210,53 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
    ```
    There are many other [examples](https://github.com/gurmitteotia/guflow-samples) related to Jump workflow action. Examples also show how you can simulate the loop using Jump workflow action. You can use Jump workflow action in response to any Amazon SWF event.
 
-1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm). Trigger workflow action can be used in response to the events of only schedulable items - timer, activity, lambda functions. You will rarely need this workflow action but it is there just in case.
+1. **Trigger**: It helps you in triggering the scheduling of first joint element the child branch of an element. This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm). Trigger workflow action can be used in response to the events of only schedulable items - timer, activity, lambda functions. By default Trigger workflow action is generated when:
+   * The "When" API returns false for a workflow item- lambda, timer, child workflow or activity. In following example workflow will try to trigger the scheduling of "ChargeCustomer" lambda when customer is not choosing the seat:
+
+      ```cs
+      [WorkflowDescription("1.0")]
+      public class BookHolidaysWorkflow : Workflow
+      {
+        public BookHolidaysWorkflow()
+        {
+            ScheduleLambda("BookFlight");
+            ScheduleLambda("ChooseSeat").AfterLambda("BookFlight").When(_=>Input.ChooseSeat);
+            ScheduleLambda("ChooseFood").After("ChooseSeat");
+
+            ScheduleLambda("BookHotel")
+            ScheduleLambda("BookDinner").AfterLambda("BookHotel");
+
+            ScheduleLambda("ChargeCustomer").AfterLambda("ChooseSeat").AfterLambda("BookDinner");
+            
+            ScheduleLambda("SendEmail").AfterLambda("ChargeCustomer");
+        }
+      }     
+     ```
+   * Ignore workflow action is returned in response to an event of a workflow item. In following example if you ignore the failure of "ChooseSeat" lambda then it will trigger the "ChargeCustomer" (I'm not sure how sensible this behaviour is for this business problem though):
+
+     ```cs
+     [WorkflowDescription("1.0")]
+     public class BookHolidaysWorkflow : Workflow
+     {
+        public BookHolidaysWorkflow()
+        {
+            ScheduleLambda("BookFlight");
+            ScheduleLambda("ChooseSeat").AfterLambda("BookFlight")
+                 .OnFailure(_=Ignore);
+            ScheduleLambda("ChooseFood").After("ChooseSeat");
+
+            ScheduleLambda("BookHotel")
+            ScheduleLambda("BookDinner").AfterLambda("BookHotel");
+
+            ScheduleLambda("ChargeCustomer").AfterLambda("ChooseSeat").AfterLambda("BookDinner");
+            
+            ScheduleLambda("SendEmail").AfterLambda("ChargeCustomer");
+        }
+      }     
+      ```
 
 1. **DefaultAction**: Return default action for a given a event. e.g. for activity failed event, default action is to fail the workflow, so it will return FailWorkflow action. In following example Lambda function will be reschedule when it failed with specific error otherwise default action will be returned:
+
      ```cs
      [WorkflowDescription("1.0")]
      public class TranscodeVideo : Workflow
@@ -223,6 +274,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
      ```
 
 1. **CancelRequest**: It helps you to generate cancel request for external workflows, child workflows, activities and timer. Lambda function does not support cancellation. Examples:
+
    ```cs
    // Cancel all the active item- activities and child workflows- Lambda will be automatically filter out
     CancelRequest.For(WorkflowItems.Where(i => i.IsActive));
@@ -238,10 +290,42 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
    // Cancel request of external workflow. 
     CancelRequest.ForWorkflow("workflowid", "runid");
    ```
-By default when a item - child workflow or activity is cancelled, "CancelWorkflow" action is returned however you can easily write your custom logic where you want to cancel the workflow when all the items are cancelled.
 
-1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs.
-1. **Signal**: It can be used to send signals to other running workflows.
+   By default when a item - child workflow or activity is cancelled, "CancelWorkflow" action is returned however you can easily write your custom logic where you want to cancel the workflow when all the items are cancelled.
+
+1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs. You can use RecordMarker workflow action for:
+
+* For storing a checkpoint. These checkpoints can be used in custom retrieval of history event. You can provide custom history event read strategy in Guflow. You can read more about it [here](Custom-polling-strategy)
+* For storing any workflow specific information. You can query for all recorded markers using query API:
+
+   ```cs
+     var events = Workflow.AllMarkerEvents;
+   ``` 
+1. **Signal**: It can be used to send signals to other running workflows or child workflows. By default workflow will ignore the any received signal. You can send signal in response to any SWF event. e.g.
+
+   ```cs
+     //Send the signal "signal1" to external workflow with WorkflowID - "1" and RunID as "2"
+     Signal("signal1", new {CustomerId=10}).ToWorkflow(workflowId: "1", runId: "2");
+
+    //Send the signal to child workflow "ChargeCustomer". It will automatically figure out its workflow Id and run Id.
+    Signal("signal1", new {CustomerId=10}).ToChildWorkflow<ChargeCustomer>();
+    
+    //Reply to workflow, which has sent the signal to us.
+    [WorkflowEvent(EventName.Signal)]
+    public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
+            => Signal("signal", "detail").ReplyTo(@event);
+   ```
+
+
+By now you must have the idea that workflow will return default action in response to a SWF event. Here is the summary on how default actions are returned:
+   * StartWorkflow action on workflow started event
+   * Continue action when a workflow item is successfully completed
+   * FailWorkflow action on any failure/timeout
+   * FailWorkflow on child workflow terminated event
+   * Ignore action on signal received event
+   * CancelWorkflow action on receiving the cancel request
+   * CancelWorkflow when a workflow item is successfully cancelled
+   * CompleteWorkflow when no more children to schedule and workflow is not active
 
 **Notes**:
 1. Workflow actions are additive. You can return more than one compatible workflow actions in response to an event as shown in following example:
