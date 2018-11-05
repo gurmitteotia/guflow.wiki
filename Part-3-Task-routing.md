@@ -16,7 +16,8 @@ public class TranscodeWorkflow : WorkflowDescription
   public TranscodeWorkflow()
   {
     //DownloadActivity will be scheduled on its default task list
-    ScheduleActivity<DownloadActivity>();
+    ScheduleActivity<DownloadActivity>()
+        .WithInput(_=> new {DownloadFolder = Input.SessionId});
 	 
     //TranscodeActivity will be scheduled on machine where download activity has executed. 
     ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadFile>()
@@ -36,9 +37,7 @@ public class TranscodeWorkflow : WorkflowDescription
 
 Now let us change the DownloadActivity to return polling task list for dependent activity, rest of the activities will remain same:
 ```cs
-[ActivityDescription("1.0", DefaultHeartbeatTimeoutInSeconds = 100, DefaultScheduleToCloseTimeoutInSeconds = 50,
-  DefaultScheduleToStartTimeoutInSeconds = 20, DefaultStartToCloseTimeoutInSeconds = 80,
-  DefaultTaskListName = "sometask", DefaultTaskPriority = 10)]
+[ActivityDescription("1.0")]
 public class DownloadActivity : Activity
 {
  [ActivityMethod]
@@ -61,7 +60,8 @@ public class DownloadActivity : Activity
 
 public class PollingQueue
 {
-        public static string Download = Guid.NewGuid().ToString();
+    //In production code this value should remain same even when worker is restarted.
+    public static string Download = Guid.NewGuid().ToString();
 }
 ```
 
