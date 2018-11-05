@@ -10,17 +10,17 @@ public class TranscodeWorkflow : WorkflowDescription
 {
   public TranscodeWorkflow()
   {
-    //DownloadActivity will be scheduled on its default task list
+    //Reschedule the DownloadActivity after 2 seconds. Maximum retry attempt is limited to 3.
     ScheduleActivity<DownloadActivity>()
 	.OnFailure(a=>Reschedule(a).After(Timespan.FromSeconds(2)).UpTo(Limit.Count(3));
 	 
-    //TranscodeActivity will be scheduled on machine where download activity has executed. 
+    //Restart the workflow if activity has timed. Very useful to provide elastic behaviour.
     ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadFile>()
 	.OnTaskList(a=>a.Parent().Result().PollingQueue)
-	.WithInput(a=> new { InputFile=a.Parent().Result().DownloadedFile, Format ="MP4});
+	.WithInput(a=> new { InputFile=a.Parent().Result().DownloadedFile, Format ="MP4"});
 	.OnTimeout(a=>RestartWorkflow());
 	
-    //TranscodeActivity will be scheduled on machine where download activity has executed.	
+    //Restart the workflow if activity has timed. Very useful to provide elastic behaviour.
     ScheduleActivity<UploadToS3Activity>().AfterActivity<TranscodeActivity>()
 	.OnTaskList(_=>Activity<DownloadActivity>().Result().PollingQueue)
 	.WithInput(a=> new { InputFile=a.Parent().Result().TranscodedFile});
@@ -32,6 +32,6 @@ public class TranscodeWorkflow : WorkflowDescription
 }
 ```
 
-You can see the complete source code for this tutorial at [github](https://github.com/gurmitteotia/guflow-samples). 
+You can see the complete source code for this tutorial at [github](https://github.com/gurmitteotia/guflow-samples/tree/master/TaskListRouting). 
 
 I hope this tutorial has given you a head start in Guflow library. You can read the more details documents in [wiki](Home)
