@@ -7,15 +7,15 @@ Query APIs let you query the workflow history events for various useful informat
     * HasActiveEvent: Return true if workflow history has any active/live event for any of its children. e.g. if an activity is just scheduled but not picked up and completed by a worker then it means this activity is active.
     * StartedEvent: Returns workflow started event. WorkflowStartedEvent has useful information like workflow input and various timeouts.
 
-2. **Workflow children specific query APIs**: Using these APIs you can query the status of any workflow child items- activity, timer, lambda function and child workflow. Some these APIs are specific to activity and timer while some are common for both. Here is the list of available APIs:
+2. **Workflow children specific query APIs**: Using these APIs you can query the status of any workflow child items- activity, timer, lambda function and child workflow. Here is the list of available APIs:
 
-    **IWorkflowItem.IsActive**: It is a generic APIs available for both timer and activity. It returns true if the timer of or activity is still active in Amazon SWF.
+    **IWorkflowItem.IsActive**: It is a generic APIs available for all child items. It returns true if the workflow item - activity, lambda.... is still active in Amazon SWF.
 
     **IWorkflowItem.AllEvents()**: Returns all events for given workflow item.
 
     **IWorkflowItem.LastEvent()**: Returns the latest event for given workflow item.
 
-Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a given activity or timer. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
+Guflow, does the heavy lifting of parsing the scattered history events and combining them together for a given workflow item. Let us understand it through following example. Let us assume workflow history events has following event for an activity:
 ```
   EventId      Event
     101      ActivityCompleted
@@ -67,9 +67,9 @@ public class TranscodeWorkflow : Workflow
   {
      ScheduleActivity<DownloadActivity>();
      ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadActivity>() 
-          .WithInput(a=>a.Parent().Result().DownloadedPath);
+          .WithInput(a=>a.ParentActivity().Result().DownloadedPath);
      ScheduleActivity<UploadActivity>().AfterActivity<TranscodeActivity>()
-          .WithInput(a=>a.Parent().Result().TranscodedPath);
+          .WithInput(a=>a.ParentActivity().Result().TranscodedPath);
      ScheduleActivity<SendConfirmation>().AfterActivity<UploadActivity();
   }
 }
