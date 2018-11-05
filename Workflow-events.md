@@ -73,11 +73,36 @@ Notes:
 In workflow you can handle following workflow events:
 
 1. **WorkflowStarted**: This event is raised when workflow is started. Default behaviour for this event is to schedule all startup elements. However you can provide any custom action by providing the handler for this event. Corresponding "workflow event type" for this event is _WorkflowStartedEvent_.
-1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is _WorkflowSignaledEvent_.
+1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is _WorkflowSignaledEvent_. You can handle signal events using either of three approaches
+      1. By decorating the method with SignalAttribute and providing the signal name. This gets highest priority when deciding between multiple handler.
+         ```cs
+           [Signal(Name="Inventory Updated")]
+           public WorkflowAction OnInventoryUpdated(InventoryUpdateDetails details)
+           {
+             return ....your custom action...
+           } 
+         ```
+      1. By decorating the method with SignalAttribute and naming the method with signal name. 
+         ```cs
+           [Signal]
+           public WorkflowAction InventoryUpdated(InventoryUpdateDetails details)
+           {
+             return ....your custom action...
+           } 
+         ```
+      1. By decorating the method with WorkflowEventAttribute. Guflow fallback to this approach when no matching method, decorated with SignalAttribute, is found.
+         ```cs
+          [WorkflowEvent(EventName.Signal)]
+          public WorkflowAction InventoryUpdated(WorkflowSignaledEvent @event)
+          {
+            return ....your custom action...
+          } 
+         ```
+
 1. **SignalFailed**: This event is raised when current workflow is failed to send signal events to other workflows. Just like your workflow can receive signal from other program/workflows, it can also send send signals to other workflows for collaboration. Default behaviour on this event is to fail the workflow. Corresponding "workflow event type" for this event is _WorkflowSignalFailedEvent_.
 1. **CancelRequest**: This event is raised when your workflow receives the cancellation request. Default behaviour for this event is to cancel the workflow immediately. However you can provide a handler and cancel the scheduled elements before cancelling the workflow. Corresponding "workflow event type" for this event is_ WorkflowCancellationRequestedEvent_.
 1. **CancelRequestFailed**: This event is raised when Amazon SWF is failed to send cancellation request to other workflows. Just like your workflow can receive cancellation request from other workflow/program, it can also send cancellation request to other workflows. Default behaviour on this event is to fail the workflow.  Corresponding "workflow event type" for this event is _WorkflowCancellationRequestFailedEvent_.
 1. **CompletionFailed**: This event is raised there is failure in completing the workflow. A workflow is completed implicitly when there are no more children it schedule or you explicitly complete by "CompleteWorkflow" workflow action. Default behaviour for this event is to fail the workflow. Corresponding "workflow event type" for this event is _WorkflowCompletionFailedEvent_.
-1. **FailureFailed**: This event is raised when Amazon SWF is fails on terminating the workflow with a failure. You can explicitly try to fail a workflow by FailWorkflow(Workflow-actions) action or it can be failed by any error. Default workflow action of this event is [FailWorkflow](Workflow-actions). Corresponding "workflow event type" for this event is _WorkflowFailureFailedEvent_.
+1. **FailureFailed**: This event is raised when Amazon SWF is fails on terminating the workflow with a failure. You can explicitly try to fail a workflow by [FailWorkflow](Workflow-actions) action or it can be failed by an error. Default workflow action of this event is [FailWorkflow](Workflow-actions). Corresponding "workflow event type" for this event is _WorkflowFailureFailedEvent_.
 1. **CancellationFailed**: This event is raised when [CancelWorkflow](Workflow-actions) is failed. Default action for this event is [FailWorkflow](Workflow-actions). Corresponding "workflow event type" for this event is _WorkflowCancellationFailedEvent_.
 1. **RecordMarkerFailed**: This event is raised when amazon SWF failed to record a marker. You can record a marker by [RecordMarker](Workflow-actions) action. Default behaviour for this event is to fail the workflow.  Corresponding "workflow event type" for this event is _WorkflowRecordMarkerFailedEvent_.
