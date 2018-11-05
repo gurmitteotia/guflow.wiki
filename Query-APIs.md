@@ -52,11 +52,11 @@ public class TranscodeWorkflow : Workflow
    }
 }
 ```
-Similarly you can use various extension methods of IActivityItem to get completed result, failure details etc.
+There are many extension methods available for activity, lambda function, timer and child workflow to query status. Some of them are:
 
-**IActivityItem.Result**: Returns the result as dynamic object when activity has successfully completed (i.e. its last event is ActivityCompletedEvent) otherwise throws exception.
+**Result**: Returns the result as dynamic object when activity, lambda function or child workflow has successfully completed. Throws exception when item is not successfully completed.
 
-**IActivityItem.Result<<T>>**: Returns the result as type T when activity has successfully completed otherwise throws exception.
+**Result<<T>>**: Returns the result as type T when workflow child- activity, lambda function... is successfully completed otherwise throws exception.
 
 Following example shows how you can use access activity result-
 ```cs
