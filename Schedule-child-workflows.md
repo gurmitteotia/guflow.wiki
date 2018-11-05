@@ -73,7 +73,7 @@ public class BroadcastVideoWorkflow : Workflow
 
 
 ### Signals
-You can collaborate between workflows/child workflows by sending and receiving the signals. You can send signals not only to child workflows but to other non workflows (provided you know their Workflow ID) as well. In following example OrderWorkflow cancel the child workflow on receiving the signal.
+You can collaborate between workflows/child workflows by sending and receiving the signals. You can send signals not only to child workflows but to other workflows, which are not its children. In following example OrderWorkflow cancel the child workflow on receiving the signal.
 
 ```cs
 [WorkflowDescription("1.0")]
@@ -96,7 +96,8 @@ public class OrderWorkflow : Workflow
   }
 }
 ```
-Please look at [child-workflow](https://github.com/gurmitteotia/guflow-samples/tree/master/ChildWorkflow) sample to see how two workflow communicate using signals.
+Please look at [child-workflow](https://github.com/gurmitteotia/guflow-samples/tree/master/ChildWorkflow) sample to see how two workflow communicate using signals and cancel the child workflow and its activities collaterally.
+
 You can read more about Signal and other workflow actions [here](Workflow-actions)
 
 
