@@ -1,5 +1,3 @@
-**Scheduling:**
-
 In a workflow, timers can be part of workflow branches as shown in following example:
 ```cs
 public class TranscodeWorkflow : Workflow
