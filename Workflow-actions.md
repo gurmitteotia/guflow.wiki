@@ -67,7 +67,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
      
      ```
 
-1. **CancelWorkflow**: Cancel the workflow immediately with details. By default CancelWorkflow action is returned when a cancel request is made to a workflow or activity or child workflow is cancelled. You can return CancelWorkflow action in response to any event. In following example workflow is cancelled on receiving a specific signal:
+1. **CancelWorkflow**: Cancel the workflow immediately with details. By default CancelWorkflow action is returned when a cancel request is made to a workflow or an activity or a child workflow is cancelled. You can return CancelWorkflow action in response to any event. In following example workflow is cancelled on receiving a specific signal:
      ```cs
       [WorkflowDescription("1.0")]
       public class OrderWorkflow : Workflow
