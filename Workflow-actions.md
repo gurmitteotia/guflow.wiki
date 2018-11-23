@@ -115,7 +115,7 @@ Workflow actions are the instructions which are send to Amazon SWF in response t
     ```
     You can return RestartWorkflow action in response to any SWF event.
 
-1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a workflow item -activity, timer, lambda or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item not in response to workflow specific events like signal, cancel request etc. Following example decided to continue the execution of workflow when lambda function fails:
+1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a workflow item -activity, timer, lambda or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item and not in response to workflow specific events like signal, cancel request etc. Following example decided to continue the execution of workflow when lambda function fails:
 
      ```cs
      [WorkflowDescription("1.0")]
