@@ -1,1 +1,1 @@
-Documentation coming soon. You're welcome to contribute to this page.
+By default WorkflowHost retrieves all the history events from Amazon SWF whenever a decision task is scheduled and that is the right thing to do for the majority of workflows. Having all the history events gives you utmost flexibility during workflow execution. You can execute any workflow action/API when whole event history is available. TBC..
