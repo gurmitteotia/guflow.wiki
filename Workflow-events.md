@@ -76,7 +76,7 @@ In workflow you can handle following workflow events:
 1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is _WorkflowSignaledEvent_. You can handle signal events using either of three approaches
       1. By decorating the method with SignalAttribute and providing the signal name. This gets highest priority when deciding between multiple handler.
          ```cs
-           [Signal(Name="Inventory Updated")]
+           [SignalEvent(Name="Inventory Updated")]
            public WorkflowAction OnInventoryUpdated(InventoryUpdateDetails details)
            {
              return ....your custom action...
@@ -84,7 +84,7 @@ In workflow you can handle following workflow events:
          ```
       1. By decorating the method with SignalAttribute and naming the method with signal name. 
          ```cs
-           [Signal]
+           [SignalEvent]
            public WorkflowAction InventoryUpdated(InventoryUpdateDetails details)
            {
              return ....your custom action...
