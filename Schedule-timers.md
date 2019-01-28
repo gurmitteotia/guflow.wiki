@@ -53,7 +53,7 @@ public class OrderWorkflow : Workflow
 
    [SignalEvent]
    public WorkflowAction RescheduleGracePeriod() =>
-       Timer("GracePeriod").IsActive ? Timer("GracePeriod").Reschedule(TimeSpan.FromMinutes(10)) : Ignore;
+       Timer("GracePeriod").IsActive ? Timer("GracePeriod").Reset(TimeSpan.FromMinutes(10)) : Ignore;
 }
 ```
 For a timer to be Reset/Reschedule it should be already be active otherwise an exception will be thrown.
