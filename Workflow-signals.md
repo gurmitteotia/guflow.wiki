@@ -100,8 +100,12 @@ This document discuss all of above approaches in details.
                            :e.DefaultAction())
               .WithInput(_=>new{Id});//Send workflow id to lambda functions to send signals to this workflow.
             ScheduleLambda("ChargeCustomer").AfterLambda("ReserveItem");
-      L     ScheduleLambda("ShipItem").AfterLambda("ChargeCustomer");
+           ScheduleLambda("ShipItem").AfterLambda("ChargeCustomer");
     }   
     ```
-
+    **Customisation**: Following sets of APIs are available to you to implement the custom behaviour:
+     * **IWorkflowItem.IsWaitingForSignal**: You can use to determine if the specific workflow item is waiting for specific signal.
+     * **IWorkflowItem.IsWaitingForAnySignal**: You can use to determine of the specific workflow item is waiting for any signal at all.
+     * **IWorkflowItem.Resume:** Resume the workflow execution from waiting workflow item. If workflow item expect more signal for it to continue then it will just record that signal as received however it will not continue the execution.
+     * **IWorkflowItem.IsSignaled**: You can use it determine the specific item has received the specific signal. This is example
 
