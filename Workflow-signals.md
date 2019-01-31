@@ -1,11 +1,68 @@
------  Work in progress
+In a workflow you can use signals in following three possible ways:
+* Pause the workflow execution and wait for signals
+* Inter-workflow communication
+* Take any ad hock actions
 
-You have access to rich set of APIs to respond(or 
+This document discuss all of above approaches in details.
 
-1. **Wait for signals:** Using set of "wait for signals" APIs you can easily implement manual approvals using lambda functions.
-    * WaitForSignal: Pause the workflow execution indefinitely.
+     Good to know:
+     * Signal names are case insensitive.
+     * On receiving the signal workflow will either trigger the waiting item, if any, or it will ignore it.
 
-1. **Interruption/ad hock scheduling of a workflow item:**
+1. **Wait for signals:** You have access to following three APIs to pause the workflow executions and wait for signals.
 
-1. **Inter-workflow communication: **
+   * **WaitForSignal**: Wait for specific signal to continue the execution. In following example, workflow execution will be paused on completing the lambda function "SendEmail" and it will continue the execution on receiving the "EmailConfirmed" signal.
+   ```cs
+    public class UserActivateWorkflow: Workflow
+    {
+        public UserActivateWorkflow()
+        {
+            ScheduleLambda("SendEmail").WithInput(_=>new{Id})
+                .OnCompletion(e => e.WaitForSignal("EmailConfirmed"));
+            ScheduleLambda("ActivateUser").AfterLambda("SendEmail");
+        }
+    }
+   ``` 
+
+   * **WaitForAnySignal**: Pause the workflow execution until one of the signal is received. In following example after completing "ApproveExpenses" workflow will wait for either of "Accepted" or "Rejected" signal to be received. After receiving either of waiting signal it will continue the execution. It uses "Signal("signalName").IsTriggered() is determine which signal has triggered the execution, however you can use API depending on situation and as explained in following sections. 
+   ```cs
+   public class ExpenseWorkflow : Workflow
+   {
+        public ExpenseWorkflow()
+        {
+            ScheduleLambda("ApproveExpenses").WithInput(_=>new {Id})
+                .OnCompletion(e => e.WaitForAnySignal("Accepted", "Rejected"));
+
+            ScheduleLambda("SendToAccount").AfterLambda("ApproveExpenses")
+                .When(_ => Signal("Accepted").IsTriggered());
+            ScheduleLambda("SendBackToEmp").AfterLambda("ApproveExpenses")
+                .When(_ => Signal("Rejected").IsTriggered());
+        }
+    }
+
+   ```
+    * **WaitForAllSignals**: Wait for all signals to be received to continue the execution. In following example workflow will pause the execution after executing "PromoteEmployee" lambda function and will continue when "HRApproved" and "ManagerApproved" signals are received.
+    ```cs
+    public class PromotionWorkflow : Workflow
+    {
+        public PromotionWorkflow()
+        {
+            ScheduleLambda("PromoteEmployee").WithInput(_=>new{Id})
+                .OnCompletion(e => e.WaitForAllSignals("HRApproved", "ManagerApproved"));
+            ScheduleLambda("Promoted").AfterLambda("PromoteEmployee");
+            ScheduleLambda("SendForReviewToHr").AfterLambda("Promoted");
+        }
+    }
+    ```
+You can call these APIs anywhere in workflow branch or in other words in response to any workflow item. As of writing this document
+this APIs will pause the workflow execution indefenitly. 
+
+
+
+You can wait for a signal at same time in parallel workflow branches and workflow will trigger the execution of one of the waiting item only.
+
+By default workflow execution is continued i.e. child workflow items are scheduled on receiving the signal however you can also reschedule the
+waiting item on receiving the signal as shown in following example:
+
+public class OrderWorkflow : 
 
