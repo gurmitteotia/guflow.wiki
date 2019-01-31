@@ -12,6 +12,7 @@ This document discuss all of above approaches in details.
 1. **Wait for signals:** You have access to following three APIs to pause the workflow executions and wait for signals.
 
    * **WaitForSignal**: Wait for specific signal to continue the execution. In following example, workflow execution will be paused on completing the lambda function "SendEmail" and it will continue the execution on receiving the "EmailConfirmed" signal.
+
    ```cs
     public class UserActivateWorkflow: Workflow
     {
@@ -24,7 +25,8 @@ This document discuss all of above approaches in details.
     }
    ``` 
 
-   * **WaitForAnySignal**: Pause the workflow execution until one of the signal is received. In following example after completing "ApproveExpenses" workflow will wait for either of "Accepted" or "Rejected" signal to be received. After receiving either of waiting signal it will continue the execution. It uses "Signal("signalName").IsTriggered() is determine which signal has triggered the execution, however you can use API depending on situation and as explained in following sections. 
+   * **WaitForAnySignal**: Pause the workflow execution until one of the signal is received. In following example workflow will continue the execution it received either "Accepted" or "Rejected" signal.
+
    ```cs
    public class ExpenseWorkflow : Workflow
    {
@@ -42,6 +44,7 @@ This document discuss all of above approaches in details.
 
    ```
     * **WaitForAllSignals**: Wait for all signals to be received to continue the execution. In following example workflow will pause the execution after executing "PromoteEmployee" lambda function and will continue when "HRApproved" and "ManagerApproved" signals are received.
+
     ```cs
     public class PromotionWorkflow : Workflow
     {
