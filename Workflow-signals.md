@@ -64,7 +64,7 @@ This document discusses all of the above approaches in details.
         public PromotionWorkflow()
         {
             ScheduleChildWorkflow<PromoteWorkflow>()
-                .OnCompletion(e => e.WaitForAllSignals("HRApproved", "ManagerApproved"));
+              .OnCompletion(e => e.WaitForAllSignals("HRApproved", "ManagerApproved"));
             ScheduleLambda("Promoted").AfterLambda("PromoteEmployee");
             ScheduleLambda("SendForReviewToHr").AfterLambda("Promoted");
         }
@@ -109,9 +109,11 @@ This document discusses all of the above approaches in details.
      * **IWorkflowItem.Resume:** Resume the workflow execution from specific waiting workflow item. If workflow item expects more signal for it to continue then it will just record that signal as received however it will not continue the execution. This API will throw an exception if the targeted workflow item is not waiting for the given signal.
      * **IWorkflowItem.IsSignalled**: You can use it determine if the targeted workflow item has received the specific signal. You can call this API anytime and anywhere in the workflow.
      * **Workflow.WaitingItems**: Returns the list of all workflow items waiting for the specific signal.
-     * **Workflow.WaitingItem**: Returns one of the workflow item which workflow will choose, by default, to resume the execution on receiving the signal. By default it will return the workflow item, if there are multiple workflow items are waiting for the same signal in parallel branches, waiting longest for the specific signal.
+     * **Workflow.WaitingItem**: Returns one of the workflow item which workflow will choose to resume the execution on receiving the signal. If there are multiple workflow items are waiting for the same signal in parallel branches then it will return the workflow item waiting longest for the specific signal.
+
      Following examples will clarify the usage of these APIs:
-     Example 1: Following example does what workflow will do by default on receiving the signal.
+
+    ** Example 1:** Following example does what workflow will do by default on receiving the signal.
      ```cs
      public class UserActivateWorkflow: Workflow
      {
@@ -129,11 +131,11 @@ This document discusses all of the above approaches in details.
         }
      }
      ``` 
-     Example 2: In following hypothetical example it will resume all the waiting workflow items on receiving the signal. By default only on the waiting item is resumed on receiving the signal.
+     **Example 2:** In following hypothetical example it will resume all the waiting workflow items on receiving the signal. By default only on the waiting item is resumed on receiving the signal.
       ```cs
-     public class UserActivateWorkflow: Workflow
+     public class TestWorkflow: Workflow
      {
-        public UserActivateWorkflow()
+        public TestWorkflow()
         {
             ScheduleLambda("Lambda1").WithInput(_=>new{Id})
                 .OnCompletion(e => e.WaitForSignal("Confirmed"));
@@ -154,9 +156,27 @@ This document discusses all of the above approaches in details.
         }
      }
      ``` 
-     
-
+ 
 **IWorkflowItem.IsSignalled vs Signal("name).IsTriggered**:
+
+Signal(name).IsTriggerd API if the "continuation" of the workflow is triggerred by the specific signal. Usage of this API make sense only after the waiting workflow item. While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow. You can't handle the requirement of this [example](https://github.com/gurmitteotia/guflow-samples/blob/master/ServerlessManualApproval/Workflows/PermitIssueWorkflow.cs) using "Signal(name).IsTriggered" API.
+
+**Things to take care**
+ 1. Please do not mix and match multiple "wait" APIs in response to same event. e.g.
+   ```cs
+     public class UserActivateWorkflow: Workflow
+     {
+        public UserActivateWorkflow()
+        {
+            ScheduleLambda("SendEmail").WithInput(_=>new{Id})
+                .OnCompletion(e => e.WaitForSignal("EmailConfirmed")+ e.WaitForSignal("PhoneConfirmed"));
+            ScheduleLambda("ActivateUser").AfterLambda("SendEmail");
+        }
+     } 
+   ```
+   At the moment workflow will ignore the second "WaitForSignal" action but that can change in future.
+
+2. Please do not schedule a workflow item, waiting for signals, directly. It may introduce nondeterministic behaviour in some situations.
 
 
 
