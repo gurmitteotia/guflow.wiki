@@ -1,7 +1,7 @@
 In a workflow you can use signals in following three possible ways:
 * Pause the workflow execution and wait for signals
 * Inter-workflow communication
-* Take any ad hock actions
+* Return any ad hock [workflow action](Workflow-actions)
 
 This document discusses all of the above approaches in details.
 
