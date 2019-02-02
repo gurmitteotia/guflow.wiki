@@ -2,7 +2,7 @@ You have access to following three APIs to pause the workflow execution and wait
 
     Good to know:
      1. Signal names are case insensitive.
-     2. On receiving the signal workflow will trigger the waiting item, if any, otherwise it will ignore it.
+     2. By default receiving signal trigger the waiting item, if any, otherwise it is ignored.
 
 * **WaitForSignal**: Wait for specific signal to continue the execution. In the following example, workflow execution will be paused on completing the lambda function "SendEmail" and it will continue the execution on receiving the "EmailConfirmed" signal.
 
