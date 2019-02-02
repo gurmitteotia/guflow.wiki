@@ -65,7 +65,7 @@ You have access to following three APIs to pause the workflow execution and wait
   }
   ``` 
 
-  As of writing this document, waiting APIs will pause the workflow execution indefinitely. However, you can wait for the signal for specific time as shown in this [example](). In future this [ticket](https://github.com/gurmitteotia/guflow/issues/32) which will greatly simplifying the timeouts on the signal.
+  As of writing this document, waiting APIs will pause the workflow execution indefinitely.In next release this [ticket](https://github.com/gurmitteotia/guflow/issues/32) will greatly simplify the timeouts on the signal.
  
 **Wait in parallel branches**: You can wait for a signal at the same time in parallel workflow branches and workflow will trigger the execution of only one of the waiting item. In this hypothetical example workflow has two parallel execution branches and it waits for same signal "Accepted" in both branches. Two "Accepted" signals needs to be send to trigger the execution on both branches.
 
