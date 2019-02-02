@@ -12,7 +12,7 @@
   * [Workflow input](Workflow-input)
   * [Workflow actions](Workflow-actions)
   * [Signals](Workflow-signals)
-    * [Wait for Signals](Wait-for-signals)
+    * [Wait for signals](Wait-for-signals)
     * [Inter-workflow communication](Inter-workflow-communications)
     * [Take ad hock workflow action](Take-adhoc-workflow-action) 
   * [Workflow branches](Workflow-branches)
