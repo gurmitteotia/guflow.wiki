@@ -159,7 +159,7 @@ You have access to following three APIs to pause the workflow execution and wait
 
 You can use either "Signal(name).IsTriggered" or "IWorkflowItem.IsSignalled" in selective scheduling of children of the waiting workflow item. These APIs are generally usefully after the "WaitForAnySignal" API, where you want to schedule a specific child if a specific signal is received. These APIs will work equally well for wait APIs (WaitForSignal, WaitForAllSignals).
 
-"Signal(name).IsTriggerd" API return true if the "continuation" of the workflow is triggered by the specific signal. Usage of this API make sense only after the waiting workflow item. While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow and it will let you handle some complex requirements. Requirement of this [example](https://github.com/gurmitteotia/guflow-samples/blob/master/ServerlessManualApproval/Workflows/PermitIssueWorkflow.cs) can only be implemented using "IWorkflowItem.IsSignalled" API.
+"Signal(name).IsTriggerd" API return true if the "continuation" of the workflow is triggered by the specific signal. Usage of this API make sense only after the waiting workflow item. While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow and it will let you handle some complex requirements. e.g. requirement of [PermitIssueWorkflow](https://github.com/gurmitteotia/guflow-samples/tree/master/ServerlessManualApproval) can only be implemented using "IWorkflowItem.IsSignalled" API.
 
 **Things to take care**
 1. Please do not mix and match multiple "wait" APIs in response to same event. e.g.
