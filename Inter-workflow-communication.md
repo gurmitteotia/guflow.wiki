@@ -1,0 +1,1 @@
+You communicate between multiple workflows using signals. 
