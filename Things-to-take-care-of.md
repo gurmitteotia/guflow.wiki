@@ -3,4 +3,4 @@ In a workflow:
 * Write deterministic logic in workflow
 * Workflow is not thread safe. Do not host same workflow instance in multiple WorkflowHost. [Performance and scalability](Performance-and-scalability) has more related interesting information.
 * Don't schedule the workflow item- timer, lambda, activity, child workflow when it is already active. 
-* Don't have multiple execution in same branch.
+* Don't let the workflow items to overstep on each other. An already active workflow item can not be scheduled again. A workflow item should be in-active ( either it is completed/failed/timedout or not has run at all) state for it to be scheduled. e.g. if an activity is already running then you can not schedule it again until previous instance is finished.
