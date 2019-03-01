@@ -1,4 +1,4 @@
-You have access to following three APIs to pause the workflow execution and wait for signals.
+You have access to the following three APIs to pause the workflow execution and wait for signals.
 
     Good to know:
      1. Signal names are case insensitive.
@@ -50,7 +50,7 @@ You have access to following three APIs to pause the workflow execution and wait
   }
   ```
 
-  You can call these APIs anywhere in response to any workflow item event. In following example workflow waits for signals after completing the child workflow:
+  You can call these APIs anywhere in response to any workflow item event. In the following example workflow waits for signals after completing the child workflow:
 
   ```cs
   public class PromotionWorkflow : Workflow
@@ -65,9 +65,9 @@ You have access to following three APIs to pause the workflow execution and wait
   }
   ``` 
 
-  As of writing this document, waiting APIs will pause the workflow execution indefinitely. However as shown in this [example](https://github.com/gurmitteotia/guflow-samples/blob/master/ServerlessManualApproval/Workflows/ExpenseWorkflowWithTimeout.cs) you can wait for signals for given period. In next release this [ticket](https://github.com/gurmitteotia/guflow/issues/32) will greatly simplify the timeouts on the signal.
+  As of writing this document, waiting APIs will pause the workflow execution indefinitely. However, as shown in this [example](https://github.com/gurmitteotia/guflow-samples/blob/master/ServerlessManualApproval/Workflows/ExpenseWorkflowWithTimeout.cs) you can wait for signals for a given period. In next release, this [ticket](https://github.com/gurmitteotia/guflow/issues/32) will greatly simplify the timeouts on the signal.
  
-**Wait in parallel branches**: You can wait for a signal at the same time in parallel workflow branches and workflow will trigger the execution of only one of the waiting item. In this hypothetical example workflow has two parallel execution branches and it waits for same signal "Accepted" in both branches. Two "Accepted" signals needs to be send to trigger the execution on both branches.
+**Wait in parallel branches**: You can wait for a signal at the same time in parallel workflow branches and workflow will trigger the execution of only one of the waiting item. In this hypothetical example workflow has two parallel execution branches and it waits for the same signal "Accepted" in both branches. Two "Accepted" signals need to be sent to trigger the execution on both branches.
 
   ```cs
   public class TestWorkflow : Workflow
@@ -128,7 +128,7 @@ You have access to following three APIs to pause the workflow execution and wait
      }
   }
   ``` 
-  **Example 2:** In following hypothetical example it will resume all the waiting workflow items on receiving the signal. By default only one of the waiting item is resumed on receiving the signal.
+  **Example 2:** In the following hypothetical example it will resume all the waiting workflow items on receiving the signal. By default, only one of the waiting item is resumed on receiving the signal.
 
   ```cs
   public class TestWorkflow: Workflow
@@ -159,10 +159,10 @@ You have access to following three APIs to pause the workflow execution and wait
 
 You can use either "Signal(name).IsTriggered" or "IWorkflowItem.IsSignalled" in selective scheduling of children of the waiting workflow item. These APIs are generally usefully after the "WaitForAnySignal" API, where you want to schedule a specific child if a specific signal is received. These APIs will work equally well for wait APIs (WaitForSignal, WaitForAllSignals).
 
-"Signal(name).IsTriggerd" API return true if the "continuation" of the workflow is triggered by the specific signal. Usage of this API make sense only after the waiting workflow item. While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow and it will let you handle some complex requirements. e.g. requirement of [PermitIssueWorkflow](https://github.com/gurmitteotia/guflow-samples/tree/master/ServerlessManualApproval) can only be implemented using "IWorkflowItem.IsSignalled" API.
+"Signal(name).IsTriggerd" API returns true if the "continuation" of the workflow is triggered by the specific signal. Usage of this API makes sense only after the waiting workflow item. While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow and it will let you handle some complex requirements. e.g. requirement of [PermitIssueWorkflow](https://github.com/gurmitteotia/guflow-samples/tree/master/ServerlessManualApproval) can only be implemented using "IWorkflowItem.IsSignalled" API.
 
 **Things to take care**
-1. Please do not mix and match multiple "wait" APIs in response to same event. e.g.
+1. Please do not mix and match multiple "wait" APIs in response to the same event. e.g.
    ```cs
      public class UserActivateWorkflow: Workflow
      {
@@ -176,7 +176,7 @@ You can use either "Signal(name).IsTriggered" or "IWorkflowItem.IsSignalled" in 
    ```
    At the moment workflow will ignore the second "WaitForSignal" action but that can change in future.
 
-2. Please do not schedule a workflow item, waiting for signals, directly. It may introduce non deterministic behaviour in some situations. e.g. 
+2. Please do not schedule a workflow item, waiting for signals, directly. It may introduce non-deterministic behaviour in some situations. e.g. 
    ```cs
      public class UserActivateWorkflow: Workflow
      {
