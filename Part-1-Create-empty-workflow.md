@@ -1,12 +1,12 @@
-Guflow is an open source C# .NET library to program the [Amazon SWF](https://aws.amazon.com/swf/). Its fluent APIs and customisation support should allow you to create complex distributed workflows with ease. Guflow supports many good to have features and many more are in [pipeline](https://github.com/gurmitteotia/guflow/projects/1). 
+Guflow is an open source C# .NET library to program the [Amazon SWF](https://aws.amazon.com/swf/). Its fluent APIs and customisation support should allow you to create complex and distributed workflows with ease. Guflow supports many good to have features and many more are in [pipeline](https://github.com/gurmitteotia/guflow/projects/1). 
 
-For this tutorial I'm assuming you have an account with Amazon AWS and an understanding of [Amazon SWF](https://aws.amazon.com/swf/).
+For this tutorial, I'm assuming you have an account with Amazon AWS and bit of understanding of [Amazon SWF](https://aws.amazon.com/swf/).
 
 **Create empty workflow:**
 
-For ease of learning I have split this tutorial in 4 parts. Objective of this part of tutorial is to create an empty workflow which will complete immediately when started.
+For ease of learning I have split this tutorial into 4 parts. The objective of this part of the tutorial is to create an empty workflow which will complete immediately when started.
 
-Let us begin with following steps-
+Let us begin with the following steps-
 
 * Create a .NET console application
 * Install Guflow from nuget repository 
@@ -16,7 +16,7 @@ Install-Package Guflow
 dotnet add package Guflow
 ```
 
-Now let us create an empty workflow. To create a workflow you need to derive a class from Guflow.Decider.Workflow class and decorate it with WorkflowDescription attribute with version as required property, as shown below:
+Now let us create an empty workflow. To create a workflow you need to derive a class from Guflow.Decider.Workflow class and decorate it with WorkflowDescription attribute with the version as required property, as shown below:
 ```cs
 [WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
@@ -64,7 +64,7 @@ Before you run the app, let us configure the AWS credentials for application to 
 ```
 However you can use different constructor of Gufow.Domain class to provide credentials in the way you like. 
 
-Now start the console app and if everything is alright it should register the domain and TranscodeWorkflow with Amazon SWF and start polling for any workflow events on default task list-"dtasklist". To see it in action you can login to Amazon SWf console and start the TranscodeWorkflow therein. Once the workflow is started it should be completed immediately.
+Now start the console app and if everything is alright it should register the domain and TranscodeWorkflow with Amazon SWF and start polling for any workflow events on default task list-"dtasklist". To see it in action you can log in to Amazon SWF console and start the TranscodeWorkflow therein. Once the workflow is started it should be completed immediately.
 
 Before we finish this part of tutorial, let us change the workflow that it fails instead (I'm leaving out properties of WorkflowDescription for clarity):
 ```cs
@@ -78,6 +78,6 @@ public class TranscodeWorkflow : Workflow
   }
 }
 ```
-In above code you're invoking OnStart method when workflow is started and inside it you're returning a [workflow action](Workflow-actions) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
+In above code you're invoking OnStart method when the workflow is started and inside it, you're returning a [workflow action](Workflow-actions) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
 
 [Part-2](Part-2-Schedule-activities)
