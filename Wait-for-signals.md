@@ -1,9 +1,9 @@
 You have access to the following three APIs to pause the workflow execution and wait for signals.
-
-    Good to know:
-     1. Signal name is case insensitive.
-     2. By default, a signal will resume the workflow execution if it has been paused before otherwise, it is ignored.
-
+```
+Good to know:
+1. Signal name is case insensitive.
+2. By default, a signal will resume the workflow execution from a waiting item if any, otherwise it gets ignored.
+   ```
 * **WaitForSignal**: Wait for the specific signal to continue the execution. In the following example, workflow execution will be paused on the completion of the lambda function "SendEmail" and continue on receiving the "EmailConfirmed" signal.
 
   ```cs
