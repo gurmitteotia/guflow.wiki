@@ -18,7 +18,7 @@ Good to know:
   }
   ``` 
 
-* **WaitForAnySignal**: Pause the workflow execution until one of the signals is received. In the following example workflow will be paused after the execution of the lambda function- "ApproveExpenses" and will continue on receiving either "Accepted" or "Rejected" signal and it will selectively schedule the lambda functions based on the signal name.
+* **WaitForAnySignal**: Pause the workflow execution until one of the specified signals is received. In the following example workflow will be paused after the execution of the lambda function- "ApproveExpenses" and will continue on receiving either "Accepted" or "Rejected" signal and it will selectively schedule the lambda functions based on the signal name.
 
   ```cs
   public class ExpenseWorkflow : Workflow
@@ -35,7 +35,7 @@ Good to know:
      }
   }
   ```
-* **WaitForAllSignals**: Wait for all signals to be received to continue the execution. In the following example workflow will pause the execution after the execution of the "PromoteEmployee" lambda function and will continue when "HRApproved" and "ManagerApproved" signals are received.
+* **WaitForAllSignals**: Wait for all the specified signals to be received to continue the execution. In the following example workflow will pause the execution after the execution of the "PromoteEmployee" lambda function and will continue when "HRApproved" and "ManagerApproved" signals are received.
 
   ```cs
   public class PromotionWorkflow : Workflow
@@ -50,7 +50,7 @@ Good to know:
   }
   ```
 
-  You can call these APIs anywhere in the workflow. In the following example workflow waits for signals after completing the child workflow:
+  You can call "Wait.." APIs anywhere in the workflow. In the following example workflow waits for the signals after completion of the child workflow:
 
   ```cs
   public class PromotionWorkflow : Workflow
@@ -82,7 +82,7 @@ Good to know:
   }
   ```
 
-**Reschedule on signal(s)**: By default workflow execution is continued i.e. children workflow items are scheduled on receiving the signal(s) however you can also reschedule the waiting item on receiving the signal as shown in the following example:
+**Reschedule on signal(s)**: By default workflow execution is continued i.e. child workflow items are scheduled on receiving the signal(s) however you can also reschedule the waiting item on receiving the signal as shown in the following example:
 
   ```cs
   public class OrderWorkflow : Workflow
@@ -99,12 +99,12 @@ Good to know:
   ```
 **Customisation**: 
 
-  Following sets of APIs should give you enough flexibility to implement the complex workflows. These APIs are also used internally to support the default signalling behaviour.:
+  Following sets of APIs should give you enough flexibility to implement the complex workflows. These APIs are also used internally to support the default signal behaviour.:
   * **IWorkflowItem.IsWaitingForSignal**: You can use it to determine if the target workflow item is waiting for the specific signal.
   * **IWorkflowItem.IsWaitingForAnySignal**: You can use it to determine if the target workflow item is waiting for any signal at all.
   * **IWorkflowItem.Resume:** Resume the workflow execution from the target workflow item. If workflow item expects more signals (e.g. you're using WaitForAllSignals API) then it will just record the specified signal as received and it will not continue the execution. It will only continue the execution when all the expected signals are received. This API will throw an exception if the targeted workflow item is not waiting for the given signal.
   * **IWorkflowItem.IsSignalled**: You can use it to determine if the targeted workflow item has received the specific signal. You can call this API anytime and anywhere in the workflow.
-  * **Workflow.WaitingItems**: Returns the list of all workflow items waiting for the specific signal.
+  * **Workflow.WaitingItems**: Returns all workflow items waiting for the specific signal.
   * **Workflow.WaitingItem**: Returns one of the workflow item which will resume the execution on receiving the given signal. If there are multiple workflow items waiting for the specific signal (can happen in parallel branches) then it will return the one, waiting for the longest period.
 
    Following examples will clarify the usage of these APIs:
@@ -176,7 +176,7 @@ While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow, you 
    ```
    At the moment workflow will ignore the second "WaitForSignal" action but it can be changed in future.
 
-2. Please do not schedule a workflow item, waiting for signals, directly. It may introduce non-deterministic behaviour in some situations. e.g. 
+2. Please do not schedule a workflow item, waiting for signals, directly. It may introduce non-deterministic behaviour in some situations. e.g "SendEmail" lambda function will wait for the signal "EmailConfirmed" after execution. It should be resumed by sending the "EmailedConfirmed" signal and not scheduled again by jumping to it:
    ```cs
      public class UserActivateWorkflow: Workflow
      {
@@ -187,7 +187,7 @@ While "IWorkflowItem.IsSignalled" API can be used anywhere in the workflow, you 
             ScheduleLambda("ActivateUser").AfterLambda("SendEmail");
         }
 
-        [SignalEvent]
+        [SignalEvent] //Don't jump to "SendEmail" instead Resume it.
         public WorkflowAction Signal1() => Jump.ToLambda("SendEmail");
      } 
    ```
