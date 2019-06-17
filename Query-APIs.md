@@ -32,7 +32,7 @@ Guflow, does the heavy lifting of parsing the scattered history events and combi
 ```
 
 In above example a activity has been to scheduled two times, first time it failed and second time it succeeded. For this activity "IWorkflowItem.AllEvents" method will return two events- ActivityCompletedEvent and ActivityFailedEvent.
-While IWorkflowItem.LatestEvent will return ActivityCompletedEvent. You can use these APIs and other query in taking custom workflow actions:
+While IWorkflowItem.LatestEvent will return ActivityCompletedEvent. You can use these APIs and other query APIs in taking custom workflow actions:
 ```cs
 [WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
