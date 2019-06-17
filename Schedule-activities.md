@@ -93,7 +93,7 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 
-
+Not all the activity APIs are documented here but they all have inline document/help. All you need is the intellisense support in your IDE to read API's help.
 
 
 
