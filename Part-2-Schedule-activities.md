@@ -1,4 +1,4 @@
-In this part of tutorial we will enhance the transcoding workflow to schedule the activities. For this tutorial we will write the activities in Guflow but you can write them in any other language/framework.
+In this part of the tutorial, we will enhance the transcoding workflow to schedule the activities. For this tutorial, we will write the activities in Guflow but you can write them in any other language/framework.
 
 Let us give a meaning to transcode workflow by scheduling the activities-
 ```cs
@@ -22,16 +22,16 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 
-Things to note in above example-
+Things to note in the above example-
 
-* Activties are scheduled using ScheduleActivity API (with same ease you can schedule other supported items: lambda functions, timer and child workflows). 
-* Workflow input is read from Input property of workflow. Workflow.Input returns a dynamic object and allow you to access JSON format data with ease.
+* Activities are scheduled using ScheduleActivity API (with the same ease you can schedule other supported items: lambda functions, timer and child workflows). 
+* Workflow input is read from Input property of workflow. Workflow.Input returns a dynamic object and allows you to access JSON format data with ease.
 
-In above example
+In the above example
 
-1. "DownloadActivity" is the startup activity and it will be scheduled when workflow is started. It is passed "SessionId" ( which is being read from workflow input) as download folder.
-2. "TranscodeActivity" is scheduled after "DownloadActivity" is completed and is passed in input the path of  downloaded file and the transcoding format.
-3. "UploadToS3Activity" is scheduled after "TranscodeActivity" and path of transcoded file is passed as input.
+1. "DownloadActivity" is the startup activity and it will be scheduled when the workflow is started. It is passed "SessionId" ( which is being read from workflow input) as download folder.
+2. "TranscodeActivity" is scheduled after "DownloadActivity" is completed and is passed in input the path of the downloaded file and the transcoding format.
+3. "UploadToS3Activity" is scheduled after "TranscodeActivity" and path of the transcoded file is passed as input.
 4.  Workflow is completed after "UploadToS3Activity" is completed.
 
 **Note**- In above execution is quite serial but Guflows allows you to schedule the activities (or other items) in parallel [workflow branches](workflow-branches).
@@ -152,4 +152,4 @@ In above example host expect activities to have default constructor but it allow
     }
 ```
 
-Above setup will work fine if you have only one worker machine to execute all the activities but in reality you may have multiple worker machines to execute the activities. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A and TranscodeActivity scheduled on machine B then it will not found the downloaded file. To sort out this problem TranscodeActivity and UploadToS3Activity should be executed on same machine A and that what [next section](Part-3-Task-routing) talks about.
+Above setup will work fine if you have only one worker machine to execute all the activities but in reality, you may have multiple worker machines to execute the activities. In such scenario above setup will fail. e.g. if DownloadActivity is executed on machine A and TranscodeActivity scheduled on machine B then it will not find the downloaded file. To sort out this problem TranscodeActivity and UploadToS3Activity should be executed on the same machine A and that is what [next section](Part-3-Task-routing) talks about.
