@@ -1,4 +1,4 @@
-In this part of tutorial we will enhance the transcoding workflow to schedule the activities. For this tutorial we will write the activities in Guflow but you can write them in any other framework as well.
+In this part of tutorial we will enhance the transcoding workflow to schedule the activities. For this tutorial we will write the activities in Guflow but you can write them in any other language/framework.
 
 Let us give a meaning to transcode workflow by scheduling the activities-
 ```cs
