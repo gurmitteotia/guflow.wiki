@@ -1,12 +1,12 @@
-In this part of tutorial we will target to execute TranscodeActivity and UploadToS3Activity on the same worker machine where DownloadActivity was executed. We will use Amazon SWF [task routing](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-task-lists.html#task-routing).
+In this part of the tutorial, we will execute TranscodeActivity and UploadToS3Activity on the same worker machine where DownloadActivity was executed. We will use Amazon SWF [task routing](https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-task-lists.html#task-routing).
 
-**Note:** This is just one of the way you can use task routing. Amazon SWF document also discuss other possibilities.
+**Note:** This is just one of the way you can use task routing. Amazon SWF document also discusses other possibilities.
 
-We will use following strategy in transcode workflow to achieve the task routing:
-* DownloadActivity will be scheduled on default task list, which will be polled by different worker machines and it can be executed on either of them
-* DownloadActivity in its response sends the task list, specific to this machine, for workflow to schedule the dependent activities on.
-* The host for TranscodeActivity and UploadToS3Activity will be polling on machine specific task list
-* Workflow will schedule the TranscodeActivity and UploadToS3Activity on machine specific task list.
+We will use the following strategy in transcoding workflow to achieve the task routing:
+* DownloadActivity will be scheduled on the default task list, which will be polled by different worker machines and it can be executed on either of them
+* DownloadActivity in its response sends the task list, specific to this machine, for the workflow to schedule the dependent activities on.
+* The host for TranscodeActivity and UploadToS3Activity will be polling on the machine-specific task list
+* Workflow will schedule the TranscodeActivity and UploadToS3Activity on the machine-specific task list.
 
 Following example of modified workflow clarify it further:
 ```cs
@@ -19,12 +19,12 @@ public class TranscodeWorkflow : WorkflowDescription
     ScheduleActivity<DownloadActivity>()
         .WithInput(_=> new {DownloadFolder = Input.SessionId});
 	 
-    //TranscodeActivity will be scheduled on machine where download activity has executed. 
+    //TranscodeActivity will be scheduled on the machine where download activity has executed. 
     ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadFile>()
 	.OnTaskList(a=>a.Parent().Result().PollingQueue)
 	.WithInput(a=> new { InputFile=a.Parent().Result().DownloadedFile, Format ="MP4});
 	
-    //TranscodeActivity will be scheduled on machine where download activity has executed.	
+    //TranscodeActivity will be scheduled on the machine where download activity has executed.	
     ScheduleActivity<UploadToS3Activity>().AfterActivity<TranscodeActivity>()
 	.OnTaskList(_=>Activity<DownloadActivity>().Result().PollingQueue)
 	.WithInput(a=> new { InputFile=a.Parent().Result().TranscodedFile});
@@ -65,7 +65,7 @@ public class PollingQueue
 }
 ```
 
-Now we need to change the hosting strategy to support task routing. We will create two ActivityHost, one will host DownloadActivity and SendConfirmation activity and poll on default task list while other one will host TranscodeActivity and UploadToS3Activity and will poll on machine specific task list.
+Now we need to change the hosting strategy to support task routing. We will create two ActivityHost, one will host DownloadActivity and SendConfirmation activity and poll on default task list while another one will host TranscodeActivity and UploadToS3Activity and will poll on the machine-specific task list.
 
 ```cs
 var domain = new Domain("learning", RegionEndpoint.EUWest2);
@@ -85,7 +85,7 @@ using (var activityHost1 = domain.Host(activities1))
 using (var activityHost2 = domain.Host(activities2))
 {
     workflowHost.StartExecution();
-    activityHost2.StartExecution(new TaskQueue("dtasklist"));
+    activityHost1.StartExecution(new TaskQueue("dtasklist"));
     activityHost2.StartExecution(new TaskQueue(PollingQueue.Download));
     Console.WriteLine("Press any key to terminate");
     Console.ReadKey();
