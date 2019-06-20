@@ -36,7 +36,7 @@ In above example
 
 **Note**- In above execution is quite serial but Guflows allows you to schedule the activities (or other items) in parallel [workflow branches](workflow-branches).
 
-Let us first look at DownloadActivity. We will leave out the code to download the file from S3 bucket and to transcode the video from following examples for clarity:
+Let us first look at DownloadActivity. We will leave out the code to download the file from S3 bucket and to transcode the video in the following examples for clarity:
 ```cs
 [ActivityDescription("1.0")]
 public class DownloadActivity : Activity
@@ -60,12 +60,12 @@ public class DownloadActivity : Activity
 }
 ```
 
-Minimum requirement in Guflow to create an activity is to 
+The minimum requirement in Guflow to create activity is to 
 * Derive a class from Activity class 
 * Decorate it with ActivityDescriptionAttribute. 
 * And implement a method with [ActivityMethod](Activity-method) attribute
 
-In ActivityDescriptionAttribute, "Version" is the only required property. By default activity's name is derived from class name but you can override by setting the Name property of ActivityDescriptionAttribute. Other properties of ActivityDescriptionAttribute are optional while registering the activity but are required while scheduling the activity. You can provide these activity attributes either at registration time or at scheduling time.
+In ActivityDescriptionAttribute, "Version" is the only required property. By default activity's name is derived from its class name but you can override by setting the Name property of ActivityDescriptionAttribute. Other properties of ActivityDescriptionAttribute are optional while registering the activity but are required while scheduling the activity. You can provide these activity attributes either at registration time or at scheduling time.
 
 Lets us define our remaining activities (leaving out ActivityDescription properties for clarity)-
 ```cs
