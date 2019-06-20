@@ -1,6 +1,6 @@
 Guflow reports errors using two styles- events and exceptions. You can read more about error handling in [wiki](Error-handling).
 
-In this part of tutorial we will handle the error events in workflow. We will configure the workflow to
+In this part of the tutorial, we will handle the error events in the workflow. We will configure the workflow to
 * Reschedule DownloadActivity on failure.
 * Restart the workflow if TranscodeActivity or UploadToS3Activity have timed out
 
@@ -14,13 +14,13 @@ public class TranscodeWorkflow : WorkflowDescription
     ScheduleActivity<DownloadActivity>()
 	.OnFailure(a=>Reschedule(a).After(Timespan.FromSeconds(2)).UpTo(Limit.Count(3));
 	 
-    //Restart the workflow if activity has timed. Very useful to provide elastic behaviour.
+    //Restart the workflow if the activity has timed. Very useful to provide elastic behaviour.
     ScheduleActivity<TranscodeActivity>().AfterActivity<DownloadFile>()
 	.OnTaskList(a=>a.Parent().Result().PollingQueue)
 	.WithInput(a=> new { InputFile=a.Parent().Result().DownloadedFile, Format ="MP4"});
 	.OnTimeout(a=>RestartWorkflow());
 	
-    //Restart the workflow if activity has timed. Very useful to provide elastic behaviour.
+    //Restart the workflow if the activity has timed. Very useful to provide elastic behaviour.
     ScheduleActivity<UploadToS3Activity>().AfterActivity<TranscodeActivity>()
 	.OnTaskList(_=>Activity<DownloadActivity>().Result().PollingQueue)
 	.WithInput(a=> new { InputFile=a.Parent().Result().TranscodedFile});
