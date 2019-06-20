@@ -66,7 +66,7 @@ However you can use different constructor of Gufow.Domain class to provide crede
 
 Now start the console app and if everything is alright it should register the domain and TranscodeWorkflow with Amazon SWF and start polling for any workflow events on default task list-"dtasklist". To see it in action you can log in to Amazon SWF console and start the TranscodeWorkflow therein. Once the workflow is started it should be completed immediately.
 
-Before we finish this part of tutorial, let us change the workflow that it fails instead (I'm leaving out properties of WorkflowDescription for clarity):
+Before we finish this part of tutorial, let us change the workflow to fail instead (I'm leaving out properties of WorkflowDescription for clarity):
 ```cs
 [WorkflowDescription("1.0")]
 public class TranscodeWorkflow : Workflow
@@ -78,6 +78,6 @@ public class TranscodeWorkflow : Workflow
   }
 }
 ```
-In above code you're invoking OnStart method when the workflow is started and inside it, you're returning a [workflow action](Workflow-actions) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
+In the above code, you're invoking OnStart method when the workflow is started and inside it, you're returning a [workflow action](Workflow-actions) to fail the workflow. In Guflow, WorkflowEventAttribute is used to handle workflow specific [events](Workflow-events).
 
 [Part-2](Part-2-Schedule-activities)
