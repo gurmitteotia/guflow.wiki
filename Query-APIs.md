@@ -1,4 +1,6 @@
-Query APIs let you query the workflow history events for various useful information. This information can be quite useful in taking custom workflow action. Query APIs are loosely grouped in to two categories:
+Query APIs let you query the workflow history events for useful information. Query API will be useful in returning custom workflow action. Query APIs are loosely grouped in to two categories:
+
+Note: This document does not cover all the available query APIs. You're 
 
 1. **Workflow specific query APIs**: Using these APIs you can query workflow specific events and these are available in Guflow.Decider.Workflow class. Here is the list of APIs:
     * AllSignalEvents: It will return all the signals, this workflow instance has received.
@@ -7,7 +9,7 @@ Query APIs let you query the workflow history events for various useful informat
     * HasActiveEvent: Return true if workflow history has any active/live event for any of its children. e.g. if an activity is just scheduled but not picked up and completed by a worker then it means this activity is active.
     * StartedEvent: Returns workflow started event. WorkflowStartedEvent has useful information like workflow input and various timeouts.
 
-2. **Workflow children specific query APIs**: Using these APIs you can query the status of any workflow child items- activity, timer, lambda function and child workflow. Here is the list of available APIs:
+2. **Workflow children specific query APIs**: Using these APIs you can query the status of workflow children like- activity, timer, lambda function and child workflow. 
 
     **IWorkflowItem.IsActive**: It is a generic APIs available for all child items. It returns true if the workflow item - activity, lambda.... is still active in Amazon SWF.
 
