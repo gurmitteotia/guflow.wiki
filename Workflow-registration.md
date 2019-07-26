@@ -7,7 +7,7 @@ var domain = new Domain("prod",RegionEndpoint.EUWest1)
 //register the domain
 await domain.RegisterAsync(retentionPeriodInDays:10, description: "Production domain")
 ```
-Guflow relies on "AWSSDK.SimpleWorkflow" library to communicate with Amazon SWF. In above example we have not provided access key and secret key so "Guflow" will expect that you provide the these values in your App.Config file:
+Guflow relies on "AWSSDK.SimpleWorkflow" library to communicate with Amazon SWF. In above example we have not provided access key and secret key so "Guflow" will expect that you provide these values in your App.Config file:
 ```xml
 <configuration>
    <appSettings>
@@ -16,7 +16,7 @@ Guflow relies on "AWSSDK.SimpleWorkflow" library to communicate with Amazon SWF.
   </appSettings>
 </configuration>
 ```
-However you have the choice to provide credentials in your code directly by using different constructor for Domain class as show below in example:
+However you have the choice to provide credentials in your code by using different constructor of Domain class as show in the following example:
 ```cs
 var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
 ```
