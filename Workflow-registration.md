@@ -1,7 +1,7 @@
 ### Domain
 In Amazon SWF you register all the workflows and activities under a [domain](http://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-domains.html). It is completely up to you on what basis you create these domains. e.g. one of the possibility is to create the domain based on environments- testing, qa or production. In Guflow Amazon SWF's domain is represented by Guflow.Domain class. 
 
-Guflow.Domain class acts as entry point when you interact with Amazon SWF from Guflow. It provide methods to register workflow and activities and also domain itself. Following example will register the domain "prod" with Amazon SWF if not already registered.
+Guflow.Domain class acts as an entry point when you interact with Amazon SWF from Guflow. It provides methods to register workflows and activities and also domain itself. Following example will register the domain "prod" with Amazon SWF if it is not already registered.
 ```cs
 var domain = new Domain("prod",RegionEndpoint.EUWest1)
 //register the domain
