@@ -40,10 +40,10 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 **Note:**
-While registering the workflow with Amazon SWF, you have the option to provide couple of workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. These properties are must when you're running the workflow but you have the flexibility to supply them at registration time or when you are about to start the workflow.
+While registering the workflow with Amazon SWF, you have the option to provide workflow properties such as: "Name", "Description", "DefaultTaskListName" etc. Though these properties are must when you're running the workflow but you have the flexibility to supply them at registration time or when you are about to start the workflow.
 
 ### Dynamic WorkflowDescription
-WorkflowDescriptionAttribute will be limiting if you want to change its attribute in different environments. You can provide WorkflowDescription dynamically, completely avoiding WorkflowDescriptionAttribute, as shown below
+WorkflowDescriptionAttribute will be limiting if you want to change its attribute in different environments. You can provide WorkflowDescription dynamically, completely avoiding WorkflowDescriptionAttribute, as shown in the following example: 
 ```cs
 public class TranscodeWorkflow : Workflow
 {
@@ -61,9 +61,9 @@ public class TranscodeWorkflow : Workflow
             };
 }
 ```
-Guflow will look for any static method (without any arguments)/property with WorkflowDescription as return type and returned WorkflowDescription will take priority over WorkflowDescriptionAttribute.
+Guflow will look for any static property/method (without any arguments) with WorkflowDescription as return type to build WorkflowDescription and it will take priority over the WorkflowDescriptionAttribute.
 
-If you need to access config file/database to build WorkflowDescription then it is probably best to create WorkflowDescription with some factory but it is entirely up to you on how you layout the code.
+If you need to access config file/database to build WorkflowDescription then it is probably best to create WorkflowDescription with some factory method but it is entirely up to you on how you layout the code. Following code delegates the responsibility of creating the WorkflowDescription to the factory class.
 
 ```cs
 public class TranscodeWorkflow : Workflow
