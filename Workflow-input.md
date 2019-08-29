@@ -29,7 +29,7 @@ When starting a workflow you have the option to provide the workflow input. This
     var domain = new Domain("test", RegionEndpoint.EUWest1);
     
     //following API will start the workflow with complex input
-    var startRequest = WorkflowStartRequest.For<BookingWorkflow>("id);
+    var startRequest = WorkflowStartRequest.For<BookingWorkflow>("id");
     startRequest.Input = new BookingInput{BookFlight = true, BookHotel = false};
     await domain.StartWorkflowAsync(startRequest);
     
@@ -58,7 +58,7 @@ When starting a workflow you have the option to provide the workflow input. This
     }
     ```
 
-You can replace default Workflow.Input property with your property to custom workflow input as shown in following example:
+You can also replace default Workflow.Input property with your property to run custom object as shown in following example:
 ```cs
 [WorkflowDescription("1.0")]
 public class BookingWorkflow : Workflow
