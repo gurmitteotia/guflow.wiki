@@ -3,6 +3,7 @@ To create a activity in Guflow you need to:
 *  Decorate the activity class with ActivityDescriptionAttribute with required version property
 *  Implement execution method in activity to carry out the work.
 
+Following example creates the "OrderActivity" which will be successfully completed on execution:
 ```cs
 [ActivityDescription("1.0")]
 public class OrderActivity : Activity
@@ -14,7 +15,7 @@ public class OrderActivity : Activity
      }
 }
 ```
-By convention Guflow uses the class's name as activity name while interacting with Amazon SWF. However you can override it providing a value in Name property of ActivityDescriptionAttribute. In above example Guflow will name above activity as "OrderActivity" while interacting with Amazon SWF.
+By convention Guflow uses the class's name as activity name while interacting with Amazon SWF. However you can override it providing a value for "Name" property of ActivityDescriptionAttribute. In above example Guflow will name above activity as "OrderActivity" while interacting with Amazon SWF.
 
 ActivityDescription has many other properties which are required to be present when scheduling activity. However Guflow (and also Amazon SWF) provides you the flexibility to supply them at different stage- either during registration or when you are about to schedule the activity.
 
