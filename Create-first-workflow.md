@@ -20,5 +20,5 @@ public class TranscodeWorkflow : Workflow
 }
 ```
 
-WorkflowDescriptionAttribute has many other properties which are required to be present when starting a workflow. However Guflow (and also Amazon SWF) provides you the flexibility to supply them at different stage- either during registration or when you are about to start the workflow.
+WorkflowDescriptionAttribute has many other properties which are required when starting a workflow. However Guflow (and also Amazon SWF) provides you the flexibility to supply them at different stage- either during registration or when you are about to start the workflow.
 
