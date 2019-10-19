@@ -316,8 +316,7 @@ Workflow actions are the instructions send to Amazon SWF in response to an event
             => Signal("signal", "detail").ReplyTo(@event);
    ```
 
-
-By now you must have the idea that workflow will return default action in response to a SWF event. Here is the summary on how default actions are returned:
+**Default workflow actions:** Here is the summary of workflow actions returns as default in response to events:
    * StartWorkflow action on workflow started event
    * Continue action when a workflow item is successfully completed
    * FailWorkflow action on any failure/timeout
