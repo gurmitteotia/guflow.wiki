@@ -1,4 +1,4 @@
-When starting a workflow you have the option to provide the workflow input and input can be a primitive type like - int, float or bool, or it can be a complex type in JSON format. In workflow there are three easy ways to access the workflow input:
+When starting a workflow you have the option to provide the workflow input as primitive type - int, float,bool... or as complex type in JSON format. In workflow there are three easy ways to access the workflow input:
 
 1. **Use Workflow.Input property**:  Workflow.Input returns dynamic object. You can use it to access both primitive and complex workflow input. Complex workflow input must be in JSON format. 
     ```cs
