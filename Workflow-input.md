@@ -5,7 +5,7 @@ When starting a workflow you have the option to provide the workflow input as pr
     var domain = new Domain("test", RegionEndpoint.EUWest1);
     
     //following API will start the workflow with complex input
-    var startRequest = WorkflowStartRequest.For<BookingWorkflow>("id);
+    var startRequest = WorkflowStartRequest.For<BookingWorkflow>("id");
     startRequest.Input = new {BookFlight = true, BookHotel = false};
     await domain.StartWorkflowAsync(startRequest);
     
