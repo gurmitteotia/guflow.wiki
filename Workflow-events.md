@@ -68,7 +68,7 @@ public class OrderWorkflow : Workflow
 ```
 Notes: 
 1. Only void and WorkflowAction are supported as return type for workflow event handler. In case of other return type a run time exception will be thrown.
-1. While populating the method arguments, Guflow will look for same name property (case insensitive) in corresponding "workflow event type" object and covert/deserialize/copy over it to target argument. A runtime exception is thrown when source property can not be converted/deseralized/assigned to method argument. However if it can not find a corresponding property in "workflow event type" object then method argument is assigned default value.
+1. While populating the method arguments, Guflow will look for same name property (case insensitive) in corresponding "workflow event type" object and covert/deserialize/copy over it to target argument. A runtime exception is thrown when source property can not be converted/deseralized/assigned to method argument. However if it can not find a corresponding property in "workflow event type" object then method argument is assigned [default value](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default).
 
 In workflow you can handle following workflow events:
 
