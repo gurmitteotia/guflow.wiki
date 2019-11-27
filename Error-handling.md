@@ -2,7 +2,7 @@ In Guflow errors are reported by two mechanism:
 * Error events
 * Exceptions
 
-1. **Error events**: Error events are recorded in the history events of a workflow. An error event could either be associated with a scheduled item (timer, activit...) or workflow itself. e.g. If an activity has send the failed response to Amazon SWF, then it will the recorded as an "activity failed event" in workflows history. You can return a custom workflow action on "activity failed event" as shown below:
+1. **Error events**: Error events are recorded in the history events of a workflow. An error event could either be associated with a scheduled item (timer, activity, lambda function or child workflow) or workflow itself. e.g. If an activity has send the failed response to Amazon SWF, then it will the recorded as an "activity failed event" in the workflow history. You can return a custom workflow action on "activity failed event" as shown below:
     
     ```cs
     [WorkflowDescription("1.0")]
@@ -10,12 +10,12 @@ In Guflow errors are reported by two mechanism:
     {
       public TranscodeWorkflow()
       {
-        //In following example I'm rescheduling the activity on any failure. Event will provide more details about failure.
+        //In following example DownloadActivity will be scheduled on failure.
         ScheduleActivity<DownloadActivity>().OnFailure(e=>Reschdule(e));
       }
     }
     ```
-    Similarly error can also be reported [workflow specific events](Workflow-events). A workflow event is not associated with any scheduled item and you will use WorkflowEventAttribute to handle them.
+    Similarly error can also be reported by [workflow specific events](Workflow-events). A workflow event is not associated with any scheduled item and you will use WorkflowEventAttribute to handle them.
     ```cs
     [WorkflowDescription("1.0")]
     public class TranscodeWorkflow : Workflow
@@ -31,7 +31,7 @@ In Guflow errors are reported by two mechanism:
     ```
     **Note:** Default action of any fail/timeout event is to fail the workflow immediately. You need to handle these events if you want take custom action.
 
-1. **Exceptions**: For any general API (e.g. Domain.RegisterAsync(..)) you will .NET try-catch approach to handle the exception however hosting related exceptions need to be handled in specific and that is what following section talks about.
+1. **Exceptions**: You will use .NET try-catch approach to handle API specific errors however for hosting related exceptions you will follow the approach as described in the following section.
 
     ### Workflow host exceptions
     Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
@@ -61,7 +61,7 @@ In Guflow errors are reported by two mechanism:
       //means any unhandled polling or response error is also forwarded to this handler.
       host.OnError(HandleGenericError);
     
-      //Using following API you can register the error handler for response error
+      //Using following API you can register the handle the error encountered when sending the response to Amazon SWF.
       host.OnResponseError(HandleResponseError);
       
       host.StartExecution();
