@@ -93,7 +93,7 @@ In Guflow errors are reported by two mechanism:
     
     **ErrorAction.Retry**: It will re-execute the same step.
     
-    **ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using OnError API. If exception remains unhandled by  then HostedWorkflows become faulted and it no more polls for new history events on Amazon SWF.
+    **ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using OnError API. If exception remains unhandled by event by generic error handle then HostedWorkflows is faulted and it no more polls for new history events on Amazon SWF.
     
     Some of the reasons that can cause exceptions at step 1/step 3 are:
       * Network interruption,
