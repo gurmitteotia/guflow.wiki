@@ -29,12 +29,12 @@ In Guflow errors are reported by two mechanism:
       public WorkflowAction FailedToSendSignal() => Ignore;
     }
     ```
-    **Note:** Default action of any fail/timeout event is to fail the workflow immediately. You need to handle these events if you want take custom action.
+    **Note:** Default action of any fail/timeout event is to fail the workflow immediately. You need to handle these events if you want to take custom action.
 
 1. **Exceptions**: You will use .NET try-catch approach to handle API specific errors however for hosting related exceptions you will follow the approach as described in the following section.
 
     ### Workflow host exceptions
-    Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowHost, when execution is started, goes is in a loop and executes the steps as shown in following example:
+    Guflow supports Retry, Unhandled and Continue (RUC) model to handle hosting related exceptions. To better understand RUC model let us understand how the hosted workflows are executed. WorkflowHost, when execution is started, goes is in a loop and executes the steps as shown in following example using pseudo code:
     
     ```
     while(NotStopped)
@@ -61,7 +61,7 @@ In Guflow errors are reported by two mechanism:
       //means any unhandled polling or response error is also forwarded to this handler.
       host.OnError(HandleGenericError);
     
-      //Using following API you can register the handle the error encountered when sending the response to Amazon SWF.
+      //Using following API you can handle the error encountered when sending the response to Amazon SWF.
       host.OnResponseError(HandleResponseError);
       
       host.StartExecution();
@@ -93,7 +93,7 @@ In Guflow errors are reported by two mechanism:
     
     **ErrorAction.Retry**: It will re-execute the same step.
     
-    **ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using OnError API. If exception remains unhandled by event by generic error handle then HostedWorkflows is faulted and it no more polls for new history events on Amazon SWF.
+    **ErrorAction.Unhandled**: Except for step -2, it will forward the error to generic error handler, registered using WorkflowHost.OnError API. If exception remains unhandled by even by generic error handler then WorkflowHost is faulted and it no more polls for new history events on Amazon SWF.
     
     Some of the reasons that can cause exceptions at step 1/step 3 are:
       * Network interruption,
@@ -102,7 +102,7 @@ In Guflow errors are reported by two mechanism:
     Exceptions in step 2 are raised when executing the workflow. Ideally you should handle any workflow related exception in your workflow class, if needed. However you have a choice to handle even workflow exception using RUC model.
     
     ### Activity host exception
-    Similarly activity host supports Retry, Unhandled and Continue (RUC) model. Similar to workflows, ActivityHost goes in execution loop as shown in following example:
+    Similarly activity host supports Retry, Unhandled and Continue (RUC) model. Similar to workflows, ActivityHost goes in execution loop as shown in following example using pseudo code:
     ```cs
     while(NotStopped)
     {
@@ -162,7 +162,7 @@ In Guflow errors are reported by two mechanism:
     ```
 
     **Faulted Host:**
-    An unhandled exception cause the workflow/activity host to be faulted. A faulted host does not poll for new work any more. You can get the notification fault event as shown below:
+    An unhandled exception cause the workflow/activity host to be faulted. A faulted host does not poll for new work any more. You can get the notification when a host becomes faulted as shown in the following example:
     ```cs
     using(var host = domain.Host(new []{new TranscodeWorkflow()}))
     {
