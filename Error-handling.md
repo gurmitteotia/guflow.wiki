@@ -49,7 +49,7 @@ In Guflow errors are reported by two mechanism:
      Send decisions to Amazon SWF
     }
     ```
-    Exceptions can occur at either of above three steps and you get the opportunity to handle them on all of the above steps. HostedWorkflows provides API, as shown in following example, to handle the exception for all of above steps:
+    Exceptions can occur at either of above three steps and you get the opportunity to handle them on all of the above steps. WorkflowHost provides the APIs, as shown in following example, to handle the exceptions for all of the above steps:
     
     ```cs
     using(var host = domain.Host(new []{new OrderWorkflow()))
@@ -89,7 +89,7 @@ In Guflow errors are reported by two mechanism:
     ```
     Now let us look at how different ErrorActions impact the execution:
     
-    **ErrorAction.Continue**: It will pretty much act like a continue statement in a loop. It will skip the execution of remaining part and start the execution from the starting of loop.
+    **ErrorAction.Continue**: It will pretty much act like a continue statement in a loop. It will skip the execution of remaining part of the WorkflowHost's execution loop and start the execution from the starting of loop.
     
     **ErrorAction.Retry**: It will re-execute the same step.
     
