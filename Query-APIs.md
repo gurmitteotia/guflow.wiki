@@ -1,6 +1,6 @@
 Query APIs let you query the workflow history events for useful information. Query API will be useful in returning custom workflow action. Query APIs are loosely grouped in to two categories:
 
-Note: This document does not cover all the available query APIs. You're 
+Note: This document does not cover all the available query APIs 
 
 1. **Workflow specific query APIs**: Using these APIs you can query workflow specific events and these are available in Guflow.Decider.Workflow class. Here is the list of APIs:
     * AllSignalEvents: It will return all the signals, this workflow instance has received.
