@@ -58,7 +58,7 @@ When starting a workflow you have the option to provide the workflow input as pr
     }
     ```
 
-You can also replace default Workflow.Input property with your property to run custom object as shown in following example:
+You can also replace default Workflow.Input property with your property to return the custom object as shown in following example:
 ```cs
 [WorkflowDescription("1.0")]
 public class BookingWorkflow : Workflow
