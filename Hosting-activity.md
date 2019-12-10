@@ -8,7 +8,7 @@ using(var host = domain.Host(new []{typeof(OrderActivity)})
    Console.WriteLine("Press a key to terminate the host");
 }
 ```
-In above example we're hosting one activity but you can host multiple activities. In above hosting approach Activityhost expect activities to have default constructor. However if your activity has parameterized constructor then you need to take control of creating the activity instances. 
+In above example we're hosting one activity but you can host multiple activities. In above hosting approach Guflow.Worker.ActivityHost expect activities to have default constructor. However if your activity has parameterized constructor then you need to take control of creating the activity instances. 
 
 ```cs
 //following code expect secret key and access code in application config file.
