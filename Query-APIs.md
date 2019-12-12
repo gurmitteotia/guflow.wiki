@@ -1,4 +1,4 @@
-Query APIs let you query the workflow history events for useful information. Query API will be useful in returning custom workflow action. Query APIs are loosely grouped in to two categories:
+Query APIs let you query the workflow history events for useful information. Query API will be useful in determining the state of workflow and individual workflow item (activity, lambda function...). Query APIs are loosely grouped in to two categories:
 
 Note: This document does not cover all the available query APIs 
 
