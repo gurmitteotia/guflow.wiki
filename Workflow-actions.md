@@ -1,6 +1,6 @@
-Workflow actions are the instructions send to Amazon SWF in response to an event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow. 
+Workflow actions are the instructions generated in response to a Amazon SWF event. These workflow actions are represented by Guflow.Decider.WorkflowAction class in Guflow. 
 
-**Good to know:** Workflow actions are additive, you can send multiple workflow actions in response to an event.
+**Good to know:** Workflow actions are additive, you can send multiple workflow actions in response to an SWF event.
   
 
 **Supported workflow actions:**
