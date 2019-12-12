@@ -1,4 +1,4 @@
-Guflow has pretty rich signal APIs. In a workflow you can use signals for:
+Guflow provides rich signal APIs built upon Amazon SWF signals. Guflow lets you use the signals for:
 * [Human/Manual](Wait-for-signals) interactions.
 * [Inter-workflow](Inter-workflow-communication) communication.
 * Returning [ad hoc](Return-ad-hoc-workflow-action) workflow action.
