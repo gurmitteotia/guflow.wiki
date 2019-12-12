@@ -34,7 +34,7 @@ using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
 ```
 
 **ReadFirstPage**: Read only the latest 1000 events from Amazon SWF. This can be useful when you do not need to access the whole execution history of workflow. [This example](https://github.com/gurmitteotia/guflow-samples/blob/master/RecursionTillEternity) shows one of its usage. You have following restriction when using this strategy:
-* You always can not read Workflow input. Workflow input is the stored in very first event- WorkflowStartedEvent of history. As soon number of history events grows to above 1000 you will lose access to workflow input.
+* You always can not read Workflow input. Workflow input is the stored in very first event- WorkflowStartedEvent of history. As soon as number of history events go above 1000 you will lose access to workflow input.
 * You can not traverse the history events. Some of actions/API that will result in traversing the history events are:
    * AllEvents
    * LastEvent 
@@ -58,7 +58,7 @@ You can provide a custom strategy to read the history events as show in followin
 }
 ```
 **Things to take care**:
-* Please return the history events in descending order (latest events first) from your method
+* Return the history events in descending order (latest events first) from your method
 * You should be careful in calling the specific actions/API which traverse the history events, in case all history events are not returned from your strategy method.
 
 Providing the custom strategy is an advance scenario in usage of the Guflow library and should be carefully used.
