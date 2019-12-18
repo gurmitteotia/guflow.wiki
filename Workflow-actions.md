@@ -5,7 +5,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
 
 **Supported workflow actions:**
 
-1. **CompleteWorkflow**: Completes the workflow immediately with provided result. By default this action is generated when workflow execution is reach at the end of the workflow. In following example CompleteWorkflow action will be generated after "ShipOrder" lambda:
+1. **CompleteWorkflow**: Completes the workflow immediately with provided result. By default this action is generated when workflow execution is reach at the end of the workflow. In following example CompleteWorkflow action will be generated after "ShipOrder" Lambda:
      ```cs
      [WorkflowDescription("1.0")]
      public class OrderWorkflow : Workflow
@@ -115,7 +115,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
     ```
     You can return RestartWorkflow action in response to any SWF event.
 
-1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a child workflow item -activity, timer, lambda function or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item and not in response to workflow specific events like signal, cancel request etc. In the following example workflow continue the execution when lambda function -"SendEmail" fails:
+1. **Continue**: It will continue the execution of workflow. It will schedule the children, if there are any, otherwise it will complete the workflow. By default "Continue" workflow action is send when a child workflow item -activity, timer, Lambda function or child workflow is successfully completed. You can only send "Continue" workflow action in response to events of child item and not in response to workflow specific events like signal, cancel request etc. In the following example workflow continue the execution when Lambda function -"SendEmail" fails:
 
      ```cs
      [WorkflowDescription("1.0")]
@@ -151,23 +151,23 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
      ```
      If Ignore workflow action is used in a branch then to maintain deterministic behaviour workflow will try to schedule the first joint item as explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm)
 
-1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of lambda function, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
+1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of Lambda function, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
 
 ```cs
      //Reschedule the lambda immediately on failure
      ScheduleLambda("ProcessFile").OnFailure(Reschedule);
     
-    //Reschedule the lambda after 10 seconds on failure
+    //Reschedule the Lambda function after 10 seconds on failure
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10));
 
-    //Reschedule the lambda after 10 seconds with retry limit of 2. When the limit it is reached it takes 
+    //Reschedule the Lambda function after 10 seconds with retry limit of 2. When the limit it is reached it takes 
     //default action on that event. In case of failed event it will fail the workflow     
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10).UpTo(times:2));
 
 ```
 
 
-1. **Jump**: Jump to a particular item in workflow and start execution from there. While jumping to a target element, it ignore the status of parent items (activities, timer or lambdas) and its "When" clause and simply schedule it. It let you jump to target element immediately or after a configured timeout.
+1. **Jump**: Jump to a particular item in workflow and start execution from there. While jumping to a target element, it ignore the status of parent items (activities, timer or Lambda functions) and its "When" clause and simply schedule it. It let you jump to target element immediately or after a configured timeout.
     
     **Note:**
     1. Jump will fail if target item (activity, timer...) is already active. It is recommended to have a guard condition before jump instruction.
@@ -210,8 +210,8 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
    ```
    There are many other [examples](https://github.com/gurmitteotia/guflow-samples) related to Jump workflow action. Examples also show how you can simulate the loop using Jump workflow action. You can use Jump workflow action in response to any Amazon SWF event.
 
-1. **Trigger**: This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm). Trigger workflow action can be used in response to the events of only schedulable items - timer, activity, lambda functions. By default Trigger workflow action is generated when:
-   * The "When" API returns false for a workflow item- lambda, timer, child workflow or activity. In following example workflow will try to trigger the scheduling of "ChargeCustomer" lambda when customer is not choosing the seat:
+1. **Trigger**: This action is useful in supporting deterministic behaviour for branch execution. It is further explained in [Deflow algorithm](https://github.com/gurmitteotia/guflow/wiki/Deflow-algorithm). Trigger workflow action can be used in response to the events of only schedulable items - timer, activity, Lambda functions. By default Trigger workflow action is generated when:
+   * The "When" API returns false for a workflow item- Lambda, timer, child workflow or activity. In following example workflow will try to trigger the scheduling of "ChargeCustomer" Lambda function when customer is not choosing the seat:
 
       ```cs
       [WorkflowDescription("1.0")]
@@ -232,7 +232,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
         }
       }     
      ```
-   * Ignore workflow action is returned in response to an event of a workflow item. In following example if you ignore the failure of "ChooseSeat" lambda then it will trigger the "ChargeCustomer" (I'm not sure how sensible this behaviour is for this business problem though):
+   * Ignore workflow action is returned in response to an event of a workflow item. In following example if you ignore the failure of "ChooseSeat" Lambda function then it will trigger the "ChargeCustomer" (I'm not sure how sensible this behaviour is for this business problem though):
 
      ```cs
      [WorkflowDescription("1.0")]
