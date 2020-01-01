@@ -9,6 +9,7 @@
   * [Schedule timers](Schedule-timers)
   * [Schedule lambda function](Schedule-lambda-function)
   * [Schedule child workflows](Schedule-child-workflows)
+  * [Lambda functions vs activities](Choosing-between-Lambda-functions-and-activities)
   * [Workflow input](Workflow-input)
   * [Workflow actions](Workflow-actions)
   * [Signals](Workflow-signals)
