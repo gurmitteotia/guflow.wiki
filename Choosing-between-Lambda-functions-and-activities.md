@@ -8,3 +8,4 @@ This document is a work in progress:
 |Scalability|Available, out of the box|You have to put the efforts to start/stop additional workers|
 |Human approvals|Available, Guflow provides intuitive [signal API](wiki/Wait-for-signals) to support human approvals|Available|
 |Choice of programming languages|You can write the Lambda functions in good number of [programming languages](https://aws.amazon.com/lambda/faqs/)|Guflow provides you rich APIs to develop the [activities](wiki/Activities). Hence your first option will be .NET.|
+|Cost|||
