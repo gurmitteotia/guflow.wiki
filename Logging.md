@@ -1,6 +1,6 @@
 Guflow has in built basic mechanism to generate the logs and it does not rely on third party library to generate the logs. However you can use any third party library to generate the log out of Guflow.
 
-To enable to logging the in Guflow you need to register the logger in the beginning of your program as shown in following example:
+To enable the logging in Guflow you need to register the logger in the beginning of your program as shown in following example:
 ```cs
 private static async Task MainAsync(string []args)
 {
