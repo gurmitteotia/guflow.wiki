@@ -1,4 +1,4 @@
-Query APIs let you query the workflow history events for useful information. Query API will be useful in determining the state of workflow and individual workflow item (activity, lambda function...). Query APIs are loosely grouped in to two categories:
+Query APIs let you query the workflow history events for useful information. Query API will be useful in determining the state of workflow and individual workflow item (activity, Lambda function...). Query APIs are loosely grouped in to two categories:
 
 Note: This document does not cover all the available query APIs 
 
@@ -9,9 +9,9 @@ Note: This document does not cover all the available query APIs
     * HasActiveEvent: Return true if workflow history has any active/live event for any of its children. e.g. if an activity is just scheduled but not picked up and completed by a worker then it means this activity is active.
     * StartedEvent: Returns workflow started event. WorkflowStartedEvent has useful information like workflow input and various timeouts.
 
-2. **Workflow children specific query APIs**: Using these APIs you can query the status of workflow children like- activity, timer, lambda function and child workflow. 
+2. **Workflow children specific query APIs**: Using these APIs you can query the status of workflow children like- activity, timer, Lambda function and child workflow. 
 
-    **IWorkflowItem.IsActive**: It is a generic APIs available for all child items. It returns true if the workflow item - activity, lambda.... is still active in Amazon SWF.
+    **IWorkflowItem.IsActive**: It is a generic APIs available for all child items. It returns true if the workflow item - activity, Lambda .... is still active in Amazon SWF.
 
     **IWorkflowItem.AllEvents()**: Returns all events for given workflow item.
 
@@ -54,11 +54,11 @@ public class TranscodeWorkflow : Workflow
    }
 }
 ```
-There are many extension methods available for activity, lambda function, timer and child workflow to query status. Some of them are:
+There are many extension methods available for activity, Lambda function, timer and child workflow to query status. Some of them are:
 
-**Result**: Returns the result as dynamic object when activity, lambda function or child workflow has successfully completed. Throws exception when item is not successfully completed.
+**Result**: Returns the result as dynamic object when activity, Lambda function or child workflow has successfully completed. Throws exception when item is not successfully completed.
 
-**Result<<T>>**: Returns the result as type T when workflow child- activity, lambda function... is successfully completed otherwise throws exception.
+**Result<<T>>**: Returns the result as type T when workflow child- activity, Lambda function... is successfully completed otherwise throws exception.
 
 Following example shows how you can use access activity result-
 ```cs
