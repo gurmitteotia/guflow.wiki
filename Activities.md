@@ -1,4 +1,4 @@
-Activities are the place where you carry out the work. In workflow you schedule the activity to carry out work. An activity can take from few miliseconds to days to complete it work.
+Activities are the place where you carry out the work. In workflow you schedule the activity to carry out work. An activity can take from few miliseconds to days to complete the work.
 
   * Create your [first activity](First-activity)
   * [Register](Activity-registration) the activity with Amazon SWF
