@@ -1,4 +1,4 @@
-Workflow events are not associated with a scheduled item- activity, timer, child workflow or lamdba function. Examples of workflow events are signal event, cancel request event or workflow specific failure event. 
+Workflow events are not associated with a scheduled item- activity, timer, child workflow or the Lamdba function. Examples of workflow events are signal event, cancel request event or workflow specific failure event. 
 
 To handle a workflow event you will-
 * Define a method in your workflow with return type as either "void" or "WorkflowAction"
