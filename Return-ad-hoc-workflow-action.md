@@ -1,6 +1,6 @@
 On receiving a signal you can interrupt the workflow execution or schedule any workflow item. You need to define the signal event handler as explained [here](Workflow-events).
 
-In following example it cancel the workflow on receiving the signal:
+In following example it cancel the workflow on receiving the "CancelOrder" signal:
 ```cs
 public class OrderWorkflow :Workflow
 {
@@ -12,7 +12,7 @@ public class OrderWorkflow :Workflow
    ... 
   }
   [SignalEvent]
-  public WorkflowAction OrderCancelled() 
+  public WorkflowAction CancelOrder() 
   {
     var timer = Timer("GracePeriod");
     if timer.IsActive()
