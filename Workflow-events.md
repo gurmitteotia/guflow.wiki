@@ -4,15 +4,15 @@ To handle a workflow event you will-
 * Define a method in your workflow with return type as either "void" or "WorkflowAction"
 * Decorate the method with WorkflowEventAttribute
 
-To handle a signal event in workflow you can define a handler methodlike below:
+To handle a cancel request in workflow you can define a handler method like below:
 ```cs
 public class OrderWorkflow : Workflow
 {
 
-    [WorkflowEvent(EventName.Signal)]
-    public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
+    [WorkflowEvent(EventName.CancelRequest)]
+    public WorkflowAction OnCancelRequest(WorkflowCancellationRequestedEvent @event)
     {
-       return Jump.ToActivity<FullfillOrderActivity>();
+       return CancelWorkflow("Cancelling the workflow")
     }
 }
 ```
@@ -34,11 +34,11 @@ You can declare the signature of workflow event handler in many ways to suit you
 ```cs
 public class OrderWorkflow : Workflow
 {
-    [WorkflowEvent(EventName.Signal)]
-    public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
+    [WorkflowEvent(EventName.WorkflowStarted)]
+    public WorkflowAction OnStarted(WorkflowStartedEvent @event)
     {
-        //In this case it will schedule a activity when workflow receives the signal
-        return Jump.ToActivity<FullfillOrderActivity>();
+       //You can add any conditional logic here.
+       return StartWorkfow();
     }
 }
 ```
