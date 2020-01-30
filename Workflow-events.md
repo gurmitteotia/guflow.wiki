@@ -73,7 +73,7 @@ Notes:
 In workflow you can handle following workflow events:
 
 1. **WorkflowStarted**: This event is raised when workflow is started. Default behaviour for this event is to schedule all startup elements. However you can provide any custom action by providing the handler for this event. Corresponding "workflow event type" for this event is _WorkflowStartedEvent_.
-1.  **Signal**: This event is raised when workflow receive a signal. Default behaviour for this event to ignore it.  Corresponding "workflow event type" for this event is _WorkflowSignaledEvent_. You can handle signal events using either of three approaches
+1.  **Signal**: This event is raised when workflow receive a signal. Corresponding "workflow event type" for this event is _WorkflowSignaledEvent_. You can handle signal events using either of three approaches
       1. By decorating the method with SignalAttribute and providing the signal name. This gets highest priority when deciding between multiple handler.
          ```cs
            [SignalEvent(Name="Inventory Updated")]
