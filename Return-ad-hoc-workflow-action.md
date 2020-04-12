@@ -1,4 +1,4 @@
-On receiving a signal you can interrupt the workflow execution or schedule any workflow item. You need to define the signal event handler as explained [here](Workflow-events).
+On receiving a signal you can interrupt the workflow execution or schedule any workflow item. You need to define the signal event handler as explained [here](Workflow-events#signal).
 
 In the following example workflow is cancelled on receiving the "CancelOrder" signal:
 ```cs
