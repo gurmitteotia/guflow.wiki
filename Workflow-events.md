@@ -98,7 +98,7 @@ In workflow you can handle following workflow events:
             return ....your custom action...
           } 
          ```
-
+     Note: You generally don't need to define event handlers for the signals if you're implementing [human interaction](Wait-for-signals) unless you want to [customize](Wait-for-signals#customization) the default behaviour.
 1. **SignalFailed**: This event is raised when current workflow is failed to send signal events to other workflows. Just like your workflow can receive signal from other program/workflows, it can also send send signals to other workflows for collaboration. Default behaviour on this event is to fail the workflow. Corresponding "workflow event type" for this event is _WorkflowSignalFailedEvent_.
 1. **CancelRequest**: This event is raised when your workflow receives the cancellation request. Default behaviour for this event is to cancel the workflow immediately. However you can provide a handler and cancel the scheduled elements before cancelling the workflow. Corresponding "workflow event type" for this event is_ WorkflowCancellationRequestedEvent_.
 1. **CancelRequestFailed**: This event is raised when Amazon SWF is failed to send cancellation request to other workflows. Just like your workflow can receive cancellation request from other workflow/program, it can also send cancellation request to other workflows. Default behaviour on this event is to fail the workflow.  Corresponding "workflow event type" for this event is _WorkflowCancellationRequestFailedEvent_.
