@@ -322,7 +322,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
    * Continue action when a workflow item is successfully completed
    * FailWorkflow action on any failure/timeout
    * FailWorkflow on child workflow terminated event
-   * Ignore action on signal received event
+   * Ignore action on signal event when there is no waiting workflow item.
    * CancelWorkflow action on receiving the cancel request
    * CancelWorkflow when a workflow item is successfully cancelled
    * CompleteWorkflow when no more children to schedule and workflow is not active
