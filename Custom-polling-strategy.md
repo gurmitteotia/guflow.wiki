@@ -6,7 +6,7 @@ Guflow provides following two strategies for reading history events
 //Example 1: 
 using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
 {
-   //Read all history events on default task list
+   //By default WorkflowHost will read all the history events on default task list. You will not be configure anything.
    workflowHost.StartExecution();
    Console.WriteLine("Press a key to terminate");
    Console.ReadKey();
@@ -15,7 +15,7 @@ using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
  //Example 2:
 using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
 { 
-   //Read all history events on "priority-task-list"
+   //By default WorkflowHost will read all the history events on given task list- "priority-task-list". You will not need to be configure anything.
    workflowHost.StartExecution(new TaskList("priority-task-list"));
    Console.WriteLine("Press a key to terminate");
    Console.ReadKey();
@@ -52,13 +52,12 @@ You can provide a custom strategy to read the history events as show in followin
  private static async Task<DecisionTask> MyCustomStrategy(Domain domain, TaskList taskList, 
                                  string pollingIdentity, CancellationToken token)
 {
-  //Or directly use AmazonSwfClient.
    var decisionTask = await domain.PollForDecisionTaskAsync(taskList, pollingIdentity , token);
    return decisionTask
 }
 ```
 **Things to take care**:
 * Return the history events in descending order (latest events first) from your method
-* You should be careful in calling the specific actions/API which traverse the history events, in case all history events are not returned from your strategy method.
+* You should be careful in calling the specific actions/API which traverses the history events, in case all history events are not returned from your strategy method.
 
 Providing the custom strategy is an advance scenario in usage of the Guflow library and should be carefully used.
