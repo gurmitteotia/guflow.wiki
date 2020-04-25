@@ -153,7 +153,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
 
 1. **Reschedule**: Reschedule a workflow item. This action supported only in the context of Lambda function, activity, timer and child workflow events. It further expose the method to let you control number of times a item should be rescheduled or the interval between each reschedule. e.g.:
 
-```cs
+    ```cs
      //Reschedule the lambda immediately on failure
      ScheduleLambda("ProcessFile").OnFailure(Reschedule);
     
@@ -164,7 +164,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
     //default action on that event. In case of failed event it will fail the workflow     
      ScheduleLambda("ProcessFile").OnFailure(e=>Reschedule(e).After(TimeSpan.FromSeconds(10).UpTo(times:2));
 
-```
+    ```
 
 
 1. **Jump**: Jump to a particular item in workflow and start execution from there. While jumping to a target element, it ignore the status of parent items (activities, timer or Lambda functions) and its "When" clause and simply schedule it. It let you jump to target element immediately or after a configured timeout.
@@ -293,17 +293,18 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
 
    By default when a workflow item - child workflow or activity is cancelled, "CancelWorkflow" action is returned however you can easily write your custom logic where you want to cancel the workflow when all the workflow items are cancelled.
 
-1. **RecordMarker**: It will help you to record a marker in workflow events. You can query all markers in workflow history events by query APIs. You can use RecordMarker workflow action for:
+1. **RecordMarker**: Using marker you can store any custom information in the workflow history. You can query all markers in workflow history events by query APIs. Some of the scenarios where markers can be used are:
 
-* For storing a checkpoint. These checkpoints can be used in custom retrieval of history event. You can provide custom history event read strategy in Guflow. You can read more about it [here](Custom-polling-strategy)
-* For storing any workflow specific information. You can query for all recorded markers using query API:
+     * Use marker as checkpoint in history events and use it in [custom]((Custom-polling-strategy)) retrieval of the history events.
+     * Store workflow specific information in the markers. You can query for all recorded markers using query API as shown in the following example:
 
-   ```cs
-     var events = Workflow.AllMarkerEvents;
-   ``` 
+          ```cs
+          var events = Workflow.AllMarkerEvents;
+          ``` 
+     Note: Guflow internally use markers in the implementation of the [Wait for signals](Wait-for-signals) APIs.
 1. **Signal**: It can be used to send signals to other running workflows or child workflows. You can send signal in response to any SWF event. e.g.
 
-   ```cs
+    ```cs
      //Send the signal "signal1" to external workflow with WorkflowID - "1" and RunID as "2"
      Signal("signal1", new {CustomerId=10}).ToWorkflow(workflowId: "1", runId: "2");
 
@@ -314,7 +315,7 @@ Workflow actions are the instructions generated in response to a Amazon SWF even
     [WorkflowEvent(EventName.Signal)]
     public WorkflowAction OnSignal(WorkflowSignaledEvent @event)
             => Signal("signal", "detail").ReplyTo(@event);
-   ```
+    ```
 
 **Default workflow actions:** Here is the summary of default workflow actions send in response to the SWF events:
    * StartWorkflow action on workflow started event
