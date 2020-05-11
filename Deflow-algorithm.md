@@ -1,4 +1,4 @@
-Execution of workflow branches is powered by simple yet powerful Dependency Flow (Deflow) algorithm. Deflow algorithm simplify the writing of complex workflows involving parallel execution of branches. 
+Execution of workflow branches is powered by what I fondly called Dependency Flow (Deflow) algorithm. Deflow algorithm simplify the writing of complex workflows involving parallel execution of branches. 
 
 Deflow algorithm works as described below:
 
