@@ -249,7 +249,7 @@ Following sets of APIs should give you enough flexibility to implement the compl
    }
   }
   ``` 
-<a name="alternative_signal_api">**Alternative signal APIs**:</a>
+<a name="alternative_api">**Alternative signal APIs**:</a>
 
 Signal("...").IsTriggered and Signal("...").IsTimedout are handy APIs and are supposed to be used immediately after waiting item. In the following example Signal("EmailConfirmed").IsTriggered or Signal("EmailConfirmed").IsTimedout does not make sense because these APIs are not used immediately after the WaitForSignal API.
 
