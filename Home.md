@@ -1,6 +1,6 @@
-Guflow is a lightweight and fluent API based C#.Net library to easily write demanding and distributable workflows on AWS stack. Guflow is built upon [Amazon SWF](https://aws.amazon.com/swf).
+Broadly Guflow's documentation is divided between two sections:
+* [Workflows](workflows)
+* [Activities](activities)
 
-
-
-
+I have tried to cover every aspect of Guflow library in the documentation however if you face problem or not finding what you're looking for please raise an issue in git.
 
