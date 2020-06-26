@@ -49,11 +49,11 @@ You can provide a custom strategy to read the history events as show in followin
   var taskList = new TaskList("my-list");
   taskList.ReadStrategy = MyCustomStrategy
  ...
- private static async Task<DecisionTask> MyCustomStrategy(Domain domain, TaskList taskList, 
+ private static async Task<WorkflowTask> MyCustomStrategy(Domain domain, TaskList taskList, 
                                  string pollingIdentity, CancellationToken token)
 {
    var decisionTask = await domain.PollForDecisionTaskAsync(taskList, pollingIdentity , token);
-   return decisionTask
+   return WorkflowTask.Create(decisionTask);
 }
 ```
 **Things to take care**:
