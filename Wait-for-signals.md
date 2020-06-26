@@ -142,8 +142,9 @@ You can implement the human interactions in the workflow using following three s
     }
     ```
 
+**Features**
 
-You can call all of above three "wait for signal" APIs anywhere in the workflow. In the following example workflow waits for the signals after completion of the child workflow:
+1. **Call anywhere in the workflow**: You can call all of above three "wait for signal" APIs anywhere in the workflow. In the following example workflow waits for the signals after completion of the child workflow:
 
 
   ```cs
@@ -159,7 +160,7 @@ You can call all of above three "wait for signal" APIs anywhere in the workflow.
   }
   ``` 
  
-**Wait in parallel branches**: You can wait for a signal at the same time in parallel workflow branches and workflow will trigger the execution of only one of the waiting item. In this hypothetical example workflow has two parallel execution branches and it waits for the same signal "Accepted" in both branches. Two "Accepted" signals need to be sent to trigger the execution on both branches.
+2. **Wait in parallel branches**: You can wait for a signal at the same time in parallel workflow branches and workflow will trigger the execution of only one of the waiting item. In this hypothetical example workflow has two parallel execution branches and it waits for the same signal "Accepted" in both branches. Two "Accepted" signals need to be sent to trigger the execution on both branches.
 
   ```cs
   public class TestWorkflow : Workflow
@@ -174,7 +175,7 @@ You can call all of above three "wait for signal" APIs anywhere in the workflow.
   }
   ```
 
-**Reschedule on signal(s)**: By default workflow execution is continued i.e. child workflow items are scheduled on receiving the signal(s) however you can also reschedule the waiting item on receiving the signal as shown in the following example:
+3. **Reschedule on signal(s)**: By default workflow execution is continued i.e. child workflow items are scheduled on receiving the signal(s) however you can also reschedule the waiting item on receiving the signal as shown in the following example:
 
   ```cs
   public class OrderWorkflow : Workflow
@@ -189,9 +190,7 @@ You can call all of above three "wait for signal" APIs anywhere in the workflow.
        ScheduleLambda("ShipItem").AfterLambda("ChargeCustomer");
   }   
   ```
-<a name="customization">
-**Customization**: 
-</a>
+<a name="customization">**Customization**:</a>
 
 Following sets of APIs should give you enough flexibility to implement the complex workflows. These APIs are also used internally to support the default signal behaviour.:
   * **IWorkflowItem.IsWaitingForSignal**: You can use it to determine if the target workflow item is waiting for the specific signal.
@@ -250,11 +249,9 @@ Following sets of APIs should give you enough flexibility to implement the compl
    }
   }
   ``` 
-<a name="alternative">
-**Signal("name").IsTriggered/IsTimedout vs IWorkflowItem.IsSignalled/IsSignalTimedout**:
-</a>
+<a name="alternative_signal_api">**Alternative signal APIs**:</a>
 
-Signal("name").IsTriggered and Signal("name").IsTimedout are handy APIs and are supposed to be used immediately after waiting item. In the following example Signal("name").IsTriggered or Signal("name").IsTimedout does not make sense because these APIs are not used immediately after the WaitForSignal API.
+Signal("...").IsTriggered and Signal("...").IsTimedout are handy APIs and are supposed to be used immediately after waiting item. In the following example Signal("EmailConfirmed").IsTriggered or Signal("EmailConfirmed").IsTimedout does not make sense because these APIs are not used immediately after the WaitForSignal API.
 
 
 ```cs
