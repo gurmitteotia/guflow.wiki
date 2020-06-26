@@ -1,1 +1,1 @@
-<p align="center">Copyright &copy; Gurmit Teotia</p>
+<p align="center">Guflow</p>
