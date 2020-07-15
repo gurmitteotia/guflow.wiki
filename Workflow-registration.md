@@ -21,11 +21,7 @@ However you have the choice to provide credentials in your code by using differe
 var domain = new Domain("prod", new AmazonSimpleWorkflowClient(/*pass credential here*/)
 ```
 ### Registration
-For Guflow to execute a workflow it needs to be registered with Amazon SWF. You can register a workflow with Amazon SWF using either of following approach-
-* Login to Amazon Console and register it from SWF dashboard
-* Or use Guflow API
-
-Advantage of using the Guflow approach is that it only register the workflow if it is not already registered and it can prove helpful when you use different Amazon SWF configuration in different stages of your build pipeline.
+Workflow should to be registered with Amazon SWF for Guflow to execute it. Guflow provided APIs only register the workflows if they are not already registered.
 
 To register the workflow with Amazon SWF Guflow.Domain class provides couple of overloaded methods. One of the following overloaded method will register the workflow with Amazon SWF by reading the properties of WorkflowDescriptionAttribute for TranscodeWorkflow:
 ```cs
