@@ -7,6 +7,6 @@ You can send signal to a running workflow as shown in the following example:
 ```cs
    var domain = new Domain("learning", RegionEndpoint.EUWest2);
    var req = new SignalWorkflowRequest("workflow id", "signal name");
-   req.SignalInput = new {Id = 10, Name = "Ram"};
+   req.SignalInput = new {Id = 10, Name = "InventoryUpdated"};
    await domain.SignalWorkflowAsync(req);
 ```
