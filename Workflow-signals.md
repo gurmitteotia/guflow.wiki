@@ -6,7 +6,7 @@ Guflow provides rich signal APIs built upon Amazon SWF signals. Guflow lets you 
 You can send signal to a running workflow as shown in the following example:
 ```cs
    var domain = new Domain("learning", RegionEndpoint.EUWest2);
-   var req = new SignalWorkflowRequest("workflow id", "signal name");
-   req.SignalInput = new {Id = 10, Name = "InventoryUpdated"};
+   var req = new SignalWorkflowRequest("workflow id", "InventoryUpdated");
+   req.SignalInput = new {Product = "Mouse", Quantity= 100};
    await domain.SignalWorkflowAsync(req);
 ```
