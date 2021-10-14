@@ -1,6 +1,6 @@
 On receiving a signal you can interrupt the workflow execution or schedule any workflow item. You need to define the signal event handler as explained [here](Workflow-events#signal).
 
-In the following example workflow is cancelled on receiving the "CancelOrder" signal if order is cancelled within grace period:
+In the following example workflow is cancelled on receiving the "CancelOrder" signal if the order is cancelled within grace period:
 ```cs
 public class OrderWorkflow :Workflow
 {
