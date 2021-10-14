@@ -9,7 +9,7 @@ public class OrderWorkflow :Workflow
    ScheduleLambda("GracePeriod").FireAfter(TimeSpan.FromHours(1)); 
    ScheduleLambda("ReserveOrder").AfterTimer("GracePeriod");
    ScheduleLambda("OrderCancelled").AfterTimer("GracePeriod").When(_=>false);
-   ... 
+   ScheduleLambda("ShipOrder").AfterLambda("ReserveOrder");
   }
   [SignalEvent]
   public WorkflowAction CancelOrder() 
