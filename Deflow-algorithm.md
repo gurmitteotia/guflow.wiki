@@ -37,7 +37,7 @@ For step 3, Guflow uses following algorithm to determine if a branch is active o
    * Find the latest event in a branch.
    * If there is no event then branch is inactive.
    * If latest event is an active event (e.g. LambdaScheduledEvent) then branch is active.
-   * If the action on latest event is schedule some item in parent branches then branch is active.
+   * If the action on latest event schedule some item then item's branch is active.
    * If the latest event is causing the workflow to wait for signal then branch is active 
 
 
