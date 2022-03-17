@@ -4,7 +4,7 @@
   * [Creating first workflow](Create-first-workflow)
   * [Registration](Workflow-registration)
   * [Hosting](Workflow-hosting)
-  * [Start workflow](Workflow-execution)
+  * [Start workflow](Start-Workflow)
   * [Schedule activities](Schedule-activities)
   * [Schedule timers](Schedule-timers)
   * [Schedule lambda function](Schedule-lambda-function)
