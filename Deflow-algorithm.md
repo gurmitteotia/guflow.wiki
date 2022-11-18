@@ -33,13 +33,6 @@ Let us understand the point 4 for Deflow algorithm through examples. A workflow 
 * A workflow item has paused the execution of branch without keeping it active. e.g. if activity D pause the execution on its completion then branch B->D will become inactive.
 
 
-For step 3, Guflow uses following algorithm to determine if a branch is active or inactive.
-   * Find the latest event in a branch.
-   * If there is no event then branch is inactive.
-   * If latest event is an active event (e.g. LambdaScheduledEvent) then branch is active.
-   * If the action on latest event schedule some item then item's branch is active.
-   * If the latest event is causing the workflow to wait for signal then branch is active 
-
 
 
 
