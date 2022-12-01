@@ -25,9 +25,9 @@ using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
 using (var workflowHost = domain.Host(new Workflow[] { new OrderWorkflow() }))
 {
    //Read all history events on "priority-task-list"
-   var tasklist = new TaskList("priority-task-list")
+   var taskList = new TaskList("priority-task-list")
    taskList.ReadStrategy = TaskList.ReadAllEvents;
-   workflowHost.StartExecution();
+   workflowHost.StartExecution(taskList);
    Console.WriteLine("Press a key to terminate");
    Console.ReadKey();
 }
