@@ -89,16 +89,16 @@ public class OrderActivity: Activity
 }
 ```
 
-### Non active activity:
-Heartbeat can also inform you if currently executing activity is no more "active" in Amazon SWF. It can happen because either activity has timedout or workflow is terminated in Amazon SWF. In such case you probably do not want to keep worker CPU busy on any intensive operation. You can handle this scenario by handling the ActivityHearbeat.ActivityTerminated event as shown in following example:
+### Inactive activity:
+Heartbeat can also inform you if currently executing activity is no more tracked in Amazon SWF. It can happen because either activity has timedout by SWF or workflow is terminated in Amazon SWF. In such case you do not want to keep worker CPU busy on any intensive operation. You can handle this scenario by handling the ActivityHearbeat.ActivityTerminated event as shown in following example:
 ```cs
 public class TranscodeActivity: Activity
 {
     private volatile bool _terminated;
     public OrderActivity()
-	{
+    {
 	  Hearbeat.ActivityTerminated+=(s,e)= _terminated = true;
-	}
+    }
     [ExecuteMethod]
     public async Task<AsynResponse> OnExecute(ActivityArgs args)
     {
